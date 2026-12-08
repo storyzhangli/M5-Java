@@ -183,27 +183,43 @@ class D55EndToEndNegativeTest {
     }
 
     @Test
-    @DisplayName("NEG-10 空 draftId 被路由归一——双斜杠不落到参数校验而是设施异常（缺陷候选）")
-    void blankDraftIdCollapsesToRouteFailure() {
-        JsonNode body = call("/api/v1/ticket/drafts//approve", HttpMethod.POST,
-                bearer(D55E2eSupport.TOK_ADMIN), null);
-        int code = body.get("code").asInt();
-        assertTrue(code == 5000 || code == 4001 || code == 4040,
-                "空段路径必须被明确归类，实得 " + code);
-        assertEquals(5000, code, "实测：双斜杠被归一为无映射路由，由兜底 advice 折成 5000；"
-                + "该形态应属 404 族而非系统错误，已登记为缺陷候选（不改码面，见 §8.4）");
-        record("NEG-10", "blank id", code, "NoResourceFoundException -> SYSTEM_ERROR");
+    @DisplayName("NEG-10 路由族三型分码——空段路径 404 / 动词不支持 405 / 媒体类型不支持 415（D116 修法已落地）")
+    void routingFamilyIsDistinguishableFromSystemError() {
+        // 修前：三型全被兜底 advice 折成 HTTP 200 + code=5000，调用方无法与真故障分辨，
+        // 且与 MockMvc 侧 D55ApprovalApiTest#rejectGetVerb 的 status().isMethodNotAllowed()
+        // 自相矛盾（standalone 只挂 AccessDeniedAdvice，不挂 GlobalExceptionHandler）。
+        // 本代按用户裁决走主流修法（GlobalExceptionHandler#handleRoutingFamily），
+        // 三型分别回原生状态码；(M4/D54) D116 就此闭合。
+        ResponseEntity<String> notFound = raw("/api/v1/ticket/drafts//approve", HttpMethod.POST,
+                bearer(D55E2eSupport.TOK_ADMIN), null, null);
+        assertEquals(404, notFound.getStatusCode().value(),
+                "双斜杠归一为无映射路由，须落 404 而非系统错误，实得 HTTP " + notFound.getStatusCode().value());
+        assertEquals(404, parse(notFound).get("code").asInt(),
+                "响应体 code 与状态码同值——只看 body 的旧调用方同样可辨");
+        ResponseEntity<String> badVerb = raw("/api/v1/ticket/drafts/D55E2ENOPE-N10/approve",
+                HttpMethod.GET, bearer(D55E2eSupport.TOK_ADMIN), null, null);
+        assertEquals(405, badVerb.getStatusCode().value(),
+                "写操作端点不得接受 GET（容器级 405，非 5000），实得 " + badVerb.getStatusCode().value());
+        ResponseEntity<String> badType = raw("/api/v1/ai/chat", HttpMethod.POST,
+                bearer(D55E2eSupport.TOK_ADMIN), "{\"message\":\"任何话\"}", "text/plain;charset=UTF-8");
+        assertEquals(415, badType.getStatusCode().value(),
+                "非 JSON 请求体须落 415 而非 5000，实得 " + badType.getStatusCode().value());
+        record("NEG-10", "routing family 404/405/415",
+                notFound.getStatusCode().value() + "/" + badVerb.getStatusCode().value()
+                        + "/" + badType.getStatusCode().value(),
+                "code 与 HTTP 同值；D116 闭合（修前恒 5000）");
     }
 
     @Test
-    @DisplayName("NEG-11 未注册路由与检索失败分列——app.hybrid 关闭时该路径根本不存在（回 5000）")
+    @DisplayName("NEG-11 未注册路由与检索失败分列——app.hybrid 关闭时该路径根本不存在（回 404，修前 5000）")
     void unregisteredRouteIsNotRetrievalFailure() {
         JsonNode hybrid = call("/api/v1/hybrid/retrieval/search", HttpMethod.POST,
                 bearer(D55E2eSupport.TOK_ADMIN), "{\"query\":\"任何词\",\"topK\":3}");
         JsonNode plain = call("/api/v1/retrieval/search", HttpMethod.POST,
                 bearer(D55E2eSupport.TOK_ADMIN), "{\"query\":\"ZZZ不可能命中QQTMP9\",\"topK\":3}");
-        assertEquals(5000, hybrid.get("code").asInt(),
-                "hybrid 面受 @ConditionalOnProperty(app.hybrid.enabled) 控制，缺省关=无路由");
+        assertEquals(404, hybrid.get("code").asInt(),
+                "hybrid 面受 @ConditionalOnProperty(app.hybrid.enabled) 控制，缺省关=无路由 → 404 族"
+                        + "（(M4/D54) D116 修法后不再与系统故障 5000 混码）");
         assertEquals(200, plain.get("code").asInt(), "同型检索面须成功返回（空集合法）");
         record("NEG-11", "unregistered vs empty", "hybrid=" + hybrid.get("code"),
                 "plain=" + plain.get("code"));
@@ -280,12 +296,34 @@ class D55EndToEndNegativeTest {
         if (body == null) {
             entity = new HttpEntity<>(h);
         } else {
-            // TestRestTemplate 发 String 请求体时默认 Content-Type=text/plain，会被服务端 415 拒收，
-            // 再被兜底 advice 折成 5000——那是测试夹具的错，不是被测系统的错，必须显式声明 JSON。
+            // TestRestTemplate 发 String 请求体时默认 Content-Type=text/plain，会被服务端 415 拒收
+            // （D116 修法后该型直接回 415，不再折 5000）——那是测试夹具的错，不是被测系统的错，
+            // 故仍须显式声明 JSON。
             h.set(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8");
             entity = new HttpEntity<>(body, h);
         }
         ResponseEntity<String> resp = rest.exchange(path, method, entity, String.class);
+        try {
+            return MAPPER.readTree(resp.getBody());
+        } catch (Exception e) {
+            throw new IllegalStateException("响应非 JSON :: " + resp.getBody(), e);
+        }
+    }
+
+    /** 取原始响应（含 HTTP 状态），供路由族分码断言使用；不改 call() 既有语义。 */
+    private ResponseEntity<String> raw(String path, HttpMethod method, String authValue,
+                                       String body, String contentType) {
+        HttpHeaders h = new HttpHeaders();
+        if (authValue != null) {
+            h.set(HttpHeaders.AUTHORIZATION, authValue);
+        }
+        if (contentType != null) {
+            h.set(HttpHeaders.CONTENT_TYPE, contentType);
+        }
+        return rest.exchange(path, method, new HttpEntity<>(body, h), String.class);
+    }
+
+    private JsonNode parse(ResponseEntity<String> resp) {
         try {
             return MAPPER.readTree(resp.getBody());
         } catch (Exception e) {

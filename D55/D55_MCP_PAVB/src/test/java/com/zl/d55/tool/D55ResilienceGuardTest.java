@@ -42,7 +42,7 @@ class D55ResilienceGuardTest {
     private static Path moduleRoot() {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         for (int i = 0; i < 8 && p != null; i++, p = p.getParent()) {
-            Path candidate = p.resolve("D55/D55_ToolCalling_SA");
+            Path candidate = p.resolve("D55/D55_MCP_PAVB");
             if (Files.isDirectory(candidate)) {
                 return candidate;
             }
@@ -254,9 +254,15 @@ class D55ResilienceGuardTest {
     @Test
     @DisplayName("RG-11 冻结面哈希逐字节不变（六 schema + 工具定义工厂）")
     void frozenHashesUnchanged() throws Exception {
+        // D132：b644bb0 骨架迁移把三件的代际字样 d54→d55 等长改写，语义面未动、字节面已变，故重锚：
+        // 两 schema 各仅 1 行 $id 变化（create_ticket_draft / query_spare_stock），逐行核对 properties、
+        // required、type、enum 零差异；工厂件仅 package/import/注释 9 行变化、行数 204 不变。
+        // 其余四件哈希与源逐位相同，锚未动。
+        // D135 二次重锚（2026-12-08 用户裁决破例改注释面）：工厂件仅注释文本变化、代码语义零改动，
+        // 逐处 diff 与字节增量见 docs\evidence\D55\r01\comment-fix-d135.txt；六 schema 锚未受牵连。
         Map<String, String> baseline = new LinkedHashMap<>();
         baseline.put("src/main/resources/tools/create_ticket_draft.schema.json",
-                "c545d42982bd408e4ff0d6ffbb793bf1768b6ce0f9df318b06a2985f634139a4");
+                "bb91d697a53e344f3c8a9974206fd9fd038b6adb8a455e037224cf8b9df707d7");
         baseline.put("src/main/resources/tools/get_device_status.schema.json",
                 "06d3024fe1b6ce43233e6f770bd5da31fa5e9ff86cce4ee4a80f53d7c1004e28");
         baseline.put("src/main/resources/tools/query_maintenance_ticket.schema.json",
@@ -264,11 +270,11 @@ class D55ResilienceGuardTest {
         baseline.put("src/main/resources/tools/query_spare_part.schema.json",
                 "ab7ae9f37c497cc1c9b6e29ceb6375be282c0458e1b74b493a1e7966f4364ea2");
         baseline.put("src/main/resources/tools/query_spare_stock.schema.json",
-                "9f369acb83547a41d4ec2719667dc6b6ec7333d8463e5859c9f7e3c5bdf032f6");
+                "27a0d063788f9d9786aaf339fcd19cd32d6107873d5d53c3e37ff61465811bdd");
         baseline.put("src/main/resources/tools/search_fault_manual.schema.json",
                 "fd51cb5a84afce85f4734d822f74e300032974bebad567acac40d1c086246c27");
         baseline.put("src/main/java/com/zl/d55/tool/ToolDefinitionFactory.java",
-                "7d0eed564fcd0f359ce2f7b4d95f6bb9f06b5cc2ce42fb44a2078474411aee77");
+                "32f1595d6f240fdd33cc036f9d9cede1618903626b39264becd709ba09dbeac0");
         for (Map.Entry<String, String> entry : baseline.entrySet()) {
             assertEquals(entry.getValue(), sha256(moduleRoot().resolve(entry.getKey())),
                     entry.getKey() + " 冻结件被改动（H51 硬熔断面）");
@@ -343,14 +349,15 @@ class D55ResilienceGuardTest {
     @DisplayName("RG-15 本代不改 pom、不增依赖：两 pom 字节数与本代开工实测一致")
     void pomsUnchanged() throws Exception {
         Path modulePom = moduleRoot().resolve("pom.xml");
-        // D55 重锚（本代开工实测，RG-15 语义不变）：模块 pom 8,852B 相对 D53 的 8,866B 少 14B，
-        // 逐行实测闭合 = artifactId D53_TTLAFR->D55_ToolCalling_SA(+8B) 与 description 代际改写(-22B)；
-        // 依赖面 21 条、plugin 2 条逐条对账差集为 0，故本代未触依赖（对账件 D55-s13 输出）。
-        assertEquals(8852L, Files.size(modulePom),
+        // D55 重锚（本代开工现算值，RG-15 语义不变：本代未触任何依赖）：模块 pom 8,851B、根 pom 6,240B，
+        // 与开工扫描件 D55-taskbook-scan-facts.md 的 F-18 逐字相同；依赖面 21 条、plugin 2 条对账差集 0
+        // （对账件见 evidence/D55/r01/dependency-availability.txt）。
+        // 注：前代由 D53 串长推算 8,852B/6,244B 的算式已失效——b644bb0 骨架把模块目录写成
+        // D55_MCP_PAVB（12 字符），而推算前提是 D55_ToolCalling_SA（18 字符）（偏差 D131）。
+        assertEquals(8851L, Files.size(modulePom),
                 "模块 pom 字节数漂移即依赖被改动（本代需求未触依赖，A-24 属纯源码守卫）");
         Path parentPom = moduleRoot().getParent().resolve("pom.xml");
-        // 根 pom 6,244B = D53 的 6,237B + 8B（<module> 名 D53_TTLAFR->D55_ToolCalling_SA）- 1B（D53 侧 </project> 前多一空行）
-        assertEquals(6244L, Files.size(parentPom), "根 pom 字节数漂移同上");
+        assertEquals(6240L, Files.size(parentPom), "根 pom 字节数漂移同上");
         String src = Files.readString(modulePom, StandardCharsets.UTF_8);
         assertFalse(src.contains("awaitility"), "禁借本代需求新增等待库依赖");
     }
@@ -400,21 +407,21 @@ class D55ResilienceGuardTest {
     }
 
     @Test
-    @DisplayName("RG-18 空洞类排版缺陷只登记不擅改（H51 冻结件内的 5 处命中面未被本轮触碰）")
+    @DisplayName("RG-18 空洞类排版缺陷只登记不擅改（H51 命中面未被触碰；工厂件仅按 D135 改注释并重锚）")
     void blankTokenDefectsAreRegisteredNotEdited() throws Exception {
         String meta = Files.readString(
                 moduleRoot().resolve("src/main/java/com/zl/d55/tool/meta/ToolRiskMetadata.java"),
                 StandardCharsets.UTF_8);
         assertTrue(meta.contains("T5 实例： 授权②新增") || meta.contains("T5 实例：授权②新增"),
                 "ToolRiskMetadata 属 H51 冻结面，本代不得改写其注释文本");
-        assertEquals("7d0eed564fcd0f359ce2f7b4d95f6bb9f06b5cc2ce42fb44a2078474411aee77",
+        assertEquals("32f1595d6f240fdd33cc036f9d9cede1618903626b39264becd709ba09dbeac0",
                 sha256(moduleRoot().resolve("src/main/java/com/zl/d55/tool/ToolDefinitionFactory.java")),
-                "工厂件冻结哈希不变=空洞回填未被擅自动手（回填词非唯一，自动回填必写错）");
+                "工厂件冻结哈希不变=空洞回填未被擅自动手（回填词非唯一，自动回填必写错）；本值系 D135 注释面修正后重锚（2026-12-08 用户裁决破例，仅改注释文本，代码语义零改动）");
     }
 
     @Test
-    @DisplayName("RG-19 主源码唯一改动面是 ToolExecutionService（禁无关注入）")
-    void onlyOneMainFileChangedInThisRound() throws Exception {
+    @DisplayName("RG-19 主源码改动面白名单：TES + D135 注释面 5 件（禁无关注入）")
+    void mainSourceChangeSetIsWhitelisted() throws Exception {
         Path source = moduleRoot().resolve("src/main/java/com/zl/d55/tool/ToolExecutionService.java");
         assertTrue(Files.isRegularFile(source));
         long bytes = Files.size(source);
@@ -424,6 +431,25 @@ class D55ResilienceGuardTest {
         assertTrue(bytes - baseline < 6000L,
                 "单守卫增量超 6KB 说明夹带了无关改动，现增量=" + (bytes - baseline) + "B");
         assertNotNull(ToolOutcome.valueOf("BACKEND_FAIL"));
+        // D135 闭合尺（2026-12-08 用户裁决改注释面后加装）：主源码不得再残留「指向从未存在的台账件」的旧指针形态。
+        // 尺形采指针形态而非裸文件名——更正说明文字本身合法提及该文件名，用裸串会误伤（S-101 同族教训）。
+        Path mainDir = moduleRoot().resolve("src/main/java/com/zl/d55");
+        for (String form : new String[] {"{@code probe\\d55-protocol.json}", "登记于 d55-protocol.json",
+                "见 d55-protocol.json", "与双文档登记"}) {
+            try (Stream<Path> walk = Files.walk(mainDir)) {
+                for (Path p : walk.filter(x -> x.toString().endsWith(".java")).toList()) {
+                    assertFalse(Files.readString(p).contains(form),
+                            "主源码残留虚假台账指针形态「" + form + "」 @ " + p.getFileName());
+                }
+            }
+        }
+        // 仅三件注释登记 SHA，故只这三件须指向真实台账；ToolContextKeys / ToolDescriptor 的注释登记的是
+        // 键形态与文档面（不含 SHA），强加同一尺会造成假红——尺与语义须一一对应。
+        for (String name : new String[] {"tool/ToolDefinitionFactory.java", "tool/ToolRegistry.java",
+                "tool/ToolExecutionService.java"}) {
+            assertTrue(Files.readString(mainDir.resolve(name)).contains("schema-sha256-r01.txt"),
+                    name + " 未指向真实 SHA 台账 schema-sha256-r01.txt");
+        }
     }
 
     @Test

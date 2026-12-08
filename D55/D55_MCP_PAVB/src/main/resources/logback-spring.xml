@@ -2,15 +2,15 @@
 <!--
   日志配置（Spring Boot 3.5.x / Logback）
   - pattern 通过 %X{requestId} 输出 TraceIdFilter 写入 MDC 的请求标识，同一请求的过滤器/切面/业务日志可关联；
-  - 日志目录由系统属性或环境变量 APP_LOG_HOME 覆盖，默认指向本仓约定的 M4-Java/logs；
+  - 日志目录由系统属性或环境变量 APP_LOG_HOME 覆盖，默认指向本仓约定的 M5-Java/logs；
   - 访问日志统一使用名为 ACCESS_LOG 的 Logger，输出为单行 JSON，便于检索与采集。
 -->
 <configuration>
 
-    <!-- 可通过 -DAPP_LOG_HOME=... 或环境变量覆盖；默认写入本仓约定的 M4-Java/logs 目录。
+    <!-- 可通过 -DAPP_LOG_HOME=... 或环境变量覆盖；默认写入本仓约定的 M5-Java/logs 目录。
          整改：原默认值误指同级 M3-Java 仓（骨架继承缺陷，M3-Java/logs与本仓每轮任务书给定的日志目录不符，
-         现改指 M4-Java/logs；机器锁见 D55ConfigConsistencyTest#logHomeStaysInThisLine。 -->
-    <property name="LOG_HOME" value="${APP_LOG_HOME:-E:/AI/project/AI-Learning-one/M4-Java/logs}"/>
+         D55 代再改指 M5-Java/logs；漂移链（逐代半整改，本代收口）：原默认 M3-Java -> D54 改 M4-Java -> D55 改 M5-Java；机器锁见 D55ConfigConsistencyTest#logHomeStaysInThisLine。 -->
+    <property name="LOG_HOME" value="${APP_LOG_HOME:-E:/AI/project/AI-Learning-one/M5-Java/logs}"/>
 
     <property name="CONSOLE_PATTERN"
               value="%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%thread] [requestId=%X{requestId}] %cyan(%logger{36}) - %msg%n"/>

@@ -58,7 +58,8 @@ public record ToolDescriptor(String name,
     /**
      * T6 开关键。命名走<b>无代际号</b>形态（app.ticket.draft.enabled）——
      * 原因见偏差 D37：T3 键 {@code D55_TOOL_T3_ENABLED} 带代际号已致注入静默无效，
-     * 本代新键禁复制该错误形态；双形态共存登记于 {@code d55-protocol.json}。
+     * 本代新键禁复制该错误形态；双形态共存这一事实由本代守卫与状态件偏差册（`docs\evidence\D55\r01\iteration_records\D55_state_R01.md` §9）登记。
+     * 原指向的 `d55-protocol.json` 在本仓不存在（偏差 D135，2026-12-08 用户裁决后改注释面闭合）。
      */
     public static final String T6_ENABLED_KEY = "app.ticket.draft.enabled";
     /** T6 去重窗口秒键（<b>H25</b> 全仓唯一读取点，默认值只写在 application.yml）。 */

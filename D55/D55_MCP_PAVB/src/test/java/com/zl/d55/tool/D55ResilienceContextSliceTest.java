@@ -166,7 +166,7 @@ class D55ResilienceContextSliceTest {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         Path source = null;
         for (int i = 0; i < 8 && p != null; i++, p = p.getParent()) {
-            Path candidate = p.resolve("D55/D55_ToolCalling_SA/src/main/java/com/zl/d55/tool/ToolAuditRecorder.java");
+            Path candidate = p.resolve("D55/D55_MCP_PAVB/src/main/java/com/zl/d55/tool/ToolAuditRecorder.java");
             if (Files.isRegularFile(candidate)) {
                 source = candidate;
                 break;
@@ -297,11 +297,11 @@ class D55ResilienceContextSliceTest {
     private static Path moduleRoot() {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         for (int i = 0; i < 8 && p != null; i++, p = p.getParent()) {
-            if (p.getFileName() != null && "D55_ToolCalling_SA".equals(p.getFileName().toString())) {
+            if (p.getFileName() != null && "D55_MCP_PAVB".equals(p.getFileName().toString())) {
                 return p;
             }
         }
-        throw new IllegalStateException("D55_ToolCalling_SA 模块根定位失败，本件尺度失效，禁记为通过");
+        throw new IllegalStateException("D55_MCP_PAVB 模块根定位失败，本件尺度失效，禁记为通过");
     }
 
     private static String toStringArray(java.util.Collection<String> values) {

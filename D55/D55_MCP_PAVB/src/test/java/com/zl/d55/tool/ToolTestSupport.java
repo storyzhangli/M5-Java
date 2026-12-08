@@ -24,7 +24,7 @@ final class ToolTestSupport {
     private ToolTestSupport() {
     }
 
-    /** 仓库 docs 目录（E:\...\M4-Java\docs）。找不到=直接抛断言。 */
+    /** 仓库 docs 目录（本仓 = M5-Java\docs）。找不到=直接抛断言。 */
     static Path repoDocs() {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         for (int i = 0; i < 8 && p != null; i++, p = p.getParent()) {
@@ -36,8 +36,27 @@ final class ToolTestSupport {
         throw new IllegalStateException("证据根 docs\\evidence 未从 user.dir 向上定位到，拒绝静默跳过留证");
     }
 
+    /**
+     * 前置件快照根（D55 轮建，溯源见 docs\evidence\D55\r01\prereq-m5\README.md）。
+     * 缺失即抛，禁静默跳过：快照缺件时下游断言失去判别力，必须显式暴露为 FAIL 而非绿。
+     */
+    static Path prereqRoot() {
+        Path root = repoDocs().resolve("evidence").resolve("D55").resolve("r01").resolve("prereq-m5");
+        if (!Files.isDirectory(root)) {
+            throw new IllegalStateException("前置件快照根缺失：" + root);
+        }
+        return root;
+    }
+
+    /**
+     * D45 冻结契约原文入口（偏差 D131 收口，跨仓依赖处置见 D133）。
+     * M5 仓证据链自 D55 起，b644bb0 骨架迁移只带测试树未带 D45 证据树，原 "evidence/D45/r01"
+     * 在本仓恒不存在（首轮回归 15 红即此因）。处置取逐字节快照而非两条歧路：
+     * ① 不伪造 docs\evidence\D45 —— 那会把「M4 产的 D45 证据」写成「本仓 D45 代证据」，破证据 lineage；
+     * ② 不运行期回溯 M4-Java 绝对路径 —— 那会让本仓测试跨仓依赖，换机/换仓即红，且违 L0 跨仓约束。
+     */
     static Path d45Asset(String relative) {
-        return repoDocs().resolve("evidence").resolve("D45").resolve("r01").resolve(relative);
+        return prereqRoot().resolve("D45").resolve("r01").resolve(relative);
     }
 
     static Path d55Evidence(String relative) {

@@ -328,8 +328,10 @@ class D55CatalogGuardTest {
     @Test
     @DisplayName("CAT-11 目录文档在盘且双口径齐备——59 与 80 同时出现（防文档与代码漂移）")
     void catalogDocumentCarriesBothCounts() {
+        // 同 CAT-13：读前置快照而非本代路径（D55 无接口目录交付项）。
         Path doc = D55E2eSupport.repoRoot().resolve("docs").resolve("evidence").resolve("D55")
-                .resolve("r01").resolve("api-tool-catalog.md");
+                .resolve("r01").resolve("prereq-m5").resolve("D54").resolve("r01")
+                .resolve("api-tool-catalog.md");
         assertTrue(Files.exists(doc), "接口与工具目录须已产出: " + doc);
         String text = D55E2eSupport.readText(doc);
         assertTrue(text.contains("59") && text.contains("80"),
@@ -341,12 +343,13 @@ class D55CatalogGuardTest {
     @DisplayName("CAT-12 §6 交付件名逐字在盘——六件缺任一项即失败（禁改名凑数）")
     void namedDeliverablesExist() {
         Path root = D55E2eSupport.repoRoot();
+        // 前代交付件按名逐字在册（禁改名凑数）：D55 不重复产出这些件，只验前置链完整（D131/D133）。
         List<String> expected = List.of(
-                "docs/evidence/D55/r01/tool-calling-acceptance-report.md",
-                "docs/evidence/D55/r01/api-tool-catalog.md",
-                "docs/evidence/D55/r01/demo/demo-script.md",
-                "docs/evidence/D55/r01/demo/demo-run-transcript.jsonl",
-                "docs/evidence/D55/r01/demo/demo-preflight.ps1");
+                "docs/evidence/D55/r01/prereq-m5/D54/r01/tool-calling-acceptance-report.md",
+                "docs/evidence/D55/r01/prereq-m5/D54/r01/api-tool-catalog.md",
+                "docs/evidence/D55/r01/prereq-m5/D54/r01/demo/demo-script.md",
+                "docs/evidence/D55/r01/prereq-m5/D54/r01/demo/demo-run-transcript.jsonl",
+                "docs/evidence/D55/r01/prereq-m5/D54/r01/demo/demo-preflight.ps1");
         List<String> missing = new ArrayList<>();
         for (String rel : expected) {
             if (!Files.exists(root.resolve(rel.replace('/', java.io.File.separatorChar)))) {
@@ -359,8 +362,11 @@ class D55CatalogGuardTest {
     @Test
     @DisplayName("CAT-13 目录件不含跨代混用与占位残留——TODO/待补/XXX 零命中")
     void catalogDocumentHasNoPlaceholders() {
+        // CAT-13 对象是 D54 交付的目录件（D55 属边界核验轮，不产接口目录），本代核其快照在册性：
+        // 前代交付件若被改写，占位残留判据即失去拦截力（偏差 D131/D133）。
         Path doc = D55E2eSupport.repoRoot().resolve("docs").resolve("evidence").resolve("D55")
-                .resolve("r01").resolve("api-tool-catalog.md");
+                .resolve("r01").resolve("prereq-m5").resolve("D54").resolve("r01")
+                .resolve("api-tool-catalog.md");
         String text = D55E2eSupport.readText(doc).toLowerCase(Locale.ROOT);
         // 词界尺而非子串尺：目录里必然出现 PromptTemplateController 这类标识符，
         // 子串扫 template 会把它当成模板残留判红（首轮实测即如此）。

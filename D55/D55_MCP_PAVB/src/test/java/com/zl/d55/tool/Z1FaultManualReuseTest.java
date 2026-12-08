@@ -65,7 +65,7 @@ class Z1FaultManualReuseTest {
             toolDir = toolDir.getParent();
         }
         assertTrue(toolDir != null, "未定位到仓库根（含 D49 目录）");
-        Path pkg = toolDir.resolve("D55/D55_ToolCalling_SA/src/main/java/com/zl/d55/tool");
+        Path pkg = toolDir.resolve("D55/D55_MCP_PAVB/src/main/java/com/zl/d55/tool");
         List<String> violations = new ArrayList<>();
         try (Stream<Path> files = Files.list(pkg)) {
             for (Path f : files.toList()) {

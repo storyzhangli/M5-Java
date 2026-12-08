@@ -49,10 +49,10 @@ class D55ContractTest {
         // 这不是放宽契约——下面第二行以「反向归一 + 重算哈希」把定性做成机器证明：
         // 把本件内的 zl.d51 还原成 zl.d50 后，哈希必须恰等于 D50 基准；
         // 任何内容级改动（字段、约束、描述）都会让该等式失败，比裸比哈希更有判别力。
-        // zl.d55（本件内 zl.d5x 仅 1 处，实测偏移 81），本代 SHA = 9f369acb…、字节仍 1,306
-        // （等长 token 替换），D52 基准 = e1119b58…。反向归一自证：把本件 zl.d55 还原为 zl.d52
-        // 后哈希恰等于 D52 基准 → 两处差异仅由 $id 代际 token 造成，非内容级改动。
-        assertEquals("9f369acb83547a41d4ec2719667dc6b6ec7333d8463e5859c9f7e3c5bdf032f6",
+        // zl.d55（本件内 zl.d5x 仅 1 处，实测偏移 81），本代 SHA = 27a0d063…、字节仍 1,306
+        // （等长 token 替换）。锚由 9f369acb…（M4/D54 实测）前移：b644bb0 把 zl.d54→zl.d55 等长改写
+        // （偏差 D132）。反向归一自证仍指向 D52 基准 e1119b58… 逐字成立 → 差异仅由 $id 代际 token 造成。
+        assertEquals("27a0d063788f9d9786aaf339fcd19cd32d6107873d5d53c3e37ff61465811bdd",
                 sha256Of(ToolDefinitionFactory.T5_SCHEMA_RESOURCE),
                 "T5 本代件 SHA 与 D55 实测锚不符（本行只在件内容变动时红）");
         assertEquals("e1119b58b4c8613dc82ab6ce7e134907b0da0134c7846ff17aab6151e93d0443",

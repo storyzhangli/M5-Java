@@ -75,6 +75,19 @@ class D55EndToEndApprovalTest {
         sink = D55E2eSupport.d55Evidence("r01/e4-approval-chain.jsonl");
     }
 
+    /**
+     * 本类凭据自备（缺陷修复，偏差 D134）：首轮回归 U4 十红（真 HTTP 全落 4030「认证缺失」）根因不是
+     * 认证层坏，而是本类不自建认证主体、依赖 D55EndToEndDemoChainTest / D55EndToEndIdempotencyTest 里的
+     * ensurePrincipals 先跑——首轮实际类序 U4 排在这两类之前（见 evidence/D55/r01/mvn-full-regression.log
+     * 的 Running 序），真库 one_auth_principal 当时仅存 D54 代 4 行（18:11 只读探针实测），D55 四枚令牌
+     * 哈希全部缺位。ensurePrincipals 幂等（按 token_sha256 命中即跳过），本类自备后不再受类序与跨轮残留影响。
+     */
+    @BeforeEach
+    void seedPrincipalsForThisClass() {
+        int total = D55E2eSupport.ensurePrincipals(jdbc);
+        assertTrue(total >= 4, "认证主体须至少含本代 4 枚凭据，实测表行数=" + total);
+    }
+
     @AfterAll
     void tearDown() {
         int removed = D55E2eSupport.cleanupOwnDrafts(jdbc);

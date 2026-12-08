@@ -9,7 +9,13 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.retry.NonTransientAiException;
 import org.springframework.ai.retry.TransientAiException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -20,6 +26,8 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
  * 全局异常处理器。
  *
  * <p>将各类异常归一为统一 {@link Result} 结构（HTTP 状态保持 200，业务结果通过 code 区分）。
+ * 该「恒 200」契约的<b>唯一例外</b>见 {@link #handleRoutingFamily(Exception)}：请求根本没进入
+ * 业务层的容器级异常（未注册路由 / 方法不支持 / 媒体类型不支持）按 HTTP 原语义回 4xx。
  * 对外响应<b>只包含固定/安全提示，绝不回显异常堆栈、上游原始报文、请求头或 API Key</b>；
  * 详细诊断信息仅写入服务端日志。</p>
  */
@@ -119,6 +127,60 @@ public class GlobalExceptionHandler {
         log.error("模型调用失败，分类: {}，异常类型: {}",
                 ex.getCategory(), ex.getClass().getSimpleName());
         return Result.fail(ex.getCategory().getResultCode());
+    }
+
+    /**
+     * 容器级「请求未进入业务层」异常族：未注册路由 / 方法不支持 / 媒体类型不支持。
+     *
+     * <p><b>为什么单列（(M4/D54) D116 的主流修法，2026-12-08 用户裁决授权）</b>：此前三类容器异常
+     * 全部落入兜底 {@link #handleUnexpected(Exception)}，被折成 HTTP 200 + {@code code=5000}
+     * 「系统繁忙」。后果有两层：① 调用方无法分辨「我把路径 / 动词 / Content-Type 写错了」与
+     * 「服务端真的故障了」，故障告警被调用方缺陷污染；② 与测试层自相矛盾——MockMvc 侧
+     * {@code D55ApprovalApiTest#rejectGetVerb} 断言的是 {@code status().isMethodNotAllowed()}
+     * （standalone 装配只挂 {@code AccessDeniedAdvice}，不挂本类），真实容器同一请求却回 200/5000，
+     * 同一异常两套语义。</p>
+     *
+     * <p><b>修法</b>：按 RFC 9110 回原生状态码（404 / 405 / 415），响应体仍是统一 {@link Result}，
+     * 且 {@code code} 取与状态码同值，使只看 body 的旧调用方同样可辨。「恒 200」契约只覆盖
+     * <b>业务结果</b>（参数、权限、领域冲突、系统故障），不覆盖「请求未进入业务层」这一传输面事实。</p>
+     *
+     * <p><b>未扩 {@link ResultCode} 封闭枚举</b>（L1，本轮未获该项授权）：可辨识性由 HTTP 状态码
+     * 与固定文案承载；异常类型只写服务端日志，对外不说存在哪些正确路径（防路径探测外泄）。</p>
+     */
+    @ExceptionHandler({
+            NoHandlerFoundException.class,
+            NoResourceFoundException.class,
+            HttpRequestMethodNotSupportedException.class,
+            HttpMediaTypeNotSupportedException.class
+    })
+    public ResponseEntity<Result<Void>> handleRoutingFamily(Exception ex) {
+        HttpStatus status = routingStatus(ex);
+        // 只记类型与状态码：不回显请求体、请求头与完整路径
+        log.warn("请求未达业务层，异常类型={}，按 HTTP 语义回 {}",
+                ex.getClass().getSimpleName(), status.value());
+        return ResponseEntity.status(status).body(Result.fail(status.value(), routingHint(ex)));
+    }
+
+    /** 异常类型 -&gt; HTTP 状态码的唯一映射点（禁在别处重复判定，防两套码面漂移）。 */
+    private static HttpStatus routingStatus(Exception ex) {
+        if (ex instanceof HttpRequestMethodNotSupportedException) {
+            return HttpStatus.METHOD_NOT_ALLOWED;
+        }
+        if (ex instanceof HttpMediaTypeNotSupportedException) {
+            return HttpStatus.UNSUPPORTED_MEDIA_TYPE;
+        }
+        return HttpStatus.NOT_FOUND;
+    }
+
+    /** 对外稳定文案：只说哪一类写错了，不说服务上有哪些可用路径。 */
+    private static String routingHint(Exception ex) {
+        if (ex instanceof HttpRequestMethodNotSupportedException) {
+            return "该资源不支持此请求方法，请核对 HTTP 动词";
+        }
+        if (ex instanceof HttpMediaTypeNotSupportedException) {
+            return "请求内容类型不被支持，请使用 application/json";
+        }
+        return "请求的路径不存在，请核对接口前缀与路径变量";
     }
 
     /**

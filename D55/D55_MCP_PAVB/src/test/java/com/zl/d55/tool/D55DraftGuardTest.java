@@ -168,7 +168,9 @@ class D55DraftGuardTest {
     @Test
     @DisplayName("G-07 §5.2：本代并发测试未引入 awaitility（按 import/调用形态判，非裸词）")
     void noAwaitilityInCurrentGenConcurrencyTest() throws Exception {
-        Path self = Path.of("src/test/java/com/zl/d55/tool/D51DraftConcurrencyTest.java")
+        // b644bb0 骨架迁移把前代测试类统一改成本代前缀（原 D51DraftConcurrencyTest.java，偏差 D132），
+        // 此处按盘上实存件名定位；作用域仍为该并发件本体。
+        Path self = Path.of("src/test/java/com/zl/d55/tool/D55DraftConcurrencyTest.java")
                 .toAbsolutePath().normalize();
         assertTrue(Files.exists(self), "本类作用域文件不存在：" + self);
         String text = Files.readString(self, StandardCharsets.UTF_8);

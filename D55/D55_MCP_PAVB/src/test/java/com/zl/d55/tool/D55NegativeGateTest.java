@@ -24,7 +24,7 @@ class D55NegativeGateTest {
     private static Path mainSrcRoot() {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         for (int i = 0; i < 8 && p != null; i++, p = p.getParent()) {
-            Path candidate = p.resolve("D55/D55_ToolCalling_SA/src/main/java");
+            Path candidate = p.resolve("D55/D55_MCP_PAVB/src/main/java");
             if (Files.isDirectory(candidate)) {
                 return candidate;
             }

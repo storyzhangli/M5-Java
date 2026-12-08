@@ -267,8 +267,13 @@ class D55EndToEndDemoChainTest {
     @Test
     @DisplayName("CHN-13 E1 真模型未授权——协议件须显式登记 NOT RUN 而非 PASS（四码不互洗）")
     void protocolRecordsE1AsNotRun() throws Exception {
-        Path protocol = D55E2eSupport.d55Evidence("probe/d55-protocol.json");
-        assertTrue(java.nio.file.Files.exists(protocol), "协议件须存在（本代三件建件之一）");
+        // 协议台账属前代冻结面（D55 未重做协议冻结，任务书 §0.4 不授权建新一代协议件）。原写法
+        // d55Evidence("probe/d55-protocol.json") 指向本仓不存在的件（迁移把 d54 字样改成本代所致，
+        // 偏差 D131）；改读带溯源的逐字节快照。主源码注释里的 d55-protocol.json 悬空指向另登记 D135。
+        Path protocol = D55E2eSupport.repoRoot().resolve("docs").resolve("evidence").resolve("D55")
+                .resolve("r01").resolve("prereq-m5").resolve("D54").resolve("probe")
+                .resolve("d54-protocol.json");
+        assertTrue(java.nio.file.Files.exists(protocol), "前代协议台账快照须在册（缺件即判红，禁静默跳过）");
         JsonNode node = MAPPER.readTree(java.nio.file.Files.readString(protocol, StandardCharsets.UTF_8));
         JsonNode e1 = node.at("/endToEnd/E1");
         assertFalse(e1.isMissingNode(), "协议件须含 endToEnd.E1 节点");

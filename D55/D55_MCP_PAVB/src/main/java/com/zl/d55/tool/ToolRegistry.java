@@ -103,8 +103,9 @@ public class ToolRegistry {
      * T5 装配（P3）：委托同一入口 {@link SpareStockTool#search}；
      * inputSchema=T5 件（oneOf 二选一）；开关键真值源 {@link ToolDescriptor#T5_ENABLED_KEY}。
      *
-     * <p>SHA 锚不在本类重复书写——台账唯一落点 {@code probe\d55-protocol.json}，
-     * 其注释锚与实测的失配已登记为待拍板项（见 D55_state_R01 §5 P-1）。</p>
+     * <p>SHA 锚不在本类重复书写——台账唯一落点 ``docs\evidence\D55\r01\schema-sha256-r01.txt``，
+     * 原指向件（probe 目录下的 d55-protocol 台账）在本仓从未生成，指针自始悬空——偏差 D135，
+     * 2026-12-08 用户裁决后改注释面闭合；处置与判据登记于 D55_state_R01 §9。</p>
      */
     @Bean
     public ToolCallback spareStockToolCallback(SpareStockTool spareStockTool) {
@@ -120,7 +121,7 @@ public class ToolRegistry {
 
     /**
      * T6 装配：与执行体委托同一入口 {@code TicketDraftTool#create}（C12 双入口等价）；
-     * inputSchema=T6 件逐字节原文（本代净新增，SHA 登记 {@code probe\d55-protocol.json}）。
+     * inputSchema=T6 件逐字节原文（本代净新增，SHA 登记 ``schema-sha256-r01.txt``）。
      * 开关键真值源 {@link ToolDescriptor#T6_ENABLED_KEY}；
      * 注意装配 Bean 存在性 ≠ 启用，禁用态模型可见但执行层 DISABLED 显式回断（H27 同族纪律）。
      */

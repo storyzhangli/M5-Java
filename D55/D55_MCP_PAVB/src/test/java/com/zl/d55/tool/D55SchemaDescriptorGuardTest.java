@@ -399,9 +399,10 @@ class D55SchemaDescriptorGuardTest {
     @DisplayName("D-12 T5 Schema 与 D49 件仅 $id/description 不同，校验结构逐字节等（P-1 定性）")
     void t5SchemaDiffersFromD49OnlyInAnnotationKeywords() throws Exception {
         // D49 件不在 classpath（跨模块），按仓库相对路径取；解析不到即抛，禁静默跳过。
-        java.nio.file.Path d49 = java.nio.file.Path.of(
-                "..", "..", "D49", "D49_ROQOSPI",
-                "src/main/resources/tools/query_spare_stock.schema.json").normalize();
+        // D55 收口（D131/D133）：本仓无 D49 模块目录，原 "../../D49/D49_ROQOSPI/..." 属跨仓相对路径，
+        // 换仓即失效；改读逐字节快照（源件与哈希见 prereq-m5/README.md），判别力不变。
+        java.nio.file.Path d49 = ToolTestSupport.prereqRoot().resolve("D49").resolve("r01")
+                .resolve("query_spare_stock.schema.json").normalize();
         assertTrue(java.nio.file.Files.exists(d49),
                 "D49 T5 件不可达，本断言失去判别力：" + d49.toAbsolutePath());
 

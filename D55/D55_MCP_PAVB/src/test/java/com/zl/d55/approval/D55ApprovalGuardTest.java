@@ -336,7 +336,8 @@ class D55ApprovalGuardTest {
     @Test
     @DisplayName("GR-14 中文「批准」不在判据模式集内（上一轮连带误判的固化）")
     void cjkTokenNotInPatternSet() throws IOException {
-        String guardTest = readSource("src/test/java/com/zl/d55/tool/D51DraftGuardTest.java");
+        // 件名随 b644bb0 骨架改前缀（原 D51DraftGuardTest.java，偏差 D132），此处按盘上实存件定位。
+        String guardTest = readSource("src/test/java/com/zl/d55/tool/D55DraftGuardTest.java");
         boolean hasCjkPattern = guardTest.contains("\"批准\"") || guardTest.contains("'批准'");
         assertFalse(hasCjkPattern,
                 "守卫件的模式集若含中文词，则本用例判据须重议；当前不含，中文词不计命中");

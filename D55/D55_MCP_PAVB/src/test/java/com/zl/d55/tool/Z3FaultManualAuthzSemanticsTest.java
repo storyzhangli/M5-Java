@@ -112,7 +112,7 @@ class Z3FaultManualAuthzSemanticsTest {
         }
         assertNotNull(svc);
         List<String> lines = Files.readAllLines(
-                svc.resolve("D55/D55_ToolCalling_SA/src/main/java/com/zl/d55/document/retrieval/SimilaritySearchService.java"),
+                svc.resolve("D55/D55_MCP_PAVB/src/main/java/com/zl/d55/document/retrieval/SimilaritySearchService.java"),
                 StandardCharsets.UTF_8);
         int assemble = -1;
         int search = -1;

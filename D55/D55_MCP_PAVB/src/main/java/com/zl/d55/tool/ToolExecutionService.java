@@ -99,7 +99,7 @@ public class ToolExecutionService {
      *
      * <p><b>DEF-A 整改（R01 缺陷扫描）</b>：原写作 {@code 3L * 8000L + 5000L}——把 catalog
      * 的 T3/T4/T5=8000、T2=5000 <b>又抄了一遍</b>。那是第四处 deadline 副本（另三处：
-     * {@link ToolRiskMetadata} 常量、{@code d55-protocol.json} 台账、yml 注释推导），
+     * {@link ToolRiskMetadata} 常量、``docs\evidence\D55\r01\schema-sha256-r01.txt`` 台账（原指向件不存在，偏差 D135 已修）、yml 注释推导），
      * 三处任一改动本处不随之变，链级预算会静默失真且无任何测试报警。</p>
      *
      * <p>现改为由唯一真值源 {@link ToolRiskMetadata} 的 deadline 求和推导：一个回合内

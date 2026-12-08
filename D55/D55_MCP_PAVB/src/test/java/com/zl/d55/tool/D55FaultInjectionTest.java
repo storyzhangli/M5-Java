@@ -479,9 +479,11 @@ class D55FaultInjectionTest {
     @Test
     @DisplayName("FI-13 注入全程不触冻结面：六 schema 与 ToolDefinitionFactory 哈希逐字节不变")
     void injectionLeavesFrozenContractUntouched() throws Exception {
+        // D132：两枚锚由 M4/D54 实测值前移到本仓实测值——b644bb0 骨架把两件的 $id 里 zl.d54 等长改写为
+        // zl.d55（各 1 行、字节数不变），校验结构逐行核对零差异；其余四件哈希与源逐位相同，锚未动。
         Map<String, String> expected = Map.of(
                 "create_ticket_draft.schema.json",
-                "c545d42982bd408e4ff0d6ffbb793bf1768b6ce0f9df318b06a2985f634139a4",
+                "bb91d697a53e344f3c8a9974206fd9fd038b6adb8a455e037224cf8b9df707d7",
                 "get_device_status.schema.json",
                 "06d3024fe1b6ce43233e6f770bd5da31fa5e9ff86cce4ee4a80f53d7c1004e28",
                 "query_maintenance_ticket.schema.json",
@@ -489,7 +491,7 @@ class D55FaultInjectionTest {
                 "query_spare_part.schema.json",
                 "ab7ae9f37c497cc1c9b6e29ceb6375be282c0458e1b74b493a1e7966f4364ea2",
                 "query_spare_stock.schema.json",
-                "9f369acb83547a41d4ec2719667dc6b6ec7333d8463e5859c9f7e3c5bdf032f6",
+                "27a0d063788f9d9786aaf339fcd19cd32d6107873d5d53c3e37ff61465811bdd",
                 "search_fault_manual.schema.json",
                 "fd51cb5a84afce85f4734d822f74e300032974bebad567acac40d1c086246c27");
         Path tools = moduleMain().resolve("resources/tools");
@@ -525,7 +527,7 @@ class D55FaultInjectionTest {
     private static Path moduleMain() {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         for (int i = 0; i < 8 && p != null; i++, p = p.getParent()) {
-            Path candidate = p.resolve("D55/D55_ToolCalling_SA/src/main");
+            Path candidate = p.resolve("D55/D55_MCP_PAVB/src/main");
             if (Files.isDirectory(candidate)) {
                 return candidate;
             }
@@ -536,7 +538,7 @@ class D55FaultInjectionTest {
     private static Path moduleTest() {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         for (int i = 0; i < 8 && p != null; i++, p = p.getParent()) {
-            Path candidate = p.resolve("D55/D55_ToolCalling_SA/src/test");
+            Path candidate = p.resolve("D55/D55_MCP_PAVB/src/test");
             if (Files.isDirectory(candidate)) {
                 return candidate;
             }

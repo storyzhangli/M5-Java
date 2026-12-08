@@ -146,7 +146,7 @@ class D55ConfigConsistencyTest {
         assertTrue(text.contains("<module>" + moduleName + "</module>"),
                 "根 pom 的 module 须等于实际目录名 " + moduleName + "，实得片段：" + firstModuleLine(text));
         assertFalse(text.contains("D53" + "_TTLAFR"), "根 pom 仍残留上一代模块名");
-        assertFalse(moduleName.contains("TTLAFR"), "模块目录名须为本代 D55_ToolCalling_SA");
+        assertFalse(moduleName.contains("TTLAFR"), "模块目录名须为本代 D55_MCP_PAVB");
     }
 
     @Test
@@ -187,7 +187,7 @@ class D55ConfigConsistencyTest {
             }
         }
         assertFalse(activeLine.isEmpty(), "未找到 LOG_HOME 生效行");
-        assertTrue(activeLine.contains("M4-Java/logs"), "LOG_HOME 默认须指本线 M4-Java/logs，实得 " + activeLine);
+        assertTrue(activeLine.contains("M5-Java/logs"), "LOG_HOME 默认须指本线 M5-Java/logs，实得 " + activeLine);
         assertFalse(activeLine.contains("M3-Java/logs"),
                 "D55 整改：骨架原默认把访问日志写向同级 M3-Java 仓（实测 M3-Java/logs 下有 D25..D55），"
                         + "与本线任务书给定的日志目录冲突，禁止改回");

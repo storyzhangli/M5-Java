@@ -52,7 +52,9 @@ public final class ToolContextKeys {
      * <p><b>D55-CONTRACT-EXT-3 登记</b>：D45 冻结五禁之外追加 {@code ownerId}（R03 归属门禁
      * 语义的模型侧禁入位）与 {@code sessionId}（T3 authzRule「模型参数不含会话指针」的
      * 剥离面强制）——两键均为身份/寻址语义，剥离=忽略纪律不变；不回改 D45 冻结件，
-     * 经 d55-protocol.json 与双文档登记。</p>
+     * 经本代两份技术文档（``docs\proj_docs\D55\``）与状态件偏差册 §9 登记。</p>
+     * <p>原注释指向的 ``d55-protocol.json`` 在本仓从未存在，且其前身 (M4/D54) ``d54-protocol.json`` 内亦无
+     * ``schemaSha256`` 键（实测 0 命中）——偏差 D135，2026-12-08 用户裁决后改注释面闭合。</p>
      */
     public static final String[] FORBIDDEN_IDENTITY_FIELDS = {
             "tenantId", "deptId", "deviceScopes", "role", "userId", "ownerId", "sessionId"

@@ -51,7 +51,7 @@ public final class ToolDefinitionFactory {
         return readRaw(T1_SCHEMA_RESOURCE);
     }
 
-    /** T2 Schema 的 classpath 资源路径（构建期逐字节复制自 D45，SHA 见 d55-protocol.json）。 */
+    /** T2 Schema 的 classpath 资源路径（构建期逐字节复制自 D45，SHA 见 ``docs\evidence\D55\r01\schema-sha256-r01.txt`` 台账）。 */
     public static final String T2_SCHEMA_RESOURCE = "tools/search_fault_manual.schema.json";
 
     /** T2 description 逐字取 D45 tool-catalog search_fault_manual.description（H4 原样消费）。 */
@@ -77,7 +77,7 @@ public final class ToolDefinitionFactory {
 
     /**
      * T3 Schema 的 classpath 资源路径（D48 R01 KP3 逐字节迁入自 D45，
-     * SHA-256=82EAC28F…D9E8FF 登记于 d55-protocol.json schemaSha256）。
+     * SHA-256=82EAC28F…D9E8FF 登记于 ``schema-sha256-r01.txt``，测试锚 ``D55ContractTest#schemaShasIdentical``）。
      */
     public static final String T3_SCHEMA_RESOURCE = "tools/query_maintenance_ticket.schema.json";
 
@@ -104,7 +104,7 @@ public final class ToolDefinitionFactory {
 
     /**
      * T4 Schema 的 classpath 资源路径（KP3 逐字节迁入自 D45，
-     * SHA-256=AB7AE9F3…64EA2（1017B）登记于 d55-protocol.json schemaSha256；H5 恒等断言对象）。
+     * SHA-256=AB7AE9F3…64EA2（1017B）登记于 ``schema-sha256-r01.txt``；H5 恒等断言对象（同方法锚）。
      * 旧注释「禁顺手迁入」属 D1 放大表述，已按契约原文纠偏。
      */
     public static final String T4_SCHEMA_RESOURCE = "tools/query_spare_part.schema.json";
@@ -171,7 +171,7 @@ public final class ToolDefinitionFactory {
 
     /**
      * T6 Schema 的 classpath 资源路径（ 净新增第 6 件，非 D45 冻结件，无逐字节旁证）。
-     * 件名与 SHA 登记于 {@code d55-protocol.json} schemaSha256；既有 5 件锚值不受影响。
+     * 件名与 SHA 登记于 ``docs\evidence\D55\r01\schema-sha256-r01.txt``（本代实算，与测试锚逐字互证）；既有 5 件锚值不受影响。
      */
     public static final String T6_SCHEMA_RESOURCE = "tools/create_ticket_draft.schema.json";
 
