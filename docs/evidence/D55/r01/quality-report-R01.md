@@ -61,7 +61,7 @@
 > - `docs\evidence\D55` 递归 **95** 件 = 本代自撰 **61**（mtime ≥ 12-08 15:00，含 `prereq-m5\README.md`）+ 只读快照复制 **34**（全在 `prereq-m5\` 内，`Copy-Item` 保留源 mtime 故早于本窗；已验证「早于本窗」34 件的路径 **34/34** 命中 `prereq-m5`，prereq 外例外 **0**，逐件与 M4 源 SHA-256 一致）。
 > - `docs\proj_docs\D55` **2** 件（两份技术文档，均本代）。`docs\temp_docs\D55` **23** 件 = 用户提供 3（任务书 / 扫描件 / A-41 verbatim）+ 本代探针与尺 **20**。仓根 `.gitattributes` **1** 件。
 > - **本代自撰合计 = 61 + 2 + 20 + 1 = 84 件**。下表按「件组」列示，故行数少于件数。
-> - **2026-12-09 现算更正值（取代上方 84，S-102 同族再现）**：`docs\evidence\D55` 递归 **102** 件，扣 `prereq-m5` 快照 **35** 件（34 快照 + README）= 本窗 **67**；`docs\temp_docs\D55` 递归 **23** 件扣用户提供 **3** = 本代 **20**；`docs\proj_docs\D55` **2** 件 → **自撰合计 67 + 20 + 2 = 89 件**。
+> - **2026-12-09 现算更正值（取代上方 84，S-102 同族再现；本行于 r9 终校二次复算，取代中途曾记的 89）**：`docs\evidence\D55` 递归 **106** 件，扣 `prereq-m5` 快照 **35** 件（34 快照 + README）= 本窗 **71**；`docs\temp_docs\D55` **23** 件扣用户提供 **3** = 本代 **20**；`docs\proj_docs\D55` **2** 件 → **自撰合计 71 + 20 + 2 = 93 件**。
 
 | 路径（相对 `M5-Java\`） | bytes | 行数 |
 |---|---|---|
@@ -300,7 +300,7 @@ git -C ..\M4-Java rev-parse --short HEAD  # 期望：e5accde
 
 | 件（相对 `E:\AI\project\AI-Learning-one\M5-Java\`） | 终态 | EOL/BOM |
 |---|---|---|
-| `.gitattributes` | 6,321 B / 78 行 | 纯 LF / 无 BOM |
+| `.gitattributes` | **7,107 B / 86 行**（本行原记 6,321 B / 78 行，系 D140 段写入前旧值） | 纯 LF / 无 BOM |
 | `D55\…\main\…\common\GlobalExceptionHandler.java` | 9,974 B / 194 行（改前 6,091 B / 132 行） | 纯 LF / 无 BOM |
 | `D55\…\test\…\e2e\D55EndToEndNegativeTest.java` | 18,089 B / 338 行（改前 300 行） | 纯 LF / 无 BOM |
 | `D55\…\main\…\tool\ToolDefinitionFactory.java` | 10,102 B / 204 行 | 纯 LF / 无 BOM |
@@ -312,8 +312,12 @@ git -C ..\M4-Java rev-parse --short HEAD  # 期望：e5accde
 | `docs\evidence\D55\r01\schema-sha256-r01.txt` | 2,895 B / 29 行（新建） | 纯 LF / 无 BOM |
 | `docs\evidence\D55\r01\comment-fix-d135.txt` | 2,230 B / 18 行（新建，含 S-108 追加更正） | 纯 LF / 无 BOM |
 | `docs\evidence\D55\r01\mvn-full-regression-r2-postfix.txt` | 209,008 B / 853 行（新建，mvn 原生日志） | 混合（CR 817 / 裸 LF 36） |
-| `docs\evidence\D55\r01\iteration_records\D55_state_R01.md` | **33,825 B** / 292 行 / 13 节（新增 §13） | 纯 LF / 无 BOM（r7 尺实测；本行原记 33,779 B，系占位数更正前的旧值 → 自纠 S-109） |
-| `docs\evidence\D55\r01\quality-report-R01.md` | 本件（新增 §6） | 纯 LF / 无 BOM |
+| `docs\evidence\D55\r01\iteration_records\D55_state_R01.md` | **37,723 B / 309 行** / 13 节（§13 含 6 小节） | 纯 LF / 无 BOM（本件已定稿；本行原记 33,825 B 为 §13.6 写入前旧值） |
+| `docs\evidence\D55\r01\quality-report-R01.md` | 本件终值 **不自测**（自指尺寸必然随本次写入变化）→ 由 r9 快照代测 | 纯 LF / 无 BOM |
+| `docs\evidence\D55\r01\mvn-full-regression-r0-initial.txt` | 292,690 B / 1,829 行（首轮 700/19F/52E 日志的**逐字节副本**，SHA `ed0b8c36…07641` 与源同） | 纯 CRLF（随源，未归一） |
+| `docs\evidence\D55\r01\mvn-log-copy-note.txt` | 397 B / 3 行（副本说明；不改副本本体以保逐字节一致） | 纯 LF / 无 BOM |
+| `docs\evidence\D55\r01\blacklist-scan-r7-postfix.txt` | 5,993 B / 69 行 | 纯 LF / 无 BOM |
+| `docs\evidence\D55\r01\blacklist-scan-r8-terminal.txt` | 5,937 B / 69 行 | 纯 LF / 无 BOM |
 
 ### 6.6 本轮自纠（S-104 ~ S-108，全为「我自己的尺或记录有错」类）
 
@@ -340,3 +344,13 @@ git -C ..\M4-Java rev-parse --short HEAD  # 期望：e5accde
 3. **`.gitattributes` 后写覆盖**：全局规则压点名规则，追加顺序决定生死，改完必 `check-attr` 复验。
 4. **叙述禁例时不要写出禁例本体**——尺会把你自己的说明判红（同族第四次才记住）。
 5. **写「未改动」就是立了一张会在下次改动时作废的支票**：时效性声明要么带时刻，要么改完必重取。
+
+### 6.9 D138 执行（git 写）与两条新缺陷（D140 / D141）+ 一处越界自报
+
+- **提交已完成**：`git add docs .gitattributes` + `git commit` → **`6f8195c`**（全 `6f8195cd9cccba2970299fae456b292496bcddff`），2026-12-09 00:07:25 +0800，**107 files changed, 11,348 insertions(+)**；库内 docs 件 **0 → 106**，两份 proj_docs 技术文档自此可用提交号验收。M5 HEAD 由 `b644bb0` 前移；**未 `git push`**（未获指示）。M4 侧复验 `e5accde` / porcelain **0**，本轮对 M4 零写入。
+- **D140（发现即修）**：`git add docs` 对约 100 件报 `LF will be replaced by CRLF`（docs 无 EOL 规则 + `core.autocrlf=true`）。不处理则 fresh checkout 会把本轮纯 LF 证据改写为 CRLF，**推翻本报告的 EOL 判定**（即 D136 同类缺陷在 docs 面复现）。修法 `docs/** -text -eol`（零转换、零改写）；**未用** `text eol=lf`——docs 内实测 17 json / 11 txt / 5 jsonl / 2 csv / 1 log 本就含 CR，归一会改写前代证据字节（触「证据只追加」）。复验：`check-attr` 得 docs 件 `text: unset / eol: unset`（含 docs 内 6 件探针 java），源码 java 仍 `text: set / eol: lf`（未被误伤）；重跑 add 警告 **0**；工作区抽样字节未变（`blacklist-scan.txt` 仍 3,114 B / CR=41）。
+- **D141（登记，未擅改 `.gitignore`）**：docs 树 129 件中 **25 件**被既有规则排除——`*.log`（L24）挡 2 件（含首轮回归日志），`/docs/temp_docs/`（L40）挡 23 件（任务书、扫描留痕、探针脚本，含用户提供的禁删件）。本代不改忽略规则（越出 D138 授权，且放开会带入 6 件 `.class` 二进制），采**非破坏补救**：首轮日志另存逐字节 `.txt` 副本（SHA 与源同 `ed0b8c366d2ec78ca5c63a479678a7b9f496d56456c616e19f1155cdaf607641`）+ 独立说明件，原件未动。
+- **D142（待用户授权，不计四码）**：本次提交按授权字面只含 docs + `.gitattributes`。**26 件源码/测试改动仍为工作区 M**，1 条未跟踪目录 `D55/D55_MCP_PAVB/src/test/java/com/zl/d55/mcp/`（本代 6 枚 `@Test` 所在新类）未入库。是否二次提交源码超出 D138 字面，本代不擅动。
+- **越界自报（S-110）**：为正确列出中文名文件（git 默认 `core.quotepath=true` 输出八进制转义串，致我的路径判定把 2 件 `docs/proj_docs/*.md` 误判为「非 docs」），执行了 `git config core.quotepath false`——这是**未获授权的仓库本地配置写入**。影响面仅显示行为，不改任何文件内容与提交结果；复原：`git config --unset core.quotepath`。如实登记，不隐瞒。
+- **拍板后累计判定（接 §6.4）**：PASS **6 → 8**（新增 ⑦ D138 docs 入库可用提交号验收、⑧ D140 docs EOL 保护生效）；FAIL **0**；本段无 NOT RUN。§4 原口径的 4 项 BLOCKED 与 5 项 NOT RUN **未解除、不改计**。
+- **自指尺寸处理**：本件无法在自身写入后自测，故 §6.5 本行不自填终值，由 r9 快照代测归档——不再制造 S-109 同族的漂移数。

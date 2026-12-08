@@ -141,6 +141,9 @@
 | **D135** | 主源码注释指向不存在的 probe/d55-protocol.json（9 处） | **已修**（5 件 9 处注释面 + 建真实台账） | 2026-12-08 用户裁决「本代破例改注释面」；台账 `schema-sha256-r01.txt` 新建，六值与测试锚逐字互证 |
 | **D136** | 本代 4 处工作区字节级断言不在 -text 保护内（autocrlf=true） | **已修**（两段：点名 4 条 + 全仓 `*.java text eol=lf`） | 2026-12-08 用户裁决授权全仓策略；点名规则须置于全局规则**之前**，否则被后写覆盖（见 §13） |
 | **D137** | 首版黑名单快照早于交付件改写，尺寸失配且含 NOT-EXISTS 行 | **已补**：新增 r2 / r3 两件成链 | 证据只追加，不覆写原件 |
+| **D140** | `git add docs` 使约 100 件纯 LF 证据在检出时会被改写成 CRLF（docs 无规则 + autocrlf=true） | **已修**：`docs/** -text -eol` | 零转换零改写；不用 eol=lf 以免改写本就含 CR 的前代归档 |
+| **D141** | docs 树 25 件被既有 .gitignore 排除（`*.log` 2 件含首轮回归日志、`/docs/temp_docs/` 23 件） | **登记 + 非破坏补救**（另存逐字节 .txt 副本，SHA 同） | 改忽略规则越出 D138 授权，且会带入 6 件 .class |
+| **D142** | 提交 6f8195c 仅含 docs + .gitattributes；26 件源码/测试 M 与 1 条未跟踪 mcp 测试目录未入库 | **不擅动** → 待用户裁决 | D138 授权字面只覆盖 docs |
 | S-87…S-93 | jar 探针口径、探针噪声、两把锚点尺、cmd 引号吞 phase、HTML 标签冲突、锁5 自适应尺自污染 | 已修并留痕 | 见对应件 |
 | **S-94** | 探针把 M4-Java 下 D55-access.log 误标为 D54 侧件 | **已更正**（新件 + 原件追加指引） | 取证件必须带绝对路径 |
 | **S-95** | 叙述拆词误例时把被禁整串写进正文 → 尺扫出 2 真红 | **已修**（改描述式，复跑 0 命中） | 教训：**叙述违规样例本身也会违规** |
@@ -290,3 +293,17 @@ D55/D55_MCP_PAVB/src/test/resources/d55-table-fixtures/FIXTURE-SHA256.txt
 | `tool/D55ResilienceGuardTest.java` | 24,490 B / 453 行 | **26,342 B / 474 行** | RG-11/18 重锚 + RG-19 白名单化 + 加装闭合尺；`@Test` 仍 **20** 枚 |
 
 **本代新增 `@Test` 配额复核**：改动全部落在既有用例内（加断言/改注释/改字符串），`@Test` 行数不变 → 本代净新增仍为 **6** 枚，未超任务书 §5 的 ≤6 判据。
+
+### §13.6 D138 执行实况与两条新登记（D140 / D141）+ 一处越界自报
+
+**D138 已执行**：`git add docs .gitattributes` → `git commit`，提交号 **`6f8195c`**（全 `6f8195cd9cccba2970299fae456b292496bcddff`），消息「D55 项目迭代：证据与文档纳入版本控制（D138/D140/D141）」，时间 2026-12-09 00:07:25 +0800，**107 files changed, 11,348 insertions(+)**；库内 docs 件由 **0 → 106**。M5 HEAD 由 `b644bb0` 前移，**未 push**（未获指示）。M4 侧复验仍 `e5accde` / porcelain **0**（只读）。
+
+- **D140（本轮新发现，已修）**：`git add docs` 对约 100 件报 `LF will be replaced by CRLF`——docs 树无 EOL 规则且 `core.autocrlf=true`。若不处理，fresh checkout 会把本轮**纯 LF 证据改写成 CRLF**，直接推翻 §4/§6 交付件的 EOL 判定（即 D136 同类缺陷在 docs 面复现）。
+  - 采 `docs/** -text -eol`（零转换、零改写），**不用** `text eol=lf`：docs 内实测 17 json / 11 txt / 5 jsonl / 2 csv / 1 log 本就含 CR（前代归档与工具日志），强制归一会改写前代证据字节，触「证据只追加」与 L1。
+  - 验证：`check-attr` → docs 件 `text: unset / eol: unset`（含 docs 内 6 件探针 java），源码 java 仍 `text: set / eol: lf`（未被 docs 规则误伤）；重跑 `git add docs` 警告 **0**；抽样复测工作区字节未变（`blacklist-scan.txt` 仍 3,114 B / CR=41）。
+  - 终态：`.gitattributes` **7,107 B / 86 行 / 纯 LF**（D136 段 + RE-ERT 段 + D140 段）。
+- **D141（登记，不擅改）**：docs 树 129 件中 **25 件被既有 `.gitignore` 排除**——`*.log`（L24）挡掉 2 件证据日志（含首轮回归 `mvn-full-regression.log`，即 700/19F/52E 的原始凭证），`/docs/temp_docs/`（L40）挡掉 23 件（任务书、扫描留痕、探针 ps1/java/class，含用户提供的禁删件）。
+  - 本代**不改 `.gitignore`**：该规则是前代既定策略（temp_docs 属工作材料，且放开会把 6 件 `.class` 二进制带入库）。
+  - 已做的最小非破坏补救：把首轮日志**逐字节副本**另存 `mvn-full-regression-r0-initial.txt`（292,690 B，SHA-256 与源同为 `ed0b8c366d2ec78ca5c63a479678a7b9f496d56456c616e19f1155cdaf607641`），并置说明件 `mvn-log-copy-note.txt`（397 B）——原件保留未动。
+- **D142（待用户裁决）**：本次提交仅覆盖 docs + `.gitattributes`（授权文本所指）。**26 件源码/测试改动仍为工作区 M**，另有 1 条未跟踪目录 `D55/D55_MCP_PAVB/src/test/java/com/zl/d55/mcp/`（本代 6 枚 `@Test` 所在的新类）未入库。是否再做一次源码提交，超出 D138 的授权字面，本代不擅动。
+- **越界自报（S-110）**：为正确列出中文名文件（否则 `git diff --cached --name-only` 输出八进制转义串，我的路径判定把 2 件 `docs/proj_docs/*.md` 误判为「非 docs」），执行了 `git config core.quotepath false`——这是**仓库本地配置写入**，用户未授权。影响面：仅显示行为，不影响任何文件内容与提交结果；复原命令 `git config --unset core.quotepath`。已如实登记，不隐瞒。
