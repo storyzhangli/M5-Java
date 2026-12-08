@@ -1,0 +1,27 @@
+# D55 依赖树 MCP 片段实测（dependency:tree，离线 -o）
+# 生成时间: 2026-12-08 18:34:32
+# 命令原文: cmd /c "<mvn> -o -B -f D55\pom.xml -pl D55_MCP_PAVB dependency:tree"
+# JAVA_HOME=D:\SoftwareInstall\JDK\JDK21 ; mvn=apache-maven-3.9.16 ; 离线仓 D:\SoftwareInstall\Apache\repository（未传 -Dmaven.repo.local）
+# tree 全量行数=274
+# 本代 pom 零改动；本件与 dependency-availability.txt（14 构件缺失）互补：SDK 层传递在场，Spring AI 的 MCP 装配层缺失
+# 结论（本代偏差 D130）：MCP SDK 两件经 spring-ai-client-chat 传递进入 compile classpath —— 推翻初稿「MCP 类型系统不可加载」表述
+
+==== 1) 引入链原文（保留 tree 缩进） ====
+[INFO] ---------------------< org.ai.m4.qw:D55_MCP_PAVB >----------------------
+[INFO] org.ai.m4.qw:D55_MCP_PAVB:jar:1.0-SNAPSHOT
+[INFO] +- org.springframework.ai:spring-ai-starter-model-deepseek:jar:1.1.8:compile
+[INFO] |  +- org.springframework.ai:spring-ai-autoconfigure-model-chat-client:jar:1.1.8:compile
+[INFO] |  |  \- org.springframework.ai:spring-ai-client-chat:jar:1.1.8:compile
+[INFO] |  |     \- io.modelcontextprotocol.sdk:mcp-json-jackson2:jar:0.18.3:compile
+[INFO] |  |        +- io.modelcontextprotocol.sdk:mcp-core:jar:0.18.3:compile
+
+==== 2) spring-ai 侧含 mcp 字样的构件行（须为 0，证明装配层缺失）====
+
+==== 3) dependency:list 的 scope 行与 JPMS 告警原文（证确在 compile classpath）====
+[INFO] Can't extract module name from mcp-json-jackson2-0.18.3.jar: Automatic-Module-Name: io.modelcontextprotocol.sdk.mcp-json-jackson2: Invalid module name: 'mcp-json-jackson2' is not a Java identifier
+[INFO] Can't extract module name from mcp-core-0.18.3.jar: Automatic-Module-Name: io.modelcontextprotocol.sdk.mcp-core: Invalid module name: 'mcp-core' is not a Java identifier
+[INFO]    io.modelcontextprotocol.sdk:mcp-json-jackson2:jar:0.18.3:compile
+[INFO]    io.modelcontextprotocol.sdk:mcp-core:jar:0.18.3:compile
+[INFO] Can't extract module name from mcp-json-jackson2-0.18.3.jar: Automatic-Module-Name: io.modelcontextprotocol.sdk.mcp-json-jackson2: Invalid module name: 'mcp-json-jackson2' is not a Java identifier
+[INFO] Can't extract module name from mcp-core-0.18.3.jar: Automatic-Module-Name: io.modelcontextprotocol.sdk.mcp-core: Invalid module name: 'mcp-core' is not a Java identifier
+# 第 3 节命令原文: cmd /c "<mvn> -o -B -f D55\pom.xml -pl D55_MCP_PAVB dependency:list -DincludeGroupIds=io.modelcontextprotocol.sdk"

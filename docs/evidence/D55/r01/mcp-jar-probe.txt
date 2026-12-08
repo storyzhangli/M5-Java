@@ -1,0 +1,239 @@
+=== D55 mcp-core jar 实读  2026-12-08 18:09:37 ===
+JAR = D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar
+JAR-BYTES = 508609
+JAR-SHA256 = EEF058D9A23CD921BE08503F38CBD6997407C313BC68A5F8FC4F6A6001845E27
+
+ENTRY-TOTAL = 322
+CLASS-COUNT = 301
+DIRECTORY-ENTRY-COUNT = 17
+OTHER-ENTRY-COUNT = 4
+CLOSURE (class+dir+other == total) = True
+
+=== 包分布（口径②：class-only，按 io/modelcontextprotocol/ 之后的完整包路径）===
+  client = 28
+  client/transport = 19
+  client/transport/customizer = 5
+  common = 2
+  json = 4
+  json/schema = 3
+  server = 66
+  server/transport = 17
+  spec = 146
+  util = 11
+  PACKAGED-CLASS-SUM = 301  (CLASS-COUNT - PACKAGED = 0)
+
+=== modern 包判定（H69 依据）===
+MODERN-ENTRIES = 0  =>  NO-MODERN-PACKAGE
+
+=== MANIFEST ===
+  Manifest-Version: 1.0
+  Created-By: 17.0.19 (Eclipse Adoptium)
+  Build-Jdk-Spec: 17
+  Implementation-Title: mcp-core
+  Implementation-Version: 0.18.3
+  Automatic-Module-Name: io.modelcontextprotocol.sdk.mcp-core
+  Bnd-LastModified: 1781010298995
+  Bundle-Description: Core classes of the Java SDK implementation of the M
+   odel Context Protocol, enabling seamless integration with language mode
+   ls and AI tools
+  Bundle-DocURL: https://github.com/modelcontextprotocol/java-sdk
+  Bundle-License: "MIT License";link="http://www.opensource.org/licenses/m
+   it-license.php"
+  Bundle-ManifestVersion: 2
+  Bundle-Name: Bundle io.modelcontextprotocol.sdk : mcp-core
+  Bundle-SCM: url="https://github.com/modelcontextprotocol/java-sdk",conne
+   ction="git://github.com/modelcontextprotocol/java-sdk.git",developer-co
+   nnection="git@github.com/modelcontextprotocol/java-sdk.git",tag=HEAD
+  Bundle-SymbolicName: io.modelcontextprotocol.sdk.mcp-core
+  Bundle-Vendor: Anthropic
+  Bundle-Version: 0.18.3
+  Export-Package: io.modelcontextprotocol.client;version="0.18.3",io.model
+   contextprotocol.client.transport;version="0.18.3",io.modelcontextprotoc
+   ol.client.transport.customizer;version="0.18.3",io.modelcontextprotocol
+   .common;version="0.18.3",io.modelcontextprotocol.json;version="0.18.3",
+   io.modelcontextprotocol.json.schema;version="0.18.3",io.modelcontextpro
+   tocol.server;version="0.18.3",io.modelcontextprotocol.server.transport;
+   version="0.18.3",io.modelcontextprotocol.spec;version="0.18.3",io.model
+   contextprotocol.util;version="0.18.3"
+  Import-Package: jakarta.servlet;resolution:=optional;version="[6.1,7)",j
+   akarta.servlet.annotation;resolution:=optional;version="[6.1,7)",jakart
+   a.servlet.http;resolution:=optional;version="[6.1,7)",com.fasterxml.jac
+   kson.annotation;version="[2.20,3)",org.reactivestreams;version="[1.0,2)
+   ",org.slf4j;version="[2.0,3)",reactor.core;version="[3.7,4)",reactor.co
+   re.publisher;version="[3.7,4)",reactor.core.scheduler;version="[3.7,4)"
+   ,reactor.util.annotation;version="[3.7,4)",reactor.util.context;version
+   ="[3.7,4)",reactor.util.function;version="[3.7,4)"
+  Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=17))"
+  Service-Component: OSGI-INF/io.modelcontextprotocol.json.McpJsonDefaults
+   .xml
+  Tool: Bnd-7.1.0.202411251545
+
+=== transport 类名录（口径②同：class-only，含 $ 嵌套类另计）===
+TRANSPORT-TOP-CLASS-COUNT = 20
+TRANSPORT-CLASS-COUNT-INCL-NESTED = 41
+  io/modelcontextprotocol/client/transport/customizer/DelegatingMcpAsyncHttpClientRequestCustomizer.class
+  io/modelcontextprotocol/client/transport/customizer/DelegatingMcpSyncHttpClientRequestCustomizer.class
+  io/modelcontextprotocol/client/transport/customizer/McpAsyncHttpClientRequestCustomizer.class
+  io/modelcontextprotocol/client/transport/customizer/McpSyncHttpClientRequestCustomizer.class
+  io/modelcontextprotocol/client/transport/DefaultSseMessageEndpointValidator.class
+  io/modelcontextprotocol/client/transport/HttpClientSseClientTransport.class
+  io/modelcontextprotocol/client/transport/HttpClientStreamableHttpTransport.class
+  io/modelcontextprotocol/client/transport/InvalidSseMessageEndpointException.class
+  io/modelcontextprotocol/client/transport/ResponseSubscribers.class
+  io/modelcontextprotocol/client/transport/ServerParameters.class
+  io/modelcontextprotocol/client/transport/SseMessageEndpointValidator.class
+  io/modelcontextprotocol/client/transport/StdioClientTransport.class
+  io/modelcontextprotocol/server/transport/DefaultServerTransportSecurityValidator.class
+  io/modelcontextprotocol/server/transport/HttpServletRequestUtils.class
+  io/modelcontextprotocol/server/transport/HttpServletSseServerTransportProvider.class
+  io/modelcontextprotocol/server/transport/HttpServletStatelessServerTransport.class
+  io/modelcontextprotocol/server/transport/HttpServletStreamableServerTransportProvider.class
+  io/modelcontextprotocol/server/transport/ServerTransportSecurityException.class
+  io/modelcontextprotocol/server/transport/ServerTransportSecurityValidator.class
+  io/modelcontextprotocol/server/transport/StdioServerTransportProvider.class
+
+SECURITY-CLASS-COUNT = 10
+  io/modelcontextprotocol/client/transport/DefaultSseMessageEndpointValidator.class
+  io/modelcontextprotocol/client/transport/InvalidSseMessageEndpointException.class
+  io/modelcontextprotocol/client/transport/SseMessageEndpointValidator.class
+  io/modelcontextprotocol/json/schema/JsonSchemaValidator.class
+  io/modelcontextprotocol/json/schema/JsonSchemaValidatorSupplier.class
+  io/modelcontextprotocol/server/transport/DefaultServerTransportSecurityValidator.class
+  io/modelcontextprotocol/server/transport/ServerTransportSecurityException.class
+  io/modelcontextprotocol/server/transport/ServerTransportSecurityValidator.class
+  io/modelcontextprotocol/spec/JsonSchemaValidator.class
+  io/modelcontextprotocol/util/ToolNameValidator.class
+
+=== 全 jar class 名录导出（供 javap 与字节扫描）===
+JAVAP = D:\SoftwareInstall\JDK\JDK21\bin\javap.exe  exists = True
+
+=== javap -constants：协议常量（KP72 留痕）===
+--- io.modelcontextprotocol.spec.ProtocolVersions
+Compiled from "ProtocolVersions.java"
+public interface io.modelcontextprotocol.spec.ProtocolVersions {
+  public static final java.lang.String MCP_2024_11_05 = "2024-11-05";
+  public static final java.lang.String MCP_2025_03_26 = "2025-03-26";
+  public static final java.lang.String MCP_2025_06_18 = "2025-06-18";
+  public static final java.lang.String MCP_2025_11_25 = "2025-11-25";
+}
+--- io.modelcontextprotocol.spec.McpSchema
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema {
+  public static final java.lang.String LATEST_PROTOCOL_VERSION = "2025-11-25";
+  public static final java.lang.String JSONRPC_VERSION = "2.0";
+  public static final java.lang.String FIRST_PAGE;
+  public static final java.lang.String METHOD_INITIALIZE = "initialize";
+  public static final java.lang.String METHOD_NOTIFICATION_INITIALIZED = "notifications/initialized";
+  public static final java.lang.String METHOD_PING = "ping";
+  public static final java.lang.String METHOD_NOTIFICATION_PROGRESS = "notifications/progress";
+  public static final java.lang.String METHOD_TOOLS_LIST = "tools/list";
+  public static final java.lang.String METHOD_TOOLS_CALL = "tools/call";
+  public static final java.lang.String METHOD_NOTIFICATION_TOOLS_LIST_CHANGED = "notifications/tools/list_changed";
+  public static final java.lang.String METHOD_RESOURCES_LIST = "resources/list";
+  public static final java.lang.String METHOD_RESOURCES_READ = "resources/read";
+  public static final java.lang.String METHOD_NOTIFICATION_RESOURCES_LIST_CHANGED = "notifications/resources/list_changed";
+  public static final java.lang.String METHOD_NOTIFICATION_RESOURCES_UPDATED = "notifications/resources/updated";
+  public static final java.lang.String METHOD_RESOURCES_TEMPLATES_LIST = "resources/templates/list";
+  public static final java.lang.String METHOD_RESOURCES_SUBSCRIBE = "resources/subscribe";
+  public static final java.lang.String METHOD_RESOURCES_UNSUBSCRIBE = "resources/unsubscribe";
+  public static final java.lang.String METHOD_PROMPT_LIST = "prompts/list";
+  public static final java.lang.String METHOD_PROMPT_GET = "prompts/get";
+  public static final java.lang.String METHOD_NOTIFICATION_PROMPTS_LIST_CHANGED = "notifications/prompts/list_changed";
+  public static final java.lang.String METHOD_COMPLETION_COMPLETE = "completion/complete";
+  public static final java.lang.String METHOD_LOGGING_SET_LEVEL = "logging/setLevel";
+  public static final java.lang.String METHOD_NOTIFICATION_MESSAGE = "notifications/message";
+  public static final java.lang.String METHOD_ROOTS_LIST = "roots/list";
+  public static final java.lang.String METHOD_NOTIFICATION_ROOTS_LIST_CHANGED = "notifications/roots/list_changed";
+  public static final java.lang.String METHOD_SAMPLING_CREATE_MESSAGE = "sampling/createMessage";
+  public static final java.lang.String METHOD_ELICITATION_CREATE = "elicitation/create";
+  public static io.modelcontextprotocol.spec.McpSchema$JSONRPCMessage deserializeJsonRpcMessage(io.modelcontextprotocol.json.McpJsonMapper, java.lang.String) throws java.io.IOException;
+  static {};
+}
+
+=== javap：McpTransport 接口 ===
+Compiled from "McpTransport.java"
+public interface io.modelcontextprotocol.spec.McpTransport {
+  public default void close();
+  public abstract reactor.core.publisher.Mono<java.lang.Void> closeGracefully();
+  public abstract reactor.core.publisher.Mono<java.lang.Void> sendMessage(io.modelcontextprotocol.spec.McpSchema$JSONRPCMessage);
+  public abstract <T> T unmarshalFrom(java.lang.Object, io.modelcontextprotocol.json.TypeRef<T>);
+  public default java.util.List<java.lang.String> protocolVersions();
+}
+
+=== javap：安全类签名（KP74 / H71 留痕）===
+--- io.modelcontextprotocol.server.transport.ServerTransportSecurityValidator
+Compiled from "ServerTransportSecurityValidator.java"
+public interface io.modelcontextprotocol.server.transport.ServerTransportSecurityValidator {
+  public static final io.modelcontextprotocol.server.transport.ServerTransportSecurityValidator NOOP;
+  public abstract void validateHeaders(java.util.Map<java.lang.String, java.util.List<java.lang.String>>) throws io.modelcontextprotocol.server.transport.ServerTransportSecurityException;
+  static {};
+}
+--- io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator
+Compiled from "DefaultServerTransportSecurityValidator.java"
+public final class io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator implements io.modelcontextprotocol.server.transport.ServerTransportSecurityValidator {
+  public void validateHeaders(java.util.Map<java.lang.String, java.util.List<java.lang.String>>) throws io.modelcontextprotocol.server.transport.ServerTransportSecurityException;
+  protected void validateOrigin(java.lang.String) throws io.modelcontextprotocol.server.transport.ServerTransportSecurityException;
+  public static io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator$Builder builder();
+}
+--- io.modelcontextprotocol.client.transport.SseMessageEndpointValidator
+Compiled from "SseMessageEndpointValidator.java"
+public interface io.modelcontextprotocol.client.transport.SseMessageEndpointValidator {
+  public abstract void validate(java.net.URI, java.lang.String) throws io.modelcontextprotocol.client.transport.InvalidSseMessageEndpointException;
+}
+--- io.modelcontextprotocol.client.transport.DefaultSseMessageEndpointValidator
+Compiled from "DefaultSseMessageEndpointValidator.java"
+public final class io.modelcontextprotocol.client.transport.DefaultSseMessageEndpointValidator implements io.modelcontextprotocol.client.transport.SseMessageEndpointValidator {
+  public io.modelcontextprotocol.client.transport.DefaultSseMessageEndpointValidator();
+  public void validate(java.net.URI, java.lang.String) throws io.modelcontextprotocol.client.transport.InvalidSseMessageEndpointException;
+}
+
+=== 协议串归属 A：transport 件（口径③含 $ 嵌套、按顶层类聚合）===
+  io/modelcontextprotocol/client/transport/customizer/DelegatingMcpAsyncHttpClientRequestCustomizer.class | n=0 | 
+  io/modelcontextprotocol/client/transport/customizer/DelegatingMcpSyncHttpClientRequestCustomizer.class | n=0 | 
+  io/modelcontextprotocol/client/transport/customizer/McpAsyncHttpClientRequestCustomizer.class | n=0 | 
+  io/modelcontextprotocol/client/transport/customizer/McpSyncHttpClientRequestCustomizer.class | n=0 | 
+  io/modelcontextprotocol/client/transport/DefaultSseMessageEndpointValidator.class | n=0 | 
+  io/modelcontextprotocol/client/transport/HttpClientSseClientTransport.class | n=1 | 2024-11-05
+  io/modelcontextprotocol/client/transport/HttpClientStreamableHttpTransport.class | n=4 | 2024-11-05,2025-03-26,2025-06-18,2025-11-25
+  io/modelcontextprotocol/client/transport/InvalidSseMessageEndpointException.class | n=0 | 
+  io/modelcontextprotocol/client/transport/ResponseSubscribers.class | n=0 | 
+  io/modelcontextprotocol/client/transport/ServerParameters.class | n=0 | 
+  io/modelcontextprotocol/client/transport/SseMessageEndpointValidator.class | n=0 | 
+  io/modelcontextprotocol/client/transport/StdioClientTransport.class | n=0 | 
+  io/modelcontextprotocol/server/transport/DefaultServerTransportSecurityValidator.class | n=0 | 
+  io/modelcontextprotocol/server/transport/HttpServletRequestUtils.class | n=0 | 
+  io/modelcontextprotocol/server/transport/HttpServletSseServerTransportProvider.class | n=1 | 2024-11-05
+  io/modelcontextprotocol/server/transport/HttpServletStatelessServerTransport.class | n=0 | 
+  io/modelcontextprotocol/server/transport/HttpServletStreamableServerTransportProvider.class | n=4 | 2024-11-05,2025-03-26,2025-06-18,2025-11-25
+  io/modelcontextprotocol/server/transport/ServerTransportSecurityException.class | n=0 | 
+  io/modelcontextprotocol/server/transport/ServerTransportSecurityValidator.class | n=0 | 
+  io/modelcontextprotocol/server/transport/StdioServerTransportProvider.class | n=1 | 2024-11-05
+
+=== 协议串归属 B：全 jar 逐协议普查（列承载件，证 Stateless 归属在 spec 接口）===
+  PROTOCOL 2024-11-05 -> CARRIER-COUNT = 8
+       io\modelcontextprotocol\client\transport\HttpClientSseClientTransport.class
+       io\modelcontextprotocol\client\transport\HttpClientStreamableHttpTransport$Builder.class
+       io\modelcontextprotocol\server\transport\HttpServletSseServerTransportProvider.class
+       io\modelcontextprotocol\server\transport\HttpServletStreamableServerTransportProvider.class
+       io\modelcontextprotocol\server\transport\StdioServerTransportProvider.class
+       io\modelcontextprotocol\spec\McpServerTransportProviderBase.class
+       io\modelcontextprotocol\spec\McpTransport.class
+       io\modelcontextprotocol\spec\ProtocolVersions.class
+  PROTOCOL 2025-03-26 -> CARRIER-COUNT = 4
+       io\modelcontextprotocol\client\transport\HttpClientStreamableHttpTransport$Builder.class
+       io\modelcontextprotocol\server\transport\HttpServletStreamableServerTransportProvider.class
+       io\modelcontextprotocol\spec\McpStatelessServerTransport.class
+       io\modelcontextprotocol\spec\ProtocolVersions.class
+  PROTOCOL 2025-06-18 -> CARRIER-COUNT = 4
+       io\modelcontextprotocol\client\transport\HttpClientStreamableHttpTransport$Builder.class
+       io\modelcontextprotocol\server\transport\HttpServletStreamableServerTransportProvider.class
+       io\modelcontextprotocol\spec\McpStatelessServerTransport.class
+       io\modelcontextprotocol\spec\ProtocolVersions.class
+  PROTOCOL 2025-11-25 -> CARRIER-COUNT = 5
+       io\modelcontextprotocol\client\transport\HttpClientStreamableHttpTransport$Builder.class
+       io\modelcontextprotocol\server\transport\HttpServletStreamableServerTransportProvider.class
+       io\modelcontextprotocol\spec\McpSchema.class
+       io\modelcontextprotocol\spec\McpStatelessServerTransport.class
+       io\modelcontextprotocol\spec\ProtocolVersions.class
+
+WORKDIR = C:\Users\zl\AppData\Local\Temp\d55_jarprobe_20261208180938

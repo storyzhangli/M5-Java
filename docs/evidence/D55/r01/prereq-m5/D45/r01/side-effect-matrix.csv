@@ -1,0 +1,13 @@
+tool,DB_WRITE,VECTOR_WRITE,TICKET_CREATE_DISPATCH,REMOTE_MODEL,REMOTE_RERANK,MSG_DELIVERY
+get_device_status,NONE,NONE,NONE,NONE,NONE,NONE
+search_fault_manual,NONE,NONE,NONE,NONE,NONE,NONE
+query_maintenance_ticket,NONE,NONE,NONE,NONE,NONE,NONE
+query_spare_part,NONE,NONE,NONE,NONE,NONE,NONE
+
+column,machine_assertion_basis
+DB_WRITE,"4 工具均无 Mapper 写路径；T1/T3 数据源=对话内存投影；T2/T4=检索只读；schema 7 件无设备/工单/备件写表"
+VECTOR_WRITE,"检索走既有只读查询；零 DDL 零入库调用点（H8 设计轮）"
+TICKET_CREATE_DISPATCH,"DeviceChatService 注入 6 依赖实扫无 FormalTicketPort；DisabledFormalTicketPort @ConditionalOnMissingBean+UOE（结构级保证，实扫证据）"
+REMOTE_MODEL,"AI_MODE=mock 默认（yml 实读）；工具执行体禁调模型"
+REMOTE_RERANK,"RERANK_ENABLED=false / RERANK_REMOTE_ENABLED=false 默认（yml 实读）"
+MSG_DELIVERY,"pom 无消息中间件依赖（实扫）；工具层零投递语义"

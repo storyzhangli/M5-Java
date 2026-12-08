@@ -1,0 +1,34 @@
+tool,direction,field,symbol_evidence,evidence_class,note
+T1 get_device_status,input,deviceSerial,字段 deviceSerial(String),com.zl.d45.device.model.DeviceInformation,实测 class 非 record（任务书措辞勘误）；pattern 为评审值
+T1 get_device_status,input,deviceModel,字段 deviceModel(String),com.zl.d45.device.model.DeviceInformation,FaultTicketCandidate 同名 @Size(max=128) 取 128 上界
+T1 get_device_status,output,deviceSerial/deviceModel/faultCode/occurrenceInfo,同名字段 4 件,com.zl.d45.device.model.DeviceInformation,词汇表严格对齐
+T1 get_device_status,output,observedSymptoms,Set<String> LinkedHashSet 保序去重,com.zl.d45.device.model.DeviceInformation,输出转 List
+T1 get_device_status,output,sourceType,InformationSource{USER_STATED/SESSION_INFERRED/MODEL_INFERRED},com.zl.d45.device.model.InformationSource,信息来源如实标注
+T1 get_device_status,output,origin,常量 CONVERSATION_PROFILE（评审新增标记）,contract-only,DERIVED 防伪装台账；非既有符号→契约值
+T1 get_device_status,REJECTED,状态枚举/最后更新时间,DeviceInformation 无 status/时间字段,实测 0 命中,任务书 §3.2 凭空字段→裁出列 D46 台账
+T2 search_fault_manual,input,query,检索谓词,（RAG 链路文本输入）,长度 2..200 评审值
+T2 search_fault_manual,input,topK,SimilaritySearchService topK 语义,com.zl.d45.document.retrieval.SimilaritySearchService,封顶 5 服务端 min
+T2 search_fault_manual,input,documentId,"DOC-CNC-COOLING-001/DOC-SERVO-TROUBLE-002/DOC-WORKORDER-SPEC-003",src/main/resources/knowledge/equipment-fault-corpus.json,实测全集（3 文档，任务书 2 文档为编制笔误）
+T2 search_fault_manual,input,faultCode,faultCode(String) 词汇,com.zl.d45.device.model.DeviceInformation,检索词谓词语义
+T2 search_fault_manual,output,chunkId/section/page/excerpt,corpus chunk 字段全集,equipment-fault-corpus.json,实测 fields=chunkId,section,page,excerpt
+T2 search_fault_manual,output,documentId,文档级 ID,同上,chunk 归属
+T2 search_fault_manual,output,similarity,检索相似度,RAG 检索链路既有,数值非敏感
+T3 query_maintenance_ticket,input,deviceSerial/faultCode/timeFrom/timeTo,同名字汇 + ISO date 谓词,DeviceInformation,时间字段无符号→仅谓词禁出参
+T3 query_maintenance_ticket,output,symptomSummary,@NotBlank @Size(max=500) record 组件,com.zl.d45.device.dto.FaultTicketCandidate,脱敏后输出
+T3 query_maintenance_ticket,output,ticketCategory,TicketCategory{ELECTRICAL/MECHANICAL/COOLING/CONTROL/SENSOR/SAFETY/UNKNOWN},com.zl.d45.device.model.TicketCategory,enum 7 值实测
+T3 query_maintenance_ticket,output,deviceModel/faultCode,@Size(128)/@Size(64) record 组件,com.zl.d45.device.dto.FaultTicketCandidate,长度上界直接取注解
+T3 query_maintenance_ticket,output,observedSymptoms/missingInformation,List<String> record 组件,com.zl.d45.device.dto.FaultTicketCandidate,
+T3 query_maintenance_ticket,output,uncertaintyNote,@Size(max=1000) record 组件,com.zl.d45.device.dto.FaultTicketCandidate,
+T3 query_maintenance_ticket,output,candidateStatus,CandidateStatus{CANDIDATE/NEEDS_CLARIFICATION},com.zl.d45.device.model.CandidateStatus,enum 2 值实测
+T3 query_maintenance_ticket,output,confidenceLevel,ClarificationService.resolveLevel→ConfidenceLevel{HIGH/MEDIUM/LOW},com.zl.d45.device.ClarificationService,消费点实证（8 处引用）
+T3 query_maintenance_ticket,output,sourceType,InformationSource,com.zl.d45.device.model.InformationSource,
+T3 query_maintenance_ticket,REJECTED,候选编号/创建时间,FaultTicketCandidate 无 id/createdAt 组件,实测 record 全组件,任务书凭空字段→裁出列 D46
+T3 query_maintenance_ticket,REJECTED,成本/客户身份,R2 二次收窄,review-protocol,敏感面禁入
+T4 query_spare_part,input,partKeyword/deviceModel/faultCode,检索词谓词,词汇对齐同 T2,partKeyword 必填防全库枚举
+T4 query_spare_part,output,chunkId/documentId/section/page/excerpt,corpus chunk 形态,同 T2,文本摘录替代结构化备件字段
+T4 query_spare_part,REJECTED,spareName/compatibleModels/suggestedAction,无代码符号凭空,评审裁决,收缩为 excerpt
+T4 query_spare_part,REJECTED,stockQuantity/price,无表+敏感/误导,实测 schema 7 件无 spare/inventory,H4 生产性结论风险
+GLOBAL,input,tenantId/deptId/deviceScopes/role/userId,禁入全部 Schema,com.zl.d45.access.AuthContext,身份只走 ToolContext（H2）；A8 断言机器拒
+GLOBAL,authz,PermissionScope.of/matches/matchesDocument,第四消费点唯一代数,com.zl.d45.access.PermissionScope,禁新写判定分支
+GLOBAL,audit,traceId/requestId/outcome/errorCode,ModelCallRecord 白名单同族,com.zl.d45.observability.ModelCallRecord,18 键实扫+EVENT_TYPE 常量纪律
+GLOBAL,deadline,connect/read/total/maxAttempts,ModelResilienceProperties 实测默认值,com.zl.d45.resilience.ModelResilienceProperties,3s/30s/60s/2/无读重试

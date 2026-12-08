@@ -1,0 +1,185 @@
+{
+  "protocol": "d54-tool-calling-acceptance",
+  "generation": "D54",
+  "module": "D54_ToolCalling_SA",
+  "producedAt": "2026-12-08T00:11:05+08:00",
+  "producedBy": "docs/temp_docs/D54/D54-s22-artifacts.ps1（哈希 Get-FileHash 现算，H63）",
+  "baselineGit": {
+    "branch": "master",
+    "worktreeStatusLinesAtOpen": 0,
+    "head": "7b7f73b"
+  },
+  "testTotals": {
+    "newUnitBreakdown": {
+      "U4_Approval": 12,
+      "U5_CatalogGuard": 13,
+      "U6_ConfigConsistency": 10,
+      "U3_Idempotency": 10,
+      "U2_Negative": 15,
+      "U1_DemoChain": 13
+    },
+    "projection": "621 + 73 = 694（终态以 logs\\D54\\mvn-test-R06-final.log 现算为准）",
+    "regexWordBoundaryOnly": 623,
+    "mvnAuthoritativeBaseline": 621,
+    "baselineStatMethod": "行首 + 词界 (?m)^\\s*@Test\\b（与 mvn 汇总一致，D110 三口径已闭合）",
+    "newEndToEndClasses": 73,
+    "regexLooseSubstring": 624
+  },
+  "tools": {
+    "approveScan": {
+      "pattern": "APPROVE|APPROVED|REJECT（大小写敏感）",
+      "conclusion": "H54 ① 成立：工具面无批准入口",
+      "totalHits": 2.0
+    },
+    "schemas": [
+      {
+        "name": "get_device_status",
+        "resource": "src/main/resources/tools/get_device_status.schema.json",
+        "bytes": 1020,
+        "sha256": "06d3024fe1b6ce43233e6f770bd5da31fa5e9ff86cce4ee4a80f53d7c1004e28",
+        "riskLevel": "R1",
+        "sideEffect": "NONE",
+        "deadlineMs": 5000,
+        "enabledKey": "ENABLED_KEY_NONE（\"\"，恒启用）",
+        "approveActionLiterals": 0
+      },
+      {
+        "name": "search_fault_manual",
+        "resource": "src/main/resources/tools/search_fault_manual.schema.json",
+        "bytes": 1403,
+        "sha256": "fd51cb5a84afce85f4734d822f74e300032974bebad567acac40d1c086246c27",
+        "riskLevel": "R1",
+        "sideEffect": "NONE",
+        "deadlineMs": 5000,
+        "enabledKey": "ENABLED_KEY_NONE（\"\"，恒启用）",
+        "approveActionLiterals": 0
+      },
+      {
+        "name": "query_maintenance_ticket",
+        "resource": "src/main/resources/tools/query_maintenance_ticket.schema.json",
+        "bytes": 1186,
+        "sha256": "82eac28fbb2243656ecf4aacf869b8bba9cfcae42cdb8d5e28be3b65d7d9e8ff",
+        "riskLevel": "R2",
+        "sideEffect": "NONE",
+        "deadlineMs": 8000,
+        "enabledKey": "app.tool.t3.enabled（yml L259，缺省 false）",
+        "approveActionLiterals": 0
+      },
+      {
+        "name": "query_spare_part",
+        "resource": "src/main/resources/tools/query_spare_part.schema.json",
+        "bytes": 1017,
+        "sha256": "ab7ae9f37c497cc1c9b6e29ceb6375be282c0458e1b74b493a1e7966f4364ea2",
+        "riskLevel": "R2",
+        "sideEffect": "NONE",
+        "deadlineMs": 8000,
+        "enabledKey": "app.tool.t4.enabled（yml L261，缺省 false）",
+        "approveActionLiterals": 2
+      },
+      {
+        "name": "query_spare_stock",
+        "resource": "src/main/resources/tools/query_spare_stock.schema.json",
+        "bytes": 1306,
+        "sha256": "9f369acb83547a41d4ec2719667dc6b6ec7333d8463e5859c9f7e3c5bdf032f6",
+        "riskLevel": "R2",
+        "sideEffect": "NONE",
+        "deadlineMs": 8000,
+        "enabledKey": "app.tool.t5.enabled（yml L263，缺省 false）",
+        "approveActionLiterals": 0
+      },
+      {
+        "name": "create_ticket_draft",
+        "resource": "src/main/resources/tools/create_ticket_draft.schema.json",
+        "bytes": 1391,
+        "sha256": "c545d42982bd408e4ff0d6ffbb793bf1768b6ce0f9df318b06a2985f634139a4",
+        "riskLevel": "R2",
+        "sideEffect": "DRAFT_ONLY",
+        "deadlineMs": 5000,
+        "enabledKey": "app.ticket.draft.enabled（yml L285，缺省 false）",
+        "approveActionLiterals": 0
+      }
+    ],
+    "frozenNames": [
+      "get_device_status",
+      "search_fault_manual",
+      "query_maintenance_ticket",
+      "query_spare_part",
+      "query_spare_stock",
+      "create_ticket_draft"
+    ],
+    "count": 6
+  },
+  "toolDataSource": {
+    "ymlLine": 117,
+    "key": "app.tool.kb-source",
+    "semantics": {
+      "corpus": "离线确定性辅助链（yml L114 自述），检索成功不等于 RAG 验收通过",
+      "rag_vector_store": "正式 RAG 权限检索链，依赖 PG 可达与语料入表"
+    },
+    "values": [
+      "corpus",
+      "rag_vector_store"
+    ],
+    "default": "corpus"
+  },
+  "pgVector": {
+    "collectionRows": 0,
+    "extension": "vector 0.8.7",
+    "status": "REACHABLE",
+    "observedAt": "2026-12-08",
+    "envKey": "PG_VECTOR_PASSWORD",
+    "server": "PostgreSQL 18.7 (Debian 18.7-1.pgdg12+2)",
+    "note": "D101 整改：注释与 Java 文本侧原写 PGVECTOR_DB_PASSWORD，已统一到占位符真值名；占位符本体未改（§8.4 第 3 条）",
+    "collection": "public.d54_vector_store"
+  },
+  "endToEnd": {
+    "E1": {
+      "reason": "末环须真模型：MockAiChatService.chatWithTools 显式不选工具（L191-198），而真模型调用属 A-35 未获授权",
+      "status": "NOT RUN",
+      "evidence": "r01\\e1-demo-chain.jsonl / r01\\e1-demo-chain.md"
+    },
+    "E2": {
+      "evidence": "r01\\e2-permission.jsonl / e2-permission.md",
+      "switches": "ACCESS_ENABLED=true",
+      "status": "PASS",
+      "note": "鉴权五态对外一律 200+4030 同文案（防枚举成立）"
+    },
+    "E3": {
+      "evidence": "e3-empty-vs-fail.md",
+      "status": "PASS",
+      "note": "空集 200 与失败态分列（H57）"
+    },
+    "E4": {
+      "evidence": "e4-tool-fail.md",
+      "status": "PASS",
+      "note": "沿用 D53 注入结论，本代仅真 HTTP 复现一次"
+    },
+    "E5": {
+      "evidence": "r01\\e5-idempotency.jsonl / e5-idempotency.md",
+      "status": "PASS",
+      "note": "同键连发 3 次库内行数恒 1（H58 真库回读）"
+    },
+    "E6": {
+      "evidence": "r01\\e4-approval-chain.jsonl / e6-reject-and-guard.md",
+      "status": "PASS",
+      "note": "客户端自报身份被构造性忽略：审计行 actor_user_id 恒取服务端 AuthContext"
+    },
+    "recording": {
+      "reason": "Agent 无录屏能力（H61，禁以截图冒充）",
+      "status": "NOT RUN",
+      "substitute": "r01\\demo\\ 三件套"
+    }
+  },
+  "crossLineGuard": {
+    "forbiddenLiterals": [
+      "two_ticket_draft",
+      "order_info",
+      "maintenance_ticket"
+    ],
+    "hitsInNewFiles": 0,
+    "note": "H64；真连复测前两表存在（0/4 行），maintenance_ticket 不存在（42S02）"
+  },
+  "danglingRefs": {
+    "note": "D104 闭环：本代建 protocol / access-params / fixture-tokens 三件，其余前代悬空引用进三态表不清零"
+  }
+}

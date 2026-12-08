@@ -1,0 +1,120 @@
+D55 MySQL 真连取证（执行轮现算，与扫描件 F-12 对照）  12/08/2026 18:11:43
+driver = mysql-connector-j-8.0.31（显式路径）｜取值 = application.yml L16-18 冒号后默认值｜只读零 DDL 零 DML
+########## D55DbProbe  (phase=PRE-A41)
+== D55 DB PROBE (readonly) ==
+[0] product = MySQL 9.7.0-commercial
+[0] user = root@localhost
+[1] 表总数 = 54
+[1] 前缀族分布 = {d39_=1, d40_=3, d41_=5, d42_=5, d43_=5, d44_=5, one_=6, other=24}
+[2] d55_ 代际表存在性：
+     d55_admin_audit -> NOT-EXISTS
+     d55_document_sync -> NOT-EXISTS
+     d55_table_extract -> NOT-EXISTS
+     d55_table_row -> NOT-EXISTS
+[3] dNN_ 代际表出现过的代号集合 = [39, 40, 41, 42, 43, 44]
+    最高代 = d44 -> [d44_admin_audit, d44_auth_principal, d44_document_sync, d44_table_extract, d44_table_row]
+[4] one_ticket_draft -> 列=14 索引=[PRIMARY, uk_draft_id, uk_draft_key, idx_user_status_created] 行数=3
+[4] one_ticket_approval_audit -> 列=14 索引=[PRIMARY, uk_approval_audit_id, idx_actor_created, idx_draft_action] 行数=18
+[4] one_auth_principal -> 列=9 索引=[PRIMARY, idx_user_tenant] 行数=4
+[4] one_spare_stock -> 列=16 索引=[PRIMARY, uk_part_tenant, uk_stock_record_id, idx_availability_stock_updated, idx_tenant_dept] 行数=0
+[5] two_ticket_draft -> EXISTS 行数=0
+[5] order_info -> EXISTS 行数=4
+[5] maintenance_ticket -> NOT-EXISTS
+[6] d43_admin_audit -> 行数=121 (MAX 列名不匹配: SQLSyntaxErrorException)
+[6] d44_admin_audit -> 行数=78 (MAX 列名不匹配: SQLSyntaxErrorException)
+== PROBE END ==
+########## D55ColProbe  (phase=PRE-A41)
+--- one_auth_principal
+    1 token_sha256           char         null=NO
+    2 user_id                varchar      null=NO
+    3 tenant_id              varchar      null=NO
+    4 dept_id                varchar      null=NO
+    5 device_scopes          text         null=YES
+    6 role                   varchar      null=NO
+    7 enabled                tinyint      null=NO
+    8 expires_at             datetime     null=YES
+    9 created_at             datetime     null=NO
+   列数=9
+--- one_ticket_draft
+    1 id                     bigint       null=NO
+    2 draft_id               varchar      null=NO
+    3 draft_key              varchar      null=NO
+    4 user_id                varchar      null=NO
+    5 session_id             varchar      null=YES
+    6 fault_code             varchar      null=NO
+    7 window_bucket          bigint       null=NO
+    8 device_model           varchar      null=YES
+    9 symptom_summary        varchar      null=YES
+   10 ticket_category        varchar      null=YES
+   11 draft_status           varchar      null=NO
+   12 key_source             varchar      null=NO
+   13 created_at             datetime     null=NO
+   14 updated_at             datetime     null=NO
+   列数=14
+--- one_ticket_approval_audit
+    1 id                     bigint       null=NO
+    2 audit_id               varchar      null=NO
+    3 draft_id               varchar      null=NO
+    4 draft_key              varchar      null=YES
+    5 action                 varchar      null=NO
+    6 from_status            varchar      null=NO
+    7 to_status              varchar      null=NO
+    8 result                 varchar      null=NO
+    9 reason_code            varchar      null=YES
+   10 actor_user_id          varchar      null=NO
+   11 actor_role             varchar      null=NO
+   12 tenant_id              varchar      null=YES
+   13 request_id             varchar      null=YES
+   14 created_at             datetime     null=NO
+   列数=14
+--- principal 采样:
+   d54e2eExp | D54E2E | USER | 1
+   d54e2eDis | D54E2E | USER | 0
+   d54e2eUser | D54E2E | USER | 1
+   d54e2eAdmin | D54E2E | ADMIN | 1
+   draft 采样列名不符: Unknown column 'tenant_id' in 'field list'
+########## D55DbBase  (phase=PRE-A41)
+[0] phase = PRE_A41
+[0] product = MySQL 9.7.0-commercial
+[0] user = root@localhost
+[cnt] one_auth_principal | 4 | 
+[cnt] one_ticket_draft | 3 | 
+[cnt] one_ticket_approval_audit | 18 | 
+[cnt] one_spare_stock | 0 | 
+[tenant-principal] D54E2E | 4 | 
+[tenant-audit] null | 2 | 
+[tenant-audit] D54E2E | 16 | 
+[audit-append] 18 | 78 | 308 | 
+[draft-tenant-col] 0 | 
+[draft-col-dept] 0 | 
+[draft-cols] id | bigint | NO | 
+[draft-cols] draft_id | varchar | NO | 
+[draft-cols] draft_key | varchar | NO | 
+[draft-cols] user_id | varchar | NO | 
+[draft-cols] session_id | varchar | YES | 
+[draft-cols] fault_code | varchar | NO | 
+[draft-cols] window_bucket | bigint | NO | 
+[draft-cols] device_model | varchar | YES | 
+[draft-cols] symptom_summary | varchar | YES | 
+[draft-cols] ticket_category | varchar | YES | 
+[draft-cols] draft_status | varchar | NO | 
+[draft-cols] key_source | varchar | NO | 
+[draft-cols] created_at | datetime | NO | 
+[draft-cols] updated_at | datetime | NO | 
+[draft-rows] D54E2EDRAFT0001 | d54e2e-key-0001 | APPROVED | 
+[draft-rows] D54E2EDRAFT0002 | d54e2e-key-0002 | REJECTED | 
+[draft-rows] D54E2EDRAFT0003 | d54e2e-key-0003 | APPROVED | 
+[d55-tables] (empty result)
+[d55-expect] d55_admin_audit | 0 | 
+[total] 54 | 
+[gen] d39 | 
+[gen] d40 | 
+[gen] d41 | 
+[gen] d42 | 
+[gen] d43 | 
+[gen] d44 | 
+[banned-table] order_info | 
+[banned-table] two_ticket_draft | 
+[d43-cols] 0 | 
+[d43] 121 | 
+[d44] 78 | 

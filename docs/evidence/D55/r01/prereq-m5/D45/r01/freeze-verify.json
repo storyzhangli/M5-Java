@@ -1,0 +1,8 @@
+{
+  "verdict": "DRIFT=0 PASS",
+  "anchorCommit": "1575f0a9760ef362198a62c611bd81e20e68b5d0",
+  "checked": 387,
+  "missing": 0,
+  "driftCount": 0,
+  "verifiedAt": "2026-11-28"
+}

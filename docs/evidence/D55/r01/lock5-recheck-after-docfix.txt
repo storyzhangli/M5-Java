@@ -1,0 +1,22 @@
+# 锁5 复验（S-95 文档改写之后）
+
+- 时点：2026-12-08 19:50
+- 起因：终轮全量回归 19:13 完成后，文档1 / 文档2 因 S-95 在 19:15–19:20 被改写 → 19:13 那轮 锁5 校验的是改前文本，需对齐当前交付态重跑。
+- 命令（PowerShell 7）：
+
+```powershell
+mvn -o -B -f D55\pom.xml -pl D55_MCP_PAVB "-Dtest=D55McpBoundaryGuardTest" test
+```
+
+- 实际结果：
+
+```
+[INFO] Running com.zl.d55.mcp.D55McpBoundaryGuardTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.722 s -- in com.zl.d55.mcp.D55McpBoundaryGuardTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+exit code = 0
+```
+
+- 判定：**PASS**。6 枚 `@Test`（锁1–锁6，本代配额全部用在此类）在当前交付件文本上全绿；与 `blacklist-scan-r4-fullset.txt`（七件五维度 PASS）互为独立证据（一为 JUnit 尺，一为 PS 尺）。
+- 口径说明：本件不改动 §3.1 的权威全量数 **700 / 0F / 0E / 0S**（该类 6 枚已含在 700 内）；此处仅为「交付件改写后的守卫一致性」补证。

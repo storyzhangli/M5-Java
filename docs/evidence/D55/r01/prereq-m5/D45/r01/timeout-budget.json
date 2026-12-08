@@ -1,0 +1,64 @@
+{
+  "assertA": {
+    "perTool": [
+      {
+        "tool": "get_device_status",
+        "risk": "R1",
+        "deadlineMs": 5000,
+        "ceiling": 30000,
+        "assertA": true
+      },
+      {
+        "tool": "search_fault_manual",
+        "risk": "R1",
+        "deadlineMs": 5000,
+        "ceiling": 30000,
+        "assertA": true
+      },
+      {
+        "tool": "query_maintenance_ticket",
+        "risk": "R2",
+        "deadlineMs": 8000,
+        "ceiling": 10000,
+        "assertA": true
+      },
+      {
+        "tool": "query_spare_part",
+        "risk": "R2",
+        "deadlineMs": 8000,
+        "ceiling": 10000,
+        "assertA": true
+      }
+    ],
+    "pass": true
+  },
+  "assertD": {
+    "idempotentOnly": true,
+    "readTimeoutRetry": false,
+    "maxAttempts": 2,
+    "worstAmplifyFormula": "attempts*deadline+backoff ≤ read: 2*8000+200=16200 ≤ 30000 → R2 最坏单工具重试放大后仍在 read 域内",
+    "pass": true
+  },
+  "assertC": {
+    "topKCap": 5,
+    "maxToolCallsPerTurn": 4,
+    "pass": true
+  },
+  "reservedMin": 30000,
+  "params": {
+    "streamIdleMs": 30000,
+    "totalDeadlineMs": 60000,
+    "connectMs": 3000,
+    "maxAttempts": 2,
+    "retryOnReadTimeout": false,
+    "readMs": 30000
+  },
+  "assertB": {
+    "sumToolDeadline": 26000,
+    "worstCaseFormula": "modelTurnReservedMs + Σ deadlineMs(all 4 tools) <= totalDeadlineMs",
+    "lhs": 56000,
+    "rhs": 60000,
+    "modelTurnReservedMs": 30000,
+    "pass": true
+  }
+}

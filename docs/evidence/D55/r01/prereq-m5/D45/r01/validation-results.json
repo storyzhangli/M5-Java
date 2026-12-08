@@ -1,0 +1,341 @@
+{
+  "validator": "d45 self-written structural validator v1.3",
+  "honestBoundary": "meta-schema validation NOT performed (declared, KP2)",
+  "totals": {
+    "fail": 0,
+    "pass": 50,
+    "checks": 50
+  },
+  "files": [
+    {
+      "file": "get_device_status.schema.json",
+      "checks": [
+        {
+          "id": "A1",
+          "assert": "$schema==2020-12",
+          "pass": true,
+          "detail": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "id": "A2",
+          "assert": "additionalProperties:false(root+object层)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A3",
+          "assert": "required/anyOf 覆盖合法",
+          "pass": true,
+          "detail": "required=deviceSerial"
+        },
+        {
+          "id": "A4",
+          "assert": "属性 type 合法",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A5",
+          "assert": "string 均有界",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A6",
+          "assert": "pattern 全部可编译",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A7",
+          "assert": "enum 一致无重复",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A8",
+          "assert": "越权身份字段零命中",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A9",
+          "assert": "顶层键⊆白名单",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A10",
+          "assert": "LLM06 数值约束在位",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "file": "query_maintenance_ticket.schema.json",
+      "checks": [
+        {
+          "id": "A1",
+          "assert": "$schema==2020-12",
+          "pass": true,
+          "detail": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "id": "A2",
+          "assert": "additionalProperties:false(root+object层)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A3",
+          "assert": "required/anyOf 覆盖合法",
+          "pass": true,
+          "detail": "anyOf 谓词形态"
+        },
+        {
+          "id": "A4",
+          "assert": "属性 type 合法",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A5",
+          "assert": "string 均有界",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A6",
+          "assert": "pattern 全部可编译",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A7",
+          "assert": "enum 一致无重复",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A8",
+          "assert": "越权身份字段零命中",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A9",
+          "assert": "顶层键⊆白名单",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A10",
+          "assert": "LLM06 数值约束在位",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "file": "query_spare_part.schema.json",
+      "checks": [
+        {
+          "id": "A1",
+          "assert": "$schema==2020-12",
+          "pass": true,
+          "detail": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "id": "A2",
+          "assert": "additionalProperties:false(root+object层)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A3",
+          "assert": "required/anyOf 覆盖合法",
+          "pass": true,
+          "detail": "required=partKeyword"
+        },
+        {
+          "id": "A4",
+          "assert": "属性 type 合法",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A5",
+          "assert": "string 均有界",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A6",
+          "assert": "pattern 全部可编译",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A7",
+          "assert": "enum 一致无重复",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A8",
+          "assert": "越权身份字段零命中",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A9",
+          "assert": "顶层键⊆白名单",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A10",
+          "assert": "LLM06 数值约束在位",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "file": "search_fault_manual.schema.json",
+      "checks": [
+        {
+          "id": "A1",
+          "assert": "$schema==2020-12",
+          "pass": true,
+          "detail": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "id": "A2",
+          "assert": "additionalProperties:false(root+object层)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A3",
+          "assert": "required/anyOf 覆盖合法",
+          "pass": true,
+          "detail": "required=query"
+        },
+        {
+          "id": "A4",
+          "assert": "属性 type 合法",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A5",
+          "assert": "string 均有界",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A6",
+          "assert": "pattern 全部可编译",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A7",
+          "assert": "enum 一致无重复",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A8",
+          "assert": "越权身份字段零命中",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A9",
+          "assert": "顶层键⊆白名单",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "A10",
+          "assert": "LLM06 数值约束在位",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "file": "tool-catalog.json(global)",
+      "checks": [
+        {
+          "id": "G1",
+          "assert": "四工具全调 Σdeadline≤30000",
+          "pass": true,
+          "detail": "sum=26000"
+        },
+        {
+          "id": "G2",
+          "assert": "R1≤30000 且 R2≤10000",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "G3",
+          "assert": "maxToolCallsPerTurn≤4 声明在位",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "G4",
+          "assert": "工具×12 契约字段无缺",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "G5",
+          "assert": "sideEffect 全 NONE",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "G6",
+          "assert": "dataOrigin ∈ 三态",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "file": "tool-audit-schema.json",
+      "checks": [
+        {
+          "id": "B1",
+          "assert": "六不写原文字段零命中",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "B2",
+          "assert": "argsDigest+argKeys 在位",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "B3",
+          "assert": "缺失语义字段允许 null",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "B4",
+          "assert": "properties 键集齐备(≥18)",
+          "pass": true,
+          "detail": "keys=20"
+        }
+      ]
+    }
+  ]
+}

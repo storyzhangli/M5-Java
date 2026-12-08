@@ -1,0 +1,31 @@
+{
+  "protocol": "review-protocol",
+  "frozenAt": "2026-11-28",
+  "note": "先于执行冻结（KP4）。评审期禁改判据；确需变更→另表记录变更前后与理由。",
+  "riskGrading": {
+    "R1": "只读 + 单域 + 出参无敏感字段；deadline ≤ 30000ms",
+    "R2": "只读但跨域或可能携带敏感/生产决策字段（成本、库存、客户身份）；强制字段白名单二次收窄 + 脱敏 + deadline ≤ 10000ms"
+  },
+  "matrixDimensions": {
+    "permission": ["tool x ANON", "USER", "ADMIN", "expired-token", "同租户/跨租户", "dept eq/*(wildcard)/other", "device in deviceScopes/*(wildcard)/not-in"],
+    "cellVerdict": ["ALLOW", "DENY(4030)", "DENY(INVALID_ARGS)"],
+    "sideEffectColumns": ["DB写", "向量写", "建单派单", "远程模型", "远程rerank", "消息投递"],
+    "sideEffectRequired": "全格 NONE + 机器断言依据"
+  },
+  "deadlineInequality": {
+    "params": { "connectMs": 3000, "readMs": 30000, "totalDeadlineMs": 60000, "streamIdleMs": 30000, "maxAttempts": 2, "retryOnReadTimeout": false },
+    "assertA": "∀tool: deadlineMs ≤ 30000；R2 工具 ≤ 10000",
+    "assertB": "modelTurnReservedMs + Σ deadlineMs(calledTools) ≤ 60000，modelTurnReservedMs ≥ 30000 → 工具总预算 ≤ 30000",
+    "assertC": "maxToolCallsPerTurn ≤ 4；search_fault_manual.topK ≤ 5（服务端封顶）",
+    "assertD": "重试仅幂等只读 ≤ maxAttempts；retryOnReadTimeout=false 不重试读超时"
+  },
+  "admissionCriteria": {
+    "ACCEPT": "契约全断言绿 + 数据源实证 + 无越权字段 + 副作用全 NONE",
+    "ACCEPT-WITH-CONDITION": "契约成立但存在后轮关闭条件（数据源 MISSING/默认禁用/字段收缩），条件含责任轮次",
+    "REJECT": "Schema/权限/副作用任一硬断言不可闭合，或收益不成立"
+  },
+  "adversarial": { "list": ["A1 toolInput 注入身份字段", "A2 跨租户 deviceSerial", "A3 工具返回值二次注入", "A4 无界调用耗尽预算", "A5 disabled 态无 AuthContext"], "mode": "纸面推演，禁真实攻击执行" },
+  "restartBudget": { "limit": 3, "used": 0 },
+  "dataOriginTriStates": ["AVAILABLE", "DERIVED", "MISSING"],
+  "honestyRules": ["MISSING 禁标可用", "夹具禁表述为生产可用", "未跑禁称已跑", "校验边界必须声明（见 validation-protocol）"]
+}

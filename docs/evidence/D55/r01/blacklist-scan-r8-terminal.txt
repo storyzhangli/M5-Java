@@ -1,0 +1,69 @@
+# D55 黑名单尺 r8（改动定稿后的终校快照，取代 r7 的临时性）
+# 运行时刻：2026-12-09 00:05:31（Get-Date 实测）
+# 命令：pwsh -NoProfile -ExecutionPolicy Bypass -File .\d55-blacklist-scan.ps1   目标 7 件
+# 结果：exit 0 / FAIL 行 0 / 七件全维度 PASS / EOL 全为纯 LF 无 BOM / mermaid 未声明即使用节点 0
+# 尺寸实测：状态件 33,825 B、质量报告 36,518 B（含 §6 与 S-109 追补）
+
+==== 1) 黑名单串逐文件命中 ====
+PASS	0 命中	evidence\D55\r01\mcp-glossary.md
+PASS	0 命中	evidence\D55\r01\adr-mcp-dependency-transport.md
+PASS	0 命中	evidence\D55\r01\mcp-architecture.md
+PASS	0 命中	proj_docs\D55\D55-MCP协议与版本边界核验.md
+PASS	0 命中	proj_docs\D55\D55-MCP职责边界与路B接入前置.md
+PASS	0 命中	evidence\D55\r01\iteration_records\D55_state_R01.md
+PASS	0 命中	evidence\D55\r01\quality-report-R01.md
+---- 黑名单总命中: 0 ----
+
+==== 2) URL 分界（H66 判据：1.1 >=1；2.x 页址 =0）====
+evidence\D55\r01\mcp-glossary.md	1.1页址=1	2.x页址=0	PASS
+evidence\D55\r01\adr-mcp-dependency-transport.md	1.1页址=2	2.x页址=0	PASS
+evidence\D55\r01\mcp-architecture.md	1.1页址=1	2.x页址=0	PASS
+proj_docs\D55\D55-MCP协议与版本边界核验.md	1.1页址=3	2.x页址=0	PASS
+proj_docs\D55\D55-MCP职责边界与路B接入前置.md	1.1页址=2	2.x页址=0	PASS
+evidence\D55\r01\iteration_records\D55_state_R01.md	1.1页址=2	2.x页址=0	PASS
+evidence\D55\r01\quality-report-R01.md	1.1页址=1	2.x页址=0	PASS
+
+==== 3) 2026-07-28 出现处须带限定词 ====
+evidence\D55\r01\mcp-glossary.md	L84	OK-带限定	| 精确定义（含出处版本） | Legacy = 协议修订 **2025-11-25 及更早**，有 `initialize` 握手与会话；Modern = 修
+evidence\D55\r01\mcp-glossary.md	L85	OK-带限定	| 本项目实测锚 | 三条独立机械证据：① jar 内 `io/modelcontextprotocol/modern/` 条目数 = **0**；② `MET
+evidence\D55\r01\adr-mcp-dependency-transport.md	L99	OK-带限定	| 协议修订 | 4 个，最新 **2025-11-25** | `javap -constants` 实读 | ✅ **无 `modern` 包**（jar 
+proj_docs\D55\D55-MCP协议与版本边界核验.md	L95	OK-带限定	- **无 `modern` 包** → 不含 2026-07-28 那一代（无握手、无会话）。该修订日在本文出现处一律带「不适用本项目」限定（H69）。
+proj_docs\D55\D55-MCP协议与版本边界核验.md	L119	OK-带限定	| 假定支持 2026-07-28（无会话代际） | 0.18.3 最新只到 **2025-11-25**，且**无 modern 包** |
+proj_docs\D55\D55-MCP职责边界与路B接入前置.md	L19	CHECK	| 2.x 雷区有没有混进来 | `blacklist-scan.txt` 第 1–3 节 | 逐串 **0 命中**；`2026-07-28` 出现处须带限定
+proj_docs\D55\D55-MCP职责边界与路B接入前置.md	L39	OK-带限定	| 7 | Legacy vs Modern 代际 | Legacy = ≤2025-11-25（有握手有会话）；Modern = 2026-07-28（无握手
+proj_docs\D55\D55-MCP职责边界与路B接入前置.md	L153	OK-带限定	3. **2.x 独有协议串**（`2026-07-28`）允许出现，但同句必须带限定词（"不适用 / 非本项目 / 条目数 = 0"）；扫描第 3 节逐行核。
+evidence\D55\r01\iteration_records\D55_state_R01.md	L218	OK-带限定	3. **协议四日 + 无 modern**：0.18.3 只到 2025-11-25；2026-07-28 出现必带「不适用」。
+
+==== 4) 运行时主张防呆（H75）====
+evidence\D55\r01\mcp-glossary.md	绝对化运行时主张=0	NOT RUN/BLOCKED=15	PASS
+evidence\D55\r01\adr-mcp-dependency-transport.md	绝对化运行时主张=0	NOT RUN/BLOCKED=8	PASS
+evidence\D55\r01\mcp-architecture.md	绝对化运行时主张=0	NOT RUN/BLOCKED=7	PASS
+proj_docs\D55\D55-MCP协议与版本边界核验.md	绝对化运行时主张=0	NOT RUN/BLOCKED=10	PASS
+proj_docs\D55\D55-MCP职责边界与路B接入前置.md	绝对化运行时主张=0	NOT RUN/BLOCKED=4	PASS
+evidence\D55\r01\iteration_records\D55_state_R01.md	绝对化运行时主张=0	NOT RUN/BLOCKED=9	PASS
+evidence\D55\r01\quality-report-R01.md	绝对化运行时主张=0	NOT RUN/BLOCKED=18	PASS
+
+==== 5) HTML 标签与 Mermaid 形态（§6 文档3 判据）====
+evidence\D55\r01\mcp-glossary.md	HTML标签=0	graphTD=0	其他方向=0	围栏行=0	闭合mermaid块=0
+evidence\D55\r01\adr-mcp-dependency-transport.md	HTML标签=0	graphTD=0	其他方向=0	围栏行=0	闭合mermaid块=0
+evidence\D55\r01\mcp-architecture.md	HTML标签=0	graphTD=1	其他方向=0	围栏行=2	闭合mermaid块=1
+proj_docs\D55\D55-MCP协议与版本边界核验.md	HTML标签=0	graphTD=1	其他方向=0	围栏行=14	闭合mermaid块=1
+proj_docs\D55\D55-MCP职责边界与路B接入前置.md	HTML标签=0	graphTD=0	其他方向=0	围栏行=12	闭合mermaid块=0
+evidence\D55\r01\iteration_records\D55_state_R01.md	HTML标签=0	graphTD=0	其他方向=0	围栏行=2	闭合mermaid块=0
+evidence\D55\r01\quality-report-R01.md	HTML标签=0	graphTD=0	其他方向=0	围栏行=4	闭合mermaid块=0
+
+==== 6) mermaid 节点/连线计数 + 引号闭合（架构图）====
+行首声明节点=17  带标签节点=27  连线=29  双引号=60(须偶数)
+节点清单: AU C DB1 DB2 FT GA H72 ID PV R1 R2 REG S SCH SDK SEC SP SPEC SS SV T TP TS1 TS2 TS3 U X
+未声明即使用的节点(须为 0): 0
+
+==== 7) EOL / BOM（交付件须纯 LF 无 BOM）====
+evidence\D55\r01\mcp-glossary.md	B=26162	BOM=False	CR=0	LF=192	NUL=False	PASS-纯LF
+evidence\D55\r01\adr-mcp-dependency-transport.md	B=25039	BOM=False	CR=0	LF=205	NUL=False	PASS-纯LF
+evidence\D55\r01\mcp-architecture.md	B=11613	BOM=False	CR=0	LF=99	NUL=False	PASS-纯LF
+proj_docs\D55\D55-MCP协议与版本边界核验.md	B=23164	BOM=False	CR=0	LF=283	NUL=False	PASS-纯LF
+proj_docs\D55\D55-MCP职责边界与路B接入前置.md	B=19149	BOM=False	CR=0	LF=203	NUL=False	PASS-纯LF
+evidence\D55\r01\iteration_records\D55_state_R01.md	B=33825	BOM=False	CR=0	LF=292	NUL=False	PASS-纯LF
+evidence\D55\r01\quality-report-R01.md	B=36518	BOM=False	CR=0	LF=342	NUL=False	PASS-纯LF
+
+==== DONE ====

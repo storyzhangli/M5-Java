@@ -1,0 +1,68 @@
+D55 代码锚点现算  12/08/2026 18:16:46
+可解码 java 件 = 473  跳过件 = 0  跳过后缀集 = 
+
+=== 路A 锚点（需求①比较基线；口径分列 MAIN/TEST）===
+  ToolCallback(词界)                       次数=9    文件=4   [MAIN]  ChatModelPort.java:1 DeepSeekChatAdapter.java:1 ToolRegistry.java:6 ToolTurnRequest.java:1
+  ToolCallback(词界)                       次数=8    文件=5   [TEST]  D55ContractConsumptionTest.java:1 D55ResilienceContextSliceTest.java:2 T3ContractTest.java:1 ToolCallbackBoundaryGuardTest.java:3 Z2FaultManualContractTest.java:1
+  ToolCallback(宽子串,含派生)                  次数=32   文件=7   [MAIN]  ChatModelPort.java:2 DeepSeekChatAdapter.java:2 DeviceStatusTool.java:1 MaintenanceTicketTool.java:1 ToolDefinitionFactory.java:2 ToolRegistry.java:22 ToolTurnRequest.java:2
+  ToolCallback(宽子串,含派生)                  次数=34   文件=7   [TEST]  D55ContractConsumptionTest.java:4 D55ResilienceContextSliceTest.java:9 D55TicketDraftAssemblyTest.java:5 T3ContractTest.java:3 ToolCallbackBoundaryGuardTest.java:9 X4NoToolCallTest.java:1 Z2FaultManualContractTest.java:3
+  FunctionToolCallback(词界)               次数=11   文件=4   [MAIN]  DeviceStatusTool.java:1 MaintenanceTicketTool.java:1 ToolDefinitionFactory.java:2 ToolRegistry.java:7
+  MethodToolCallback(词界)                 次数=1    文件=1   [MAIN]  ToolRegistry.java:1
+  @Tool(词界)                              次数=1    文件=1   [MAIN]  DeviceStatusTool.java:1
+  @Tool(词界)                              次数=3    文件=1   [TEST]  D55TicketDraftAssemblyTest.java:3
+  ToolCallbackProvider(词界)               次数=0    文件=0   [MAIN]  
+  ToolCallbackProvider(词界)               次数=1    文件=1   [TEST]  ToolCallbackBoundaryGuardTest.java:1
+  SyncMcpToolCallbackProvider            次数=0    文件=0   [ALL]  
+  .toolCallbacks(                        次数=1    文件=1   [MAIN]  DeepSeekChatAdapter.java:1
+  ToolRegistry(引用)                       次数=8    文件=7   [MAIN]  DeviceStatusTool.java:2 FaultManualSearchTool.java:1 MaintenanceTicketTool.java:1 SparePartTool.java:1 SpareStockTool.java:1 ToolRegistry.java:1 ToolDescriptor.java:1
+  ToolRegistry.java 物理件 = 7389 B / 138 行
+  resources/tools/*.schema.json = 6 件 / 7323 B
+       create_ticket_draft.schema.json = 1391 B
+       get_device_status.schema.json = 1020 B
+       query_maintenance_ticket.schema.json = 1186 B
+       query_spare_part.schema.json = 1017 B
+       query_spare_stock.schema.json = 1306 B
+       search_fault_manual.schema.json = 1403 B
+
+=== 路B 缺口与 MCP 面 ===
+  Mcp 相关类引用(io.modelcontextprotocol)     次数=0    文件=0   [ALL]  
+  spring.ai.mcp 配置引用                     次数=0    文件=0   [ALL]  
+  application.yml 内 mcp(大小写不敏感) = 0 处  => MCP 配置面
+  application.yml 行数 = 409  字节 = 24776
+       yml L3  # 模型连接统一收敛到 app.ai.*（model/base-url/api-key/mode），环境变量统一 AI_*；
+       yml L29    # 容器级 multipart 限制（第一道防线）；业务层 app.ai.document.max-file-size 为第二道、独立可配。
+       yml L51  app:
+       yml L52    ai:
+       yml L318    # 新增：one_ 轨阿里百炼远程 Embedding（与 local 轨 app.ai.embedding 完全独立）。
+
+=== 鉴权与端点（端点计数剥字面量；类级前缀取值须保留字面量，见 S-89）===
+  requireAdmin(  严尺带括号                   次数=14   文件=10  [MAIN]  AccessPolicyService.java:1 TicketApprovalController.java:1 DocumentController.java:1 DxxSyncController.java:1 TableController.java:1 VectorIndexController.java:1 PgVectorController.java:5 HybridKeywordIndexController.java:1
+  requireAdmin(  严尺带括号                   次数=8    文件=6   [TEST]  D55ApprovalApiTest.java:1 D55ApprovalGuardTest.java:3 PromptTemplateControllerGuardTest.java:1 DxxSyncControllerConsistencyTest.java:1 D55ResilienceGuardTest.java:1 OneVectorIndexControllerGuardTest.java:1
+  requireAdmin 宽子串                       次数=16   文件=10  [MAIN]  AccessPolicyService.java:1 TicketApprovalController.java:3 DocumentController.java:1 DxxSyncController.java:1 TableController.java:1 VectorIndexController.java:1 PgVectorController.java:5 HybridKeywordIndexController.java:1
+  方法级端点 M1(五动词, MAIN) = 59
+  类级 @RequestMapping 命中(*Controller.java) = 21  去重取值 = 17
+  M2 = M1 + 类级 = 80
+  重复取值 = /api/v1/ai x4, /api/v1 x2
+  非 /api/v1 起始取值 = 
+  *Controller.java 文件数 = 21
+  宽尺 *Controller* 文件数 = 22  差集 = ControllerAccessLogAspect.java
+
+=== 跨线禁词双尺（H73 改判后；分 MAIN/TEST）===
+  maintenance_ticket 裸名                  次数=25   文件=9   [MAIN]  OneTicketDraftMapper.java:1 RemoteAiChatService.java:1 MaintenanceTicketTool.java:2 ToolDefinitionFactory.java:3 ToolExecutionService.java:5 ToolInputValidator.java:3 ToolNames.java:3 ToolDescriptor.java:2
+  maintenance_ticket 裸名                  次数=74   文件=17  [TEST]  D55EndToEndApprovalTest.java:1 D55EndToEndDemoChainTest.java:2 D55ContractConsumptionTest.java:1 D55ContractTest.java:3 D55ConvergenceGuardTest.java:1 D55DeadlineGovernanceTest.java:10 D55DraftGuardTest.java:2 D55FaultInjectionTest.java:14
+  maintenance_ticket                     绑定形态(ALL)=2
+  order_info 裸名                          次数=2    文件=2   [MAIN]  MaintenanceTicketTool.java:1 TicketCandidateStore.java:1
+  order_info 裸名                          次数=5    文件=3   [TEST]  D55CatalogGuardTest.java:2 D55ResilienceGuardTest.java:1 T3ExecutionTest.java:2
+  order_info                             绑定形态(ALL)=0
+  two_ticket_draft 裸名                    次数=0    文件=0   [MAIN]  
+  two_ticket_draft 裸名                    次数=1    文件=1   [TEST]  D55ResilienceGuardTest.java:1
+  two_ticket_draft                       绑定形态(ALL)=0
+  @TableName 绑定总数 = 15
+
+=== 中文空洞 m1（剔注释口径）===
+  main java 剔块注释/行注释/字面量后 中文空洞 = 0 处
+  yml L302 命中 1 处  列 48
+
+=== 跨仓字样（运行时效力分层，F-09）===
+  java 内 M4-Java = 3 次 / 3 文件
+  resources(xml/yml/json/sql/example) 内 M4-Java = 1 次

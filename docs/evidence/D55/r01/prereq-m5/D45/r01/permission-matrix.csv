@@ -1,0 +1,289 @@
+tool,role,tenant,dept,device,verdict,code,basis
+get_device_status,ANON,SAME,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,SAME,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,ANON,CROSS,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+get_device_status,USER,SAME,EQ,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+get_device_status,USER,SAME,EQ,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+get_device_status,USER,SAME,EQ,OUT,DENY,4030,matches false: device∉且非*
+get_device_status,USER,SAME,WILDCARD,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+get_device_status,USER,SAME,WILDCARD,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+get_device_status,USER,SAME,WILDCARD,OUT,DENY,4030,matches false: device∉且非*
+get_device_status,USER,SAME,OTHER,IN,DENY,4030,matches false: dept≠且非*
+get_device_status,USER,SAME,OTHER,WILDCARD,DENY,4030,matches false: dept≠且非*
+get_device_status,USER,SAME,OTHER,OUT,DENY,4030,matches false: dept≠且非* AND device∉且非*
+get_device_status,USER,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,USER,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,SAME,EQ,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,EQ,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,EQ,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,WILDCARD,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,WILDCARD,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,WILDCARD,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,OTHER,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,OTHER,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,SAME,OTHER,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+get_device_status,ADMIN,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,ADMIN,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+get_device_status,EXPIRED_TOKEN,SAME,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,SAME,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+get_device_status,EXPIRED_TOKEN,CROSS,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,ANON,SAME,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,SAME,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,ANON,CROSS,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+search_fault_manual,USER,SAME,EQ,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+search_fault_manual,USER,SAME,EQ,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+search_fault_manual,USER,SAME,EQ,OUT,DENY,4030,matches false: device∉且非*
+search_fault_manual,USER,SAME,WILDCARD,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+search_fault_manual,USER,SAME,WILDCARD,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+search_fault_manual,USER,SAME,WILDCARD,OUT,DENY,4030,matches false: device∉且非*
+search_fault_manual,USER,SAME,OTHER,IN,DENY,4030,matches false: dept≠且非*
+search_fault_manual,USER,SAME,OTHER,WILDCARD,DENY,4030,matches false: dept≠且非*
+search_fault_manual,USER,SAME,OTHER,OUT,DENY,4030,matches false: dept≠且非* AND device∉且非*
+search_fault_manual,USER,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,USER,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,SAME,EQ,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,EQ,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,EQ,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,WILDCARD,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,WILDCARD,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,WILDCARD,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,OTHER,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,OTHER,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,SAME,OTHER,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+search_fault_manual,ADMIN,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,ADMIN,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+search_fault_manual,EXPIRED_TOKEN,SAME,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,SAME,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+search_fault_manual,EXPIRED_TOKEN,CROSS,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,ANON,SAME,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,SAME,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,ANON,CROSS,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_maintenance_ticket,USER,SAME,EQ,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_maintenance_ticket,USER,SAME,EQ,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_maintenance_ticket,USER,SAME,EQ,OUT,DENY,4030,matches false: device∉且非*
+query_maintenance_ticket,USER,SAME,WILDCARD,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_maintenance_ticket,USER,SAME,WILDCARD,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_maintenance_ticket,USER,SAME,WILDCARD,OUT,DENY,4030,matches false: device∉且非*
+query_maintenance_ticket,USER,SAME,OTHER,IN,DENY,4030,matches false: dept≠且非*
+query_maintenance_ticket,USER,SAME,OTHER,WILDCARD,DENY,4030,matches false: dept≠且非*
+query_maintenance_ticket,USER,SAME,OTHER,OUT,DENY,4030,matches false: dept≠且非* AND device∉且非*
+query_maintenance_ticket,USER,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,USER,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,SAME,EQ,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,EQ,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,EQ,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,WILDCARD,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,WILDCARD,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,WILDCARD,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,OTHER,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,OTHER,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,SAME,OTHER,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_maintenance_ticket,ADMIN,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,ADMIN,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,SAME,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_maintenance_ticket,EXPIRED_TOKEN,CROSS,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,ANON,SAME,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,SAME,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,EQ,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,EQ,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,EQ,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,WILDCARD,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,WILDCARD,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,OTHER,IN,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,OTHER,WILDCARD,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,ANON,CROSS,OTHER,OUT,DENY,4030,AuthContextFilter fail-closed（无凭据/SHA 不匹配→拒绝面），权限代数不可达
+query_spare_part,USER,SAME,EQ,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_spare_part,USER,SAME,EQ,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_spare_part,USER,SAME,EQ,OUT,DENY,4030,matches false: device∉且非*
+query_spare_part,USER,SAME,WILDCARD,IN,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_spare_part,USER,SAME,WILDCARD,WILDCARD,ALLOW,200,PermissionScope.matches: tenant eq AND (dept eq OR wildcard) AND (device in scopes OR wildcard)
+query_spare_part,USER,SAME,WILDCARD,OUT,DENY,4030,matches false: device∉且非*
+query_spare_part,USER,SAME,OTHER,IN,DENY,4030,matches false: dept≠且非*
+query_spare_part,USER,SAME,OTHER,WILDCARD,DENY,4030,matches false: dept≠且非*
+query_spare_part,USER,SAME,OTHER,OUT,DENY,4030,matches false: dept≠且非* AND device∉且非*
+query_spare_part,USER,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,USER,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,SAME,EQ,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,EQ,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,EQ,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,WILDCARD,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,WILDCARD,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,WILDCARD,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,OTHER,IN,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,OTHER,WILDCARD,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,SAME,OTHER,OUT,ALLOW,200,ADMIN=tenant eq only（PermissionScope.of 代数），dept/device 不适用
+query_spare_part,ADMIN,CROSS,EQ,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,EQ,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,EQ,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,WILDCARD,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,WILDCARD,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,WILDCARD,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,OTHER,IN,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,OTHER,WILDCARD,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,ADMIN,CROSS,OTHER,OUT,DENY,4030,PermissionScope tenant eq 失败（USER/ADMIN 皆不跨租户，含 ADMIN——D39 代数）
+query_spare_part,EXPIRED_TOKEN,SAME,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,SAME,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,EQ,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,EQ,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,EQ,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,WILDCARD,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,WILDCARD,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,WILDCARD,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,OTHER,IN,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,OTHER,WILDCARD,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达
+query_spare_part,EXPIRED_TOKEN,CROSS,OTHER,OUT,DENY,4030,AuthPrincipalRepository enabled/expires 校验拒绝（Filter 层），代数不可达

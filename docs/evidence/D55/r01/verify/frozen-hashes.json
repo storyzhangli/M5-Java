@@ -1,0 +1,12 @@
+{
+  "_note": "由 D55CatalogGuardTest#toolCatalogHashesAreRecomputed 现算生成，禁手工维护",
+  "generatedBy": "com.zl.d55.e2e.D55CatalogGuardTest",
+  "tools": {
+    "create_ticket_draft.schema.json": {"bytes":1391,"sha256":"bb91d697a53e344f3c8a9974206fd9fd038b6adb8a455e037224cf8b9df707d7"},
+    "get_device_status.schema.json": {"bytes":1020,"sha256":"06d3024fe1b6ce43233e6f770bd5da31fa5e9ff86cce4ee4a80f53d7c1004e28"},
+    "query_maintenance_ticket.schema.json": {"bytes":1186,"sha256":"82eac28fbb2243656ecf4aacf869b8bba9cfcae42cdb8d5e28be3b65d7d9e8ff"},
+    "query_spare_part.schema.json": {"bytes":1017,"sha256":"ab7ae9f37c497cc1c9b6e29ceb6375be282c0458e1b74b493a1e7966f4364ea2"},
+    "query_spare_stock.schema.json": {"bytes":1306,"sha256":"27a0d063788f9d9786aaf339fcd19cd32d6107873d5d53c3e37ff61465811bdd"},
+    "search_fault_manual.schema.json": {"bytes":1403,"sha256":"fd51cb5a84afce85f4734d822f74e300032974bebad567acac40d1c086246c27"}
+  }
+}

@@ -1,0 +1,5 @@
+A-41 五处改动留痕（改后回读）  12/08/2026 18:13:05
+logback-spring.xml  bytes=2397  行数=46  CRLF=0  裸LF=46  BOM=False  NUL=0
+D55ConfigConsistencyTest.java  bytes=11224  行数=214  CRLF=0  裸LF=214  BOM=False  NUL=0
+
+改前 verbatim 快照条目数 = 17

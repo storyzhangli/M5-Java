@@ -1,0 +1,1569 @@
+{
+  "anchorCommit": "1575f0a9760ef362198a62c611bd81e20e68b5d0",
+  "anchorParent": "7c6e8c2fa77606aa6c86ac521847afe41b729124",
+  "generatedAt": "2026-11-28T15:51:24+08:00",
+  "scope": "M4-Java D45_TC_PASM src freeze (design-gate baseline; anchor 1575f0a + FIX-D45-001 resource rename)",
+  "mainJavaCount": 352,
+  "testFileCount": 35,
+  "files": [
+    {
+      "file": "src/main/java/com/zl/d45/access/AccessDeniedAdvice.java",
+      "sha256": "da3c1f7178d35b60355a25c948fc199056bccc4a2c9fd94e39d59b89331328f0"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AccessDeniedException.java",
+      "sha256": "31fc0968dcde7109df639242ba02fa0d0ffc8f2f4a6dbb4e43219b56d4497296"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AccessPolicyService.java",
+      "sha256": "78995d8829e44c85e8bc6dc7966831ae7635f968a0e09585515ad6f03ac11041"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AccessProperties.java",
+      "sha256": "0ef39b95f5e7e51ef3197143b4d0a8795cbdab1e44bf1b82368db0ba6c55dce6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AccessTokenHasher.java",
+      "sha256": "24def8fdaad68da1aac7b86bbd1638519f953841da11e45294bd04849fb99c30"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AuthContext.java",
+      "sha256": "b1297766e0bf15aff1c3689a2f26c14dccd40c7bca543164288c815cf781caa3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AuthContextFilter.java",
+      "sha256": "949a94c7b998a0e8c801570a6c1bcbbdba602696b91d2c957476ff88ae240c04"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AuthContextHolder.java",
+      "sha256": "87869944d13eaa71b96e230c23b5c95f195ea74ec9f2e4eb79193130f6c321ff"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AuthPrincipal.java",
+      "sha256": "2c6b67367967537a534bfab79f05eef317df44149c92923395a7437a6323c678"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AuthPrincipalRepository.java",
+      "sha256": "38fbc2dc22ae7730327e380fe667e065f091208d31abfc616af2ecb49a7c850c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/AuthRole.java",
+      "sha256": "11da9ce6a23d319d2bf915b7be17fd13194a6e88474f0863acfbed902031544b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/DocumentScope.java",
+      "sha256": "1784090e8262ce28d4be49fe55d9352cfdbf5ae2f1f45e0c2c0a279ec7df39f3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/DocumentScopeRepository.java",
+      "sha256": "63998eb615381aa6c61fd68661ca4663b818856a329a78f3fe20de94bd2efd85"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/access/PermissionScope.java",
+      "sha256": "7b7a2c78b062b242052f7a9231b62bbe611378b5e2beff196cf02168d4f2fb1a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/adapter/ChatModelPort.java",
+      "sha256": "d6506cb8f9a307ed2c92df2b201fd5936b9b672fd7f7766461c268f30a8a05cf"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/adapter/deepseek/DeepSeekChatAdapter.java",
+      "sha256": "4a23784cd232d841ab14b6d5c2402e41f35770a80b76df561ddbb90afb543bfb"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/adapter/deepseek/DeepSeekChatModelConfiguration.java",
+      "sha256": "91abfa37975cbffd3efa33ee0a0aee49cce1a85a9a86b4cda17b6dc669d90dd5"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/adapter/deepseek/DeepSeekNativeUsageReader.java",
+      "sha256": "5a68d30dfee0d7a8093921301c51821169bc25ad68f5c4588ed4496a38060894"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/adapter/NativeUsage.java",
+      "sha256": "e46d9bf9a6328b04f1207b01e20e135fac28d548cf3d5f7437c8f4f2f9fd2ce3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/adapter/NativeUsageReader.java",
+      "sha256": "ab0e10f910df9b59d636e58640761cc993bfdf93a6306ca7bc7c551e8db868a4"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/common/AiConfigurationException.java",
+      "sha256": "6568c78953bd7fe0143983e996c0c9fd61d911c02e1d685e43c592d42a4e152c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/common/GlobalExceptionHandler.java",
+      "sha256": "aec6f2cbb75078df970a62f6b400186845605e26bb724c812119bb6961fb26e8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/common/Result.java",
+      "sha256": "f723edd6fbc85a57bcf06b4c1e3386ebef5df45a79047f51ed072174415500cd"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/common/ResultCode.java",
+      "sha256": "858e02024d23627026dda1b58cfd0a821770113997dd680cbae328e3a85129c6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/config/AiConfigurationValidator.java",
+      "sha256": "0e97833e8e817b2a29e7f915d3b36c96a3f4511d477c343e724d46927a0ced25"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/config/AiConstants.java",
+      "sha256": "716e6f90850aa548a0dbfbc4a1c48799f18cb9f12419ff3b5dcd85bd27ee584c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/config/AiProperties.java",
+      "sha256": "449ee19b2cc026df194679a335e8949a4319be96195b3d6f7125032874962fd9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/config/ConversationRedisProperties.java",
+      "sha256": "62ac4c4ffc2a17ba206d354f8479ca85ab0eda3e804649e6f67f514515db0225"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/config/PromptCacheProperties.java",
+      "sha256": "d18a4d4a8adcbd110545bbbb536596e23f201206a733fa63990b9682b61c23ef"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/controller/ChatController.java",
+      "sha256": "18d47a4801da44b00e2481de1bdbabaf94a2259c7436ec7943bf9193d7f3e60a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/controller/ChatStreamController.java",
+      "sha256": "c86b03bc016eecc5a5954ac7d9c48f87fc84ecd8ec1e7c7feeecaa35612dafee"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/conversation/ConversationMemory.java",
+      "sha256": "14289e4aa3f0aaa752d2d4fabcc9175617caf4da183a535894d9341af7a8064d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/conversation/HistoryMessageConverter.java",
+      "sha256": "b18af7a7eb19459abf47f3141d4e8e9d6932921bedddc6e8b5e8eccc61248019"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/conversation/model/ConversationMessage.java",
+      "sha256": "4035ee4827bc03b08e7cb534b4c6bc8a60a3ea2871c8171db19c3a9499f51969"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/conversation/model/ConversationSession.java",
+      "sha256": "1520cc1b62836ee11ddb5235f1baad26105b90c3e563fe686f5a25123072d049"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/conversation/RedisSessionPayload.java",
+      "sha256": "d85c56f1272e710b97a9cc850df224e5b14130a2d30e355e19715519246da84f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/conversation/RoleConversationService.java",
+      "sha256": "dc3bbecb87570941b3ba917c8a3435ff2c070995488263872e4217ed89e2090e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/D45SpringAiApplication.java",
+      "sha256": "0c07fb253248413cadadc85026ee89935528091a2d707c1884f30ae723b3b5b7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/ClarificationService.java",
+      "sha256": "4d34ec1275967afd2adf5d2b1f8b1f17a82ef2251ef7b48f8c5af067a5a8b38b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/DeviceChatController.java",
+      "sha256": "2a3dc51f90f0f303111e7b37d1153d744a096487f6146e3dee90121392d5f953"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/DeviceChatService.java",
+      "sha256": "5154319fbcfaffeed29c5d9b57ca150c5ef9f4f06a374d57b6c682a1337c78be"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/DeviceInformationExtractor.java",
+      "sha256": "29b7a915a436e0854e8b3b6ca4a1376006a9ad9f870ce5d68a637178eb811786"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/DisabledFormalTicketPort.java",
+      "sha256": "091d4fa04d6cd29fa089ea143022b4f8bcbc06de5ecf52b6f5cd982406140dcd"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/dto/DeviceChatReply.java",
+      "sha256": "e001f317a7585816e4e203e5afdf812a2e06adbcf0a46979653d77ba267c60b7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/dto/DeviceChatRequest.java",
+      "sha256": "c9838785de44190574758ce59e8c14c44537f793ade17cd98fd4ab69fa9ba46c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/dto/FaultTicketCandidate.java",
+      "sha256": "76daf15447bbc4b6412dac8bb7e9c93c118082dcb0bee70e3464a34f1204edce"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/dto/RawCandidatePayload.java",
+      "sha256": "1e8feb2970da360ee6506e23b045dd39377dad8d0c014cac1de651a57aa5090c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/FaultTicketCandidateService.java",
+      "sha256": "65e606087b5d5b1093ce3f1d60855a80f2dc38ae935e606ddb0a01adc2099442"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/FormalTicketCommand.java",
+      "sha256": "91f96e64b6485c23eaa9da90d9b0ef5073bd48c4c72e963723f071a9fa34fe49"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/FormalTicketPort.java",
+      "sha256": "e474cdb18492dd67a9becf59b15675173dbb0e33571eb1c9782faf99684e21c3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/model/CandidateStatus.java",
+      "sha256": "0992029088e6eb264e3bf3328d69e2254cf4dc8db2f6e1993f14d9e23933eaf9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/model/ConfidenceLevel.java",
+      "sha256": "eb7476b808f2343d0a7039b982127c0b85bf6c15b28681a372b66c21fb46af44"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/model/DeviceInformation.java",
+      "sha256": "64b88f3ad49eceb496c25e08a22f36a0b3a09144a08782f53adfad6643b5f4ed"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/model/InformationSource.java",
+      "sha256": "5ce2442483c8ff8f173d0bc15efdd434359993e1190d2bc4e9f13c7f9d5849fa"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/model/TicketCategory.java",
+      "sha256": "05b68f504583671d117b61ef1ba30d23237d7312a09ae1cca87effe3f1b06cc6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/device/StructuredCandidateParser.java",
+      "sha256": "5985511cc4c05a86bf860f462e033ec847b39cd7e59e5017b83f95d0782686d7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/clean/TextCleaner.java",
+      "sha256": "bc5ae4cfd2973f9df4f1fc12c393fd01eb30a9705638ea47b0caf65834ceff8b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/config/ChunkProperties.java",
+      "sha256": "88eb69372a0c41475b06434d070d8ca4de5530475a1fcdc74184f64a188573de"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/dto/ChunkComparisonView.java",
+      "sha256": "3333ab2a7e33c26215d2196b69eed34744d8f86893e23b8796e952d768788c39"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/dto/ChunkSourceView.java",
+      "sha256": "30d3c68bd169e50853df93d3a75b7b5503f462359c4debc41cd8bdd8e9b38cfe"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/dto/ChunkStatsView.java",
+      "sha256": "a4f824b0f059bfd41931519e2a1f7bbaece10662459dac649dc4232eba807e61"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/dto/ChunkView.java",
+      "sha256": "8717be513119ecad7326eb065362788becb34555941ff4d8e0e9348ffe64a400"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/dto/ChunkViewMapper.java",
+      "sha256": "682b91b7c1ccce82ffa207c165bff2deba62bb8d5b183f9913b3245690fb58b9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/BlockType.java",
+      "sha256": "c6a7a1e46a2bda679ccbdca59e3fba2a9d13f37948f8db044297f908358b95f6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/Chunk.java",
+      "sha256": "1bfd45ef32f87d00e2b05d9f6c99ff124b65e15fc017e536cf2df6823dafc328"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/ChunkComparison.java",
+      "sha256": "69208cc02b0f38c09ab644d68783a8adbed45b14562e0a9d6d797e0345ef1457"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/ChunkContext.java",
+      "sha256": "93b6808407cb06972398fa754d93ec0a2cf95729bb0aae53a4e36b399ed16473"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/ChunkResult.java",
+      "sha256": "1e31e3360e1f6363135fd4fc683b79d9b623a4a27e51c6019f0af9d034710ffb"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/ChunkSource.java",
+      "sha256": "8408198731fa3a876ca97f3cb19bdca75a3cba4f54d2a1001f2fab1c254fab92"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/ChunkStats.java",
+      "sha256": "df7a64742dc3d69d04ddc31a919c8f6e6d14d98c099fd7b5c66c5054220278de"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/ChunkStrategy.java",
+      "sha256": "8fa2fb2687d32f7f500496773d44b615f9b02e87e23705141da53cda344734c6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/CleanedDocument.java",
+      "sha256": "3bbde598c7c465fb0e2f2c3d34b93a65aab871aa51ca656b94da150c7af3031e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/CleanedPage.java",
+      "sha256": "611a3f0fb51d0b3ef656c977522839f969eff8fda25fe14bd475d4fd799dddf8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/model/TextBlock.java",
+      "sha256": "28bb0662f361d3725464465f8d05580bef24ce227c4f18783b26d57399433369"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/service/DocumentChunkService.java",
+      "sha256": "498cfd475f896025fc29ba5cb624f861110f7d10af39dbca2dbfb8f1bb5f256c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/split/FixedSizeSplitter.java",
+      "sha256": "cfd02a155e5d65658c804a00fd04c56199eacaa91c92bd3a4e637c7515a26dc2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/split/StructureSplitter.java",
+      "sha256": "b593c521eafb154f9098a756454c481ff1bfbcaed99a023416dbf7102b85977c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/split/TextSplitter.java",
+      "sha256": "625f3adf59854e6c10ee12a6966ec4378ddef01735d53cff48208bfe4c808138"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/chunk/support/ChunkBoundarySupport.java",
+      "sha256": "bb87a41a8088eb40df501d47bc7096f64a614a8ba699d8d54ba40c4190e98d3b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/config/DocumentImportProperties.java",
+      "sha256": "724bdd3a00463b7a77fbb95961decfb138256bbff885de240340ea136226bd10"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/controller/DocumentController.java",
+      "sha256": "14b03d6c6c7af17457ca483d36375bfafe6cae489bdeb8bb497a32dcbc2878ae"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/dto/DocumentImportView.java",
+      "sha256": "bed98eee822ed80632a4d9b7d1f434ab782a3b9c0dd633dae5484b4506356986"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/dto/DocumentPageView.java",
+      "sha256": "5ccf1a370375b4675cb4d910dbefb913cc7161af30ffd93e490e2f0ec46489b6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/dto/DocumentRegisterRequest.java",
+      "sha256": "6a3ab736bacfe80e531645a8e93f14e0e5f8fe8c37fa63acc5cf888f48a3ccc8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/dto/DocumentView.java",
+      "sha256": "5cc4fa8565fc3bd81272e8260efdbe77e7bf2687125c836e75e4b5cfcaa92e41"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/config/EmbeddingConfiguration.java",
+      "sha256": "f12487912c77fa1dc27b3899f910032b4ee923e9a5b39d6cb13dfa346b145248"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/config/EmbeddingProperties.java",
+      "sha256": "71c9497c7da213ed3bece8c6fe2e645a04f77cf4efaa098063e8bc42f5fc4866"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/controller/EmbeddingController.java",
+      "sha256": "d5a56bc70ce24db407402d1cd66b6cf4cb4308d1af9ba408e6244b9b0948de94"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/dto/CompatibilityCheckRequest.java",
+      "sha256": "293af715d4be88b5057a443cb12918364cbe4434bad21be83c19563e733efbc3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/dto/CompatibilityDecisionView.java",
+      "sha256": "ac65f24ee3d5b99324d039b0f616a52d64a2982ec6dea00bdd4878e60c43d6dd"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/dto/EmbeddingModelMetadataView.java",
+      "sha256": "0cde19b1a2624295a5fa19614a42bd43256b432e0de8b09dad9ea0c7d230fc62"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/dto/EmbeddingRecordView.java",
+      "sha256": "e993348d19fa29d758c84ccce1ef93c00da24d7977384c90a2941fb6a9232fee"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/dto/EmbeddingViewMapper.java",
+      "sha256": "beec4a632f82cbfd97863c4986c6bb8fbad6110fa0cac047da54e667e2d7fcfc"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/local/FeatureHasher.java",
+      "sha256": "6991e94bdbfa2278e16e1df16ce428da247d2aa0b51c196cbece16cd75d711fa"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/local/LocalHashingEmbeddingModel.java",
+      "sha256": "197e6bb48532ea24c1223d944a1fc3e1874102350816a6af8c1a5d5797dc5580"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/local/TextFeatureExtractor.java",
+      "sha256": "0c714678d18742621d01b6513e60db83ef676ffca8dd6d5601936924e078af9b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/model/CompatibilityDecision.java",
+      "sha256": "e512df5e20d3fe2de84ee1360fc6aaf725e190597ef5a085612f47a9a64dd9ff"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/model/DistanceMetric.java",
+      "sha256": "924dfefc4f26d22a5dbf92647810c24a66c65dfb528e1cccdcf6d24e03425304"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/model/EmbeddingModelMetadata.java",
+      "sha256": "5f37e2d0636a7932d64fe1c224e4eae198d07bf5875c440b9a90bbd30328d6dc"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/model/EmbeddingRecord.java",
+      "sha256": "73feadda81036cbf1d72d7048d1497ae88dc27c245271108d1c240df8717ce5d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/service/DocumentEmbeddingService.java",
+      "sha256": "d3862ef837ada94055498fe97bb8c0b01b26713ba69a208fd00afa29333bf989"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/service/VectorIndexCompatibilityService.java",
+      "sha256": "b2853ff223a2ea9c9f4fff16eea2cc473f9d53234fa3c460ce068126f107dc7b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/support/EmbeddingFailureClassifier.java",
+      "sha256": "5487720f5640b64617feaf6c6b28e250d7d5134969c23a691f7f0077b4e46a7b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/support/EmbeddingRetryExecutor.java",
+      "sha256": "8d57ca1458b3e25fe908016b617283d3417c5acf6b5038138c9c0f698437fee1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/support/EmbeddingServiceException.java",
+      "sha256": "80cf17bdc5351ce3a462b129fabf771fd3c3504330aa7bcc4216d68940fab751"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/embedding/support/VectorValidator.java",
+      "sha256": "fb5de959b4e68a4b9e2318add92811001871e6f5ab1097bd27c2602ed6b802f8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/exception/DocumentParseException.java",
+      "sha256": "63072468702e136108c57ab2e16cd6f9dd3b74e0d3daa894ad89c77af76d9d7b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/exception/DocumentValidationException.java",
+      "sha256": "706fc88a975aeef8bdee2246b9bccb416c80a9233fad7493dc430e8315d43bf7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/mapper/DocumentChunkIndexMapper.java",
+      "sha256": "67c15807088908da0891eb4985f35e9dacd537de14414c315d6bafc31cb93cef"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/mapper/DocumentPageContentMapper.java",
+      "sha256": "43092164d0423a861c07839c59c65f001d05da432c1af2263c947a4232452cbe"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/mapper/DocumentVectorIndexMapper.java",
+      "sha256": "8008a211825f71f93bf09889c788f4c591849e6a32701198e229388a1958fad1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/mapper/KnowledgeDocumentMapper.java",
+      "sha256": "d8973527dd5d7e4e63136e1e485bd6e06043ef41e2b9390fde371bb42f231b8b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/model/DocumentLifecycleStatus.java",
+      "sha256": "bdd664418763ec989e537c6581d32c6da59921530a70630830507205e545e544"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/model/DocumentPageContent.java",
+      "sha256": "91fa39e817abd59249ec20cc13936a03500cae806b33c0882b5d676427e3df10"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/model/DocumentStatus.java",
+      "sha256": "37025e8d54f271a1a0968a4eea6f7d4eb7fed1c35a9b0824df18d5954748638c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/model/KnowledgeDocument.java",
+      "sha256": "fb9cf54bc21076101e5b10819fe88edefe8301e77835a43c359759810c814d66"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/po/DocumentChunkIndexPO.java",
+      "sha256": "b005024d8c6f180382f1277ed05f8910acb6297e409646393a0293dea1e4bdc7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/po/DocumentPageContentPO.java",
+      "sha256": "f3febcda157a6ff1eb2969aed4c5179ac72b1a0c03d5301e414f3a36c2326f13"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/po/DocumentVectorIndexPO.java",
+      "sha256": "ad586cd78c83b123a9825a0262256a9b149f140f09d5bc4a5b70b5e02ee54995"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/po/KnowledgeDocumentPO.java",
+      "sha256": "d061062a84c945e6be49c87e1af83c4c7f9fd8c932cf65dff843b2dff960d1f8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/retrieval/dto/SimilarityMatchView.java",
+      "sha256": "977c47506627d9328b06895864be13982171f0ac69c9ed6032b29f08419ab885"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/retrieval/dto/SimilaritySearchRequest.java",
+      "sha256": "3b1c0f43499b06b8e4c397fd4cd2b6a45a83e1d1cbaa6a7debf9e2bc79a0484a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/retrieval/dto/SimilaritySearchResultView.java",
+      "sha256": "26b39131ca388930d76a11885b1f2442a4abf4725eafa5b0ab9f3f84b98dfd4e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/retrieval/SimilaritySearchController.java",
+      "sha256": "93861569f3a7dbf96b7ee9c3c59f04d22740e069d8ffd768d0d6841a7c9bdde1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/retrieval/SimilaritySearchService.java",
+      "sha256": "12509d6f7a94d75581f99a494e7f8e985a53879d69ee6bc936206375812d1054"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/service/DocumentImportService.java",
+      "sha256": "76e6643f74510452cd234cdd63ad9bafdc2876238b39e05b42b7afffe24b471b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/service/DocumentPageService.java",
+      "sha256": "d61b3d2f5b297930170e27fbbdf0a49f4c8b4edc1a87d1af01e96d6e4ab25f9d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/service/DocumentRegistrationService.java",
+      "sha256": "cf9b329e0458f68a1bdcd7f0bb223c26686567ba4b9ba3197583f8bbfb1fab03"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/support/BasicDocumentParser.java",
+      "sha256": "0a9a38ef1268ee01380a714fc3d4fe155bf85e7a3d28b433ece80cf7fb9c7214"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/support/DocumentConverter.java",
+      "sha256": "6666e3b637747243c838be010eaa134b8344debe6c95d55c749c342d499b5818"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/support/FileUploadValidator.java",
+      "sha256": "862a46ee99aa92895113f1d854dc82e9d953e49310398ee69a76eab20f935776"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/support/PdfDocumentParser.java",
+      "sha256": "c8e71e4fbf9eb7d1391a9ebe2a1b9e11c806f373b87c9816b4673fdc65551d0b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/support/Sha256ContentHasher.java",
+      "sha256": "dd4ed8bd4929fedd9ca847d1e128e9db7105ecac9a74bef27fc29f6aa28327f6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/config/SyncRetrySchedulingConfiguration.java",
+      "sha256": "631d8da86738290c931303d3d049e0999b15e598b9622682f42ad8d055e35b14"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/dto/ConsistencyCheckRequest.java",
+      "sha256": "f0e698b8e8743f16b34067dfed3dffc89eda9588e86df1d467adc2024b9d6995"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/dto/SyncRetryRequest.java",
+      "sha256": "8d82262249951fab5e3cd8774fbcfec0b03fd8102a2dea9ae4c09bd6719117bb"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/dto/SyncRetryResultView.java",
+      "sha256": "85200abf18a05ca57e29c174e37c7995ea974b0e3d2172a896f7f6adf50c4753"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/DxxSyncController.java",
+      "sha256": "8bbe6b461d6d07520480f6cc09146aa79005b41a03826f3825200bed0243d402"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/mapper/AdminAuditMapper.java",
+      "sha256": "8c0cadc7fdac94a6704a99a30e596bf716cc9125b3afec63b91a1f7af0b40af1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/mapper/DocumentSyncMapper.java",
+      "sha256": "cb4a5f1e4285af01579de69e6a6551c86d55d94c8390589d36794d741c18c541"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/model/SyncOperation.java",
+      "sha256": "8b5a435e750c67f7083656a6ee353d994073ceb17487b8ebd19bca6706e1ee7e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/model/SyncReasonCode.java",
+      "sha256": "1774923cb5db4509a29bec84b83f8af6bbb59c817b16ba289c087a40a9e2c4b5"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/model/SyncStatus.java",
+      "sha256": "01767cf4ceb11f09e7d0433fcb47a1930c030b926afeae4702408b01ff943595"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/po/AdminAuditPO.java",
+      "sha256": "f8c9de9d3681f37a7494e90ed05ec7def712c0ed53cc4908bccf0ec9469787c2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/po/DocumentSyncPO.java",
+      "sha256": "a997aa8e8ac2c9ad0336a0e4141db09aa69bd596bdf4ae28e3a86524a667ca96"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/service/AdminAuditService.java",
+      "sha256": "e93b092fd2a706cd403ae3398ccc7debb1f190925d00f11e9c0adb72633030bc"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/service/DocumentSyncService.java",
+      "sha256": "df8bfcc924e0abb669330ea0d9d07c3be7e3eead76cd8886d7a0c63052bd5bb4"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/sync/service/SyncRetryRunner.java",
+      "sha256": "46274e2f85f5949f06cfd4a5cc73742a40f9c69428724ef512c57d2442aca9be"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/config/TableProperties.java",
+      "sha256": "d5e56a1ebd70c6d940185c82c75a32c6a1bfd834551581bf24bfcc5a26948c8f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/dto/TableView.java",
+      "sha256": "231cfbcfa914343e8a26da141511b1f88ba5f41c32d2baebd94c1b76db958cb0"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/mapper/TableExtractMapper.java",
+      "sha256": "889c133eb96c7996781f79b4cfd281676f522ef6df7c270c8efb62d8a8afc98d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/mapper/TableRowMapper.java",
+      "sha256": "9b268853e675dc15bea5ead7bdf2fbf16d70bfe14e6b9445456c3130d94d6936"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/model/DetectedTable.java",
+      "sha256": "7c90fd3b502795b96c64a16b517080802a33e3e603f4ea1be396346d7a720b1b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/model/TableCell.java",
+      "sha256": "413ab044a9152572e0723dde0f9dce5623d56f7df9b7cf1bfba2b6bd79eebc43"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/model/TablePatterns.java",
+      "sha256": "08769bd10a72ba31222d3c973454cfd7c70d6dcebad9cb499f1cbf38b07b68a1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/PdfTableExtractor.java",
+      "sha256": "8ec3b3076aaa3fc8d4973fcb1bc3b115349523a86bf58974f33042b2e277f0c8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/po/TableExtractPO.java",
+      "sha256": "d68cc63d8b224d678db4bb535a16b03c7a299e53213e9b82b6379b049262a919"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/po/TableRowPO.java",
+      "sha256": "92a17aa44ff0edb8bacd842d30390b5c36ddc4da5436c9cd19ff99c66c3fead2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/service/TableRecordService.java",
+      "sha256": "312c7d21c7a14d54f57bb71e044b80cf3447eb770e9e724bb94ccb438220142c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/TableController.java",
+      "sha256": "d69766964769fc01ae439fc44993e0d5ed81c1477e6fdad7f9886720f0428222"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/table/TextTableExtractor.java",
+      "sha256": "4272f1ccd4d9894adc9b2bbda867ae5858e2f01dc424933b37f4212bccd6ebb9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/config/VectorIndexProperties.java",
+      "sha256": "3b188710a33edb63e3935d53325c0d8c9337a1d9c5c26f8f6109bf28b05a89e9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/config/VectorIndexSchedulingConfiguration.java",
+      "sha256": "3aef8d3978c1cea4dfa1f94a4e765603620c732ee9128de1c78f71d365c0860c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/dto/ChunkIndexView.java",
+      "sha256": "0945d617d90ed43d5d03ad73aaa6276f974dbc794f15b4c8b5e315a3d3ba0f9d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/dto/ReconcileRequest.java",
+      "sha256": "fd65cfefbe1c87b5cc241b1d822874e7fea43b844df5e66f92228cc0d761e288"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/dto/ReconciliationReportView.java",
+      "sha256": "a933431d8dddfb2f59fc19fa7f6177ee84a025a1975353ee22460c5ed24d9ac5"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/dto/VectorIndexRequest.java",
+      "sha256": "50b2a9a49977a5c394f8e5e8ca5b71f1991cce22efb1297afdf2ce39dd7c2905"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/dto/VectorIndexResultView.java",
+      "sha256": "6a6da198cd12e82f44613c23056d932431c2207461ecd7ed2acec8d549f35e78"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/model/ChunkRowStatus.java",
+      "sha256": "87e163138fa26fb8b24c9f4fe4fae6ba6cc58aebef7dc3d2b2fad3538c0a7682"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/model/IndexStage.java",
+      "sha256": "cb9480aaebad2f90e099dec1c98007948becbb6ff4f72ae9e928ef43176529d9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/model/VectorIndexStatus.java",
+      "sha256": "4977685b24a44e89e75891b8619f168e18145d2e736e3b390727a028530cc0bf"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/service/DocumentVectorIndexService.java",
+      "sha256": "6da48618ed09adae223fa88542c98a52ec5d2c7a11674cff371c264ec5d53c9f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/service/VectorReconciliationService.java",
+      "sha256": "0d46587da1fcd911d40224eea4444c630a01b39ccf60575eea73f1c74c493e2c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/support/StableChunkIdGenerator.java",
+      "sha256": "ea3c0392f4c287cbd5361467889bfdd735211a8be03e09ace24f6e73b3f1eee0"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/support/VectorIndexStateTx.java",
+      "sha256": "036bf220aca9218b78110df43e294ef2b36f9d311bcb4a4f3557c22a208d1882"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/VectorIndexController.java",
+      "sha256": "3d778a68379d2a7d0f267de4656a3f92324007a5ebd9dc7ab5dfe232cbecf7a1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorindex/VectorIndexException.java",
+      "sha256": "e29c46afd0184e23fce7bb73b5afe5fe10bb92e4226ba41a5d5d3535ecf8302c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/dto/VectorMatchView.java",
+      "sha256": "e53c05b8a74ce8f1b10880dd6324f90902bcb34046c6630b1cabb73520c29ef2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/dto/VectorSearchRequest.java",
+      "sha256": "6798f701773842820ae92240af39a48cee91baa7bbced63e4878aa2f059aeda6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/dto/VectorStatsView.java",
+      "sha256": "18a3d5ccd3bc6cf2e4e0e55926dc939eae56ae65af8a521af49993379fc426d3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/dto/VectorWriteRequest.java",
+      "sha256": "602945f58fb7a385e8026e3db98ceaf0fd6fdc8d298cde28d6b0340276ddd366"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/FaultInjectingVectorStore.java",
+      "sha256": "fbd7d20c0ec3001e775c8f6d167efd6e814b246c1fb6489321d06d4156e9b3a8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/FaultInjectionConfiguration.java",
+      "sha256": "e0557fb7b3af3847c4af99d5985480c6d40e2eb517a03d4353af5b8d3d51cb25"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/FaultInjectionProperties.java",
+      "sha256": "9456830b4254031436db4e23b6a71fe08fa9081536dfa543f9880362713e52ac"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/PgVectorController.java",
+      "sha256": "1af2e86267b04f04e0e0326f35fe2bb27595bfe759b61c165411d543cb322046"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/PgVectorStoreConfiguration.java",
+      "sha256": "50ad364d387923a7d3721607a6e1da76051ff8d86d768d688659aa1f8911e121"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/PgVectorStoreProperties.java",
+      "sha256": "ba4aff0694e4e22a7a24065be0f962b041b34e2413a943e235bc6bbb2010094c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/PgVectorStoreService.java",
+      "sha256": "84a8f2516be4a74f730072f236c786b1b625fe461b25d81a91a5064c9ebf763c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/document/vectorstore/SimulatedConnectionLostException.java",
+      "sha256": "02f2a3d9a2b22b8cbdfc839fbd1f02590b0423166ac3f1b6e4a035b5b0dab650"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/dto/ChatReplyResponse.java",
+      "sha256": "f60b3d15f8c3a13791bfc4831bf91ecb3912c945073e7a2b92c0ba28d4dd3ac8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/dto/ChatRequest.java",
+      "sha256": "7c153fbf58b1de86f0c16c7a8c1c2fe312d81b9dcb9423ee28784747866267de"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/dto/CitationDto.java",
+      "sha256": "898f3544662fbc463d10f534095d8821864b103cd7465f69b4a8b0f51684e25c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/dto/RoleChatReplyResponse.java",
+      "sha256": "bbc49eef43170e2f3643d5905e1312bc253ea6923387c00bbf07f38cde8fb723"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/dto/SsePayloads.java",
+      "sha256": "fe2ea633ff62ccb1e2d0d91223066ce4a3cfaffa2f08b5f4b8e4ebc5fb7c3f09"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/ChatHistoryService.java",
+      "sha256": "5054febdc7ff90cc2540468586f1684c2f3f9984c94c4cf198b1387230af3630"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/config/HistoryProperties.java",
+      "sha256": "147ce33c7ccb054b2fab54f619b7ea5b05ba6eae80f637039765ed231ce3c530"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/config/MybatisPlusConfig.java",
+      "sha256": "c4e6441263ed63029aead8ce5da3b9ebfc9449c46f4003fb904aced26d560b60"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/dto/MessageView.java",
+      "sha256": "7f4887d2c0ad3aa81818ec26c4e3b1233dacf49fcd16787343294b68df4d6f4c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/dto/PageView.java",
+      "sha256": "5797194212264247508f5f3835a8e475191e30a30b7493a85349af785362026a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/dto/SessionView.java",
+      "sha256": "11a41b223397bdb079816d252efe254570a84ae80539ece89dc27650d9a2f4a6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/HistoryController.java",
+      "sha256": "be3b0103a610867559d2df236e8a2a0db3a563c815c72d6cb6053487180989a7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/mapper/ChatSessionMapper.java",
+      "sha256": "19dbb76a47029a3a025c22debcc11a487ced47482ce2e600247baa858d19a1aa"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/mapper/HistoryMessageMapper.java",
+      "sha256": "7278111a637e1948bc7b0bcb56033ea4d354274e2e8a66e48537578f8ebeb963"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/model/ChatSession.java",
+      "sha256": "fb7027a14f1f429419b4d866d189586cf231282f7514a9e09f0d412f793c05ed"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/model/HistoryMessage.java",
+      "sha256": "2ad4360c0dc25e44791fc7861eb2345bd8c13de9644ff727d09e98797f36241e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/model/MessageStatus.java",
+      "sha256": "ab8fa0e7d94530f7b3a3036796ba5c2c090b42085c00d20b8d8a08a2a9e8a6ba"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/model/SessionStatus.java",
+      "sha256": "7ce47cfe18b4a8512b9c3d70f3401c5284d3e07e4ef9774efd8ede9d5e4e2ffe"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/po/ChatSessionPO.java",
+      "sha256": "b903ed7b5a8cd912277238288cbae77ec11eb5f3a357f2c9473d6f0bcdb7c0da"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/history/po/HistoryMessagePO.java",
+      "sha256": "ff6581dd658b8aacbd006314964dcc9a8ebc9fc5b45d10bec69501d66ad15aab"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/config/HybridProperties.java",
+      "sha256": "a19b9786834fa53b0c92718e21dac9ce5daf99ec24254ad475f1f78aec1a641a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/fusion/RrfFusionService.java",
+      "sha256": "510d4e42336302b9b16dfced21d5bb2709ed05fb89d686bbeeaeef31484d321a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/keyword/InvertedIndex.java",
+      "sha256": "77ec115bc354ba72dd62a00230a224d11b50321767f690ccf37059cde97c671a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/keyword/KeywordFilterCriteria.java",
+      "sha256": "7376407074464990e9930ed5002f051660ed769c3d9ef13250441fe55d2b3b4f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/keyword/KeywordIndexStats.java",
+      "sha256": "8a15c337b2ae9b5cf6052a4b9e76fc534fc07e8c6ba67bfb9f5bb117b12b57fa"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/keyword/KeywordMatchView.java",
+      "sha256": "8c0df6c73abe43a6255222a7f1fe1af3bb261709035cb43d8092d61d4e135ae2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/keyword/KeywordSearchService.java",
+      "sha256": "3890830476d8d734aa81b2781a08d57c53c82c2a99dac05d8b9d9568352a6f4d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/keyword/KeywordTokenizer.java",
+      "sha256": "e855c44b964e1c55183bad69cbcfbcdf812e177a18acec28ebf05aa88013870c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/rag/HybridRagAnswerResponse.java",
+      "sha256": "a6b3b468112c14d0e4dd8698d14957a2980a8fcfda2200f38f54f10a9de673da"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/rag/HybridRagOrchestrator.java",
+      "sha256": "b3c85d1228f1c26fb6b9eee2b962c25516f6c1d77e96754ce553627bf0daee3f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/search/dto/FusionTraceEntry.java",
+      "sha256": "85da030cb9a65f55f10e1013a32d0ce0dd68cfe5ae2d9e61b3699485d31f92fc"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/search/dto/HybridMatchView.java",
+      "sha256": "ae231f32561b0f103b56179143b6443b8f4863a636fbdb2af97a512195e5fe2b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/search/dto/HybridSearchRequest.java",
+      "sha256": "61cefdce256ecd68d1e1e8e01de2420362daa7791afcbcf4996b95ca445c5acb"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/search/dto/HybridSearchResponseView.java",
+      "sha256": "535640d121ee8d5fbda4d0014e9d9def9d522a16c13a87c049d6dcc901ac32ea"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/search/HybridSearchService.java",
+      "sha256": "b1f5d4e6484b72c63885099e07b7eaee770b8ae98a9e27b4c39648f88f1422f8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/web/HybridKeywordIndexController.java",
+      "sha256": "166dd1bc9fda1becdf9e154b742ef452ed6de76e5f9c52a39ef9c495f864f9c4"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/web/HybridRagController.java",
+      "sha256": "83c7edb13d2ecf675d1cab1a15787937b1af8942ea9a2d9f4d7c3607e135f8af"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/hybrid/web/HybridSearchController.java",
+      "sha256": "f614829aaa750c0241ab58f8ce09b514128a2a62754ea39d5b4a8cff4f598904"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/knowledge/CitationRegistry.java",
+      "sha256": "645a80155a0dfaf2e288fd06067a44ed62a47b3a9a52ec9a4114f2001f0c903f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/knowledge/KnowledgeChatOrchestrator.java",
+      "sha256": "5552b679c9e8210b450eaf5694fe6e254bee3cf6f0b62b12c7089c585fe3781e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/knowledge/KnowledgeChunk.java",
+      "sha256": "6893621af5ed9a9c051c322cdf066f4068c4ca3e2be216bca767d6b0c2b1a3d2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/knowledge/KnowledgeCorpus.java",
+      "sha256": "762d5f638b99cb9495147350a72d2972f14bfbf1f04ecf47eeb2c17824cc3ca5"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/knowledge/KnowledgeProperties.java",
+      "sha256": "681745c0b34b5189a019aebb41c81e16d1e8f395bdc9f736fb7b20185a6fb670"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/knowledge/KnowledgeRetrievalService.java",
+      "sha256": "dacafa740f4409845a89917f1fd95a57cdffca2c5214a720e2160b97b023e086"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/logging/AccessLogAutoConfiguration.java",
+      "sha256": "45dab5108b6a93d0905dedf87e34c8298cd2b7a7ce5e0640c3544d1c226f4cd6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/logging/AccessLogProperties.java",
+      "sha256": "61e1b841da4dd5e77fb3826395be53580120d6b0379362c34cb43c9fe255990f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/logging/CachedBodyAccessLogFilter.java",
+      "sha256": "3a9b79a64fba33faf2287f39a52ba591e3511762a859bec1e13b65b7c7993d4d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/logging/ControllerAccessLogAspect.java",
+      "sha256": "50911a1341a4b4809db9d3087d1b2dab134c11816b13340189d2faa7f247279c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/logging/LogMaskingUtils.java",
+      "sha256": "827ca7a9fd9bcc1c4878bb3d1e7b74de3a582619a9eb38985abe92363a047563"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/logging/TraceIdFilter.java",
+      "sha256": "92e352fbc8da5f16aaf38a53b9843b2d94cb45f4b0d879d4cd8a5a86df1bbb86"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/CallOutcome.java",
+      "sha256": "007e2fa6cf428d255fc2641fc7ebf21b9c49eba64c730ac8123b07150f87cc4f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/ModelCallObservation.java",
+      "sha256": "465b1d29c84c7c12cae3792c524eb626612f81ca474b5362e60099fb2e151c37"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/ModelCallRecord.java",
+      "sha256": "099563a55e87233dc144ec58335edf5ae3a796c808d1d9703b0f3f0566acee81"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/ModelCallRecorder.java",
+      "sha256": "a24a039af4173377a5f0f73df934547c520e30eef1d56e3650ba0ce4ca68c8f2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/ModelObservabilityProperties.java",
+      "sha256": "b4a5840a3bb3277b5d95a15e18fccde6f75754d9711ff68e86ac216e5bb7aee5"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/TokenUsageSnapshot.java",
+      "sha256": "bec1f6e1876a05604e2efef2cc86fcf6d0ad820f59e6d8f90ae545239c30cdf2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/UsageSource.java",
+      "sha256": "70052a034bb288bede50676386a4c73f03c808c6261b450dc80bcd8bf6d60c67"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/observability/UsageStatus.java",
+      "sha256": "29d1c6057457212399fad07165fbfed09fc0ec7f6f88e840a863a51c2a9e70e7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/client/OneBailianEmbeddingClient.java",
+      "sha256": "1ca1347625fc84edfa13e8dbcefe506d1673586b25be0371c8e4ffe7286af0fe"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/client/OneEmbeddingException.java",
+      "sha256": "678e950bedb9a1d79e8f9bd7abf4ba83ebe20180ecd39a67994fe0f8c8697fe6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/config/OneEmbeddingConfiguration.java",
+      "sha256": "ef96c9de46ef1b289afd6d462c7f8f4fe8f1eab873385a428bea3c9f4796c439"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/config/OneEmbeddingProperties.java",
+      "sha256": "c1b6dd17da9638423db3d6475ca6e511449b00fd4706be09fb462e061974ccc5"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/config/OnePgVectorProperties.java",
+      "sha256": "7975bcd33075aa9108c4fea6d5e30c8ba98c7181658da0283c083ccc1d4db685"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/config/OnePgVectorStoreConfiguration.java",
+      "sha256": "bc6b370414db31767b3773244d6986936da47f98bb7a939a45fa630d4713b1ca"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/embedding/OneRemoteEmbeddingModel.java",
+      "sha256": "47a880b5296dde59d5da92d8127264cbcdf14563541df2e1774e4ff0f2858516"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/dto/OneReconciliationReportView.java",
+      "sha256": "431a85dfee6646f7daadfec746d9ad1e6640aa61d0fc5c08a4020ba5a7e4351e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/dto/OneVectorIndexRequest.java",
+      "sha256": "0030f25cb650af643714ebb74979ed1b514c529b12194293c5e32b5fea956b4a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/dto/OneVectorIndexResultView.java",
+      "sha256": "6c4bff0ea973944bb90a1336815ccca6448f26f7aa83de83775b4d35dd406f45"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/mapper/OneDocumentChunkIndexMapper.java",
+      "sha256": "36adabb1f3f66a3d12c8f80f119051f1228c1a41aee7d3a1517bc0195e07d36d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/mapper/OneDocumentVectorIndexMapper.java",
+      "sha256": "0b35d5c3a48653259694ab783d68f50d0b8577ef03e955a61836e7bdbe19805c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/OneDocumentVectorIndexService.java",
+      "sha256": "732910c9ec58fcb947f6f3844b39d33982748979722fb8d8a247c1d856dae773"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/OneVectorIndexStateTx.java",
+      "sha256": "590103421ff0e52c61e780fa9bc1a8000562d203a5dec9fe99843310d46b899f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/OneVectorReconciliationService.java",
+      "sha256": "34ab429e1d0c3877979d0dcab9b48be1f6db28b9fbfc84a31b40fd0f6595a6e2"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/po/OneDocumentChunkIndexPO.java",
+      "sha256": "d5f9a9c1ac370b1677f6219277e1623f1c4a6643cbceac8ceb132fd1fcf9b5fd"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/index/po/OneDocumentVectorIndexPO.java",
+      "sha256": "65d698ddedf22b4387b8f0b86149f7734ef2a4fd1a6792e5a854475a40fca11d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/rag/OneRagOrchestrator.java",
+      "sha256": "5da00c6ee7e62ed84fd81dbcd600e9b98247a315b0c94ec6586c75742bbcfb28"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/rag/OneRagRetrievalService.java",
+      "sha256": "952bcb8efbd95dd5146f3765fed48c391038f58ccfb8eaaa7d62459b1f1c6be9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/retrieval/OneSimilaritySearchService.java",
+      "sha256": "82afc5c744e2e8d24c496dc34145074b1d0c53db61a3a12d66a3222f09f75bfa"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/service/OneIndexCompatibilityService.java",
+      "sha256": "e10000fbf531166f441e089e82731243f3e26522dd58a657474349e801dd867b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/web/OneEmbeddingController.java",
+      "sha256": "64af847c04fa1b511bd765335e0a4897dd9b234095f06bb7c882ab16976747e8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/web/OneRagController.java",
+      "sha256": "d10d75d317f3c672b4d738235206dfe6dd2cfbefe7ace46b7e5194def15423b7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/web/OneSimilaritySearchController.java",
+      "sha256": "cdfbb3cf3b949becd6751524668f00644d42f625a73e1506e73904337798a2af"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/one/web/OneVectorIndexController.java",
+      "sha256": "868b0e3789fab979c7e8c319626f0de264b04d09b6762cfe71c903c2ee6233e4"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/dto/PromptTemplateSummary.java",
+      "sha256": "7a04273d1e5bc0f42428fe2a2f783df3845be630ed147045a4de918f43059d62"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/dto/PromptTemplateUpsertRequest.java",
+      "sha256": "22a889062470b10c135369bebb3f6be9905666f144c9f79d462db09ae947f49d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/dto/PromptTemplateView.java",
+      "sha256": "08e495a8ef931d81c5c40799b12ab83e3d933f338679facd6f652a9efd35c6ac"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/dto/TemplateStatusUpdateRequest.java",
+      "sha256": "dc82c3983435307351572712b26f16fd619c7028113b33bfed6ae081ae1db813"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/InMemoryPromptTemplateRepository.java",
+      "sha256": "56b222c24ac48d9f3bc49ad10583570b6b0590b938d1bf1e1c1d8030a24da496"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/mapper/PromptTemplateMapper.java",
+      "sha256": "00d28dfe772ed0b463aa2410f09c78ad1574e98492349cd2cbe94537f789a940"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/model/PromptScenes.java",
+      "sha256": "1e3811a7b81940315b2c4f9bfef4aa174fcb8a53d3283b02d3ae3b3716ffcd0c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/model/PromptTemplateEntity.java",
+      "sha256": "a7ee503845253813843949cdda364278a05f1c14920a9a91a39d5f8de79bd67a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/model/TemplateStatus.java",
+      "sha256": "5beac840e9dea24fd4a78d3b201dff1d2b89b875c8055663f269e0358728b8cc"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/model/TemplateVariable.java",
+      "sha256": "e4e434c52eb51e12d32d1e5397e605addaa9c27aca2fbea5315dc9b4330fa289"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/MybatisPromptTemplateRepository.java",
+      "sha256": "9c8a884adb1f00659a8174998e91f534110e71a497599c80b46d191b53e07e96"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/po/PromptTemplatePO.java",
+      "sha256": "9ed2b5414faabb392d8d6d8ff4d1d4b9b16b7408eac7e74c00899e5418c37024"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/PromptSeedInitializer.java",
+      "sha256": "e9c1208fec987743998602c179de67555848950f03976a1ad308597df59b5edb"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/PromptTemplateController.java",
+      "sha256": "20e3bb7aa98b41e09aa185ed7338329dbb8a554a74c436e6d73006e5cdf25fb8"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/PromptTemplateRepository.java",
+      "sha256": "4656f494ab1ca97c1c0807dbd0bb61af96db19f2b3eee05b7db9c39e3730a9da"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/PromptTemplateService.java",
+      "sha256": "650e3d5744177453202c6a5527347b2c01c8b3e4184e977234715819ff49a64c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/prompt/PromptTemplateValidator.java",
+      "sha256": "d0ed4169f2443151a463eaf2af3884e4a77d4c2ffc751117ef41b5e15c11c2e9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/AssessmentDecision.java",
+      "sha256": "7fcfc9c4ce9fd9d7a34b65fea0eb3b1cf0ee0ff5477b861ec75ee0eedd2e6229"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/ConflictGroup.java",
+      "sha256": "0f376201a3ce65ab53ccc594534127619d4e866a3c9f908b2710d49c70bf7828"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/DefaultDocumentLifecyclePort.java",
+      "sha256": "c648093a7119e47e0985e0633b1d9b7f62ccf0f92e379bfd3353f8aa0d35cb47"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/DocumentLifecyclePort.java",
+      "sha256": "b1cabc6d5143e40498de8e9f768bf20ae882ad34697b4e495f13cb7ad71d22b0"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/EvidenceAssessmentProperties.java",
+      "sha256": "bf82d0565be13424496c905248efe5a0f7abf14b4e5c421544addae3946a3c0e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/EvidenceAssessmentResult.java",
+      "sha256": "01c53fd8f1de6688bb7b55a5426f325a89e5d83836bfd286655bcc5c4b915fc7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/EvidenceAssessmentService.java",
+      "sha256": "87af097b449e87ff40d2f907a3516c14a8deb56d1c93340609dd8902c4474c73"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/FactClaim.java",
+      "sha256": "dc40ab98bc1f7fdcff603e14454d7aeb1077f4266eac477ab2ac32e741ca826c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/assessment/FactClaimExtractor.java",
+      "sha256": "5361c6fd7bd534ccb523a56d5f8204e5d39e394cfbedff1fb8729985ce4e1b3d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/citation/CitationVerificationService.java",
+      "sha256": "f99fadff6b0e5ea4deecd63e89d5af27cfae16b39f6eeeca21409ea80fe01554"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/citation/SnippetExtractor.java",
+      "sha256": "0afd7ca6e04487efd250e03172a14d67aa8fd58baa721cc02dc6de30f803983a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/citation/UrlSafetyPolicy.java",
+      "sha256": "51749f78f747a4b08365cc339f07f53b09ac2db15765d63147675c9357a40713"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/config/RagProperties.java",
+      "sha256": "b193af3b330786f41703a98b09bf483ab59be94754950a4d9748274936cb8426"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/context/ContextAssemblyResult.java",
+      "sha256": "0c0a588f963590f16351d948fdc232e3f7717f4e16d7d9712f0bdeb50523dfbf"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/context/ContextAssemblyService.java",
+      "sha256": "367f7327e5cfa92921bf71474a2a03415f910f87cfed3a4f154e9d6f996a970b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/context/EvidenceItem.java",
+      "sha256": "9260a890317ba4c2616920cce22958d0b411590e77abe07979307ee31529b9b6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/controller/RagController.java",
+      "sha256": "ec2e5f3397302da0a447a8c14c812d19a461767ed09da4c21db2059be5780cff"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/dto/CitationValidationView.java",
+      "sha256": "b9bb3a045c4c1c95c1b375c9d18ce3634e2fb0e5305fed8767c43feb73838d61"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/dto/ConflictGroupView.java",
+      "sha256": "a6af6681ff975485bf11800208e5ab7a23df27d59ed030bbfde44682c286ae8f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/dto/RagAnswerResponse.java",
+      "sha256": "706ca9600c396b8b97bff25f7dfa332df41956f87c7440cd1cb743a060e631cb"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/dto/RagBudgetView.java",
+      "sha256": "1ff0a3a2054618f2ac5b7a8b19733ea95f1e055b00855f7635b84f7d3de04967"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/dto/RagQuestionRequest.java",
+      "sha256": "51d687c92e6bf9b62f21fa0d3cb0dce3db51fa2e20ef598ba007ed93b515cb62"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/dto/RagSourceView.java",
+      "sha256": "837df8ccadbdcd7ce98d209b73bdc102cd6c7225ee5b2602a5603673eb81f87a"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/dto/RagTimingView.java",
+      "sha256": "24a803f2f97aa2b9693eb0d276f11f69c63ff0ff34a2fc3e7af8c6a3c7eca65b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/generation/GenerationResult.java",
+      "sha256": "fcc79379b8f02710ba5bdda525ed085e597f9295f816bf1edb3bf4c0ad455646"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/generation/GenerationService.java",
+      "sha256": "1120d657ad5b735abf38413289e61ab1f8fd2f9929e525f907814110784954bb"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/model/GenerationStatus.java",
+      "sha256": "733b99f799a180dd0d0d011c264b8bdbf96bad272366bcb2c358bee4e6da152f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/model/RagErrorCode.java",
+      "sha256": "766b4bebc4be7e1540b6c3c2320c426936bb8e9276ad0e421f87574649e5fe9c"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/model/RetrievalStatus.java",
+      "sha256": "3979d003ee6a1599c14cb26d8ba0b61b5c3df2be6d14fcf37dac85b3d2105c2e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/orchestrator/RagOrchestrator.java",
+      "sha256": "215c9d9fcc454a3bbcbf57d8748087c359ed9cbd5a90f4b930f80b8d4e375990"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/prompt/RagPromptBuilder.java",
+      "sha256": "6ce6687cd5c58175a4bbccc3e838d97f1e481d7015be9fcfb198f5ec4a516441"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/DashScopeRerankAdapter.java",
+      "sha256": "d6420a76c2934f2529832dbb3e0e0ac1cdd078b80a22dc23044e5972febf9b01"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/LocalLexicalRerankAdapter.java",
+      "sha256": "072c95b7c89496265304e09212c83663dd953d247c2f8d2f63b1934e855f4dc6"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/NoopRerankAdapter.java",
+      "sha256": "180e2947e2f045fcc9099c39230e45b504ff61d84e2b0a4ada9dbd6f83aae047"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankCandidate.java",
+      "sha256": "53836404c2d0d7d2b82e54c4ca196a250c899ae6b346d05a85ce54be7ef86324"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankConfiguration.java",
+      "sha256": "eaa4ea5c4fcf3692d6262089c4f1adc77dacc3e91cdf1588325b8cc3698241c5"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankExceptionClassifier.java",
+      "sha256": "2ed9f724737c71b6e4ca3950afbacc72843f8163cd31e815ee230ad48373be4b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankFlags.java",
+      "sha256": "4129fa59381b128d1030f432fa0e9092e624b7e5bdc7cd1f9915fe20cc209502"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankHttpStatusException.java",
+      "sha256": "3f87675daabbe08481ef8459db5612a092fe7b4b7e230486ca171bc4ac509d14"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankPort.java",
+      "sha256": "bc18264d0606073311e6114388b5f5a00ebe004ecff3f878d81d2799e804ea2f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankProperties.java",
+      "sha256": "0549f87fe7c2c9ad1b41828e42fb491245c5d051feb20f30f623d23b88505969"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankResult.java",
+      "sha256": "721ac7c7cb07172bc460fd8da49665655dc09ba3355c3c50111b85cd1fbb4a5e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/rerank/RerankUsage.java",
+      "sha256": "2568b37bb76a062c6201db2ff02ee00370a050c565fcb04ee8fbf1f1796955e1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/retrieval/RagRetrievalQuery.java",
+      "sha256": "dd59e73731b683e4a920594f7167e1571036a86b81404bad6f6fdbbe447a3eb7"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/retrieval/RagRetrievalResult.java",
+      "sha256": "8629716b68e5dffe6e83d740b20eb89db8c1ba05ea10bad65fc1b98d860e3962"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/retrieval/RagRetrievalService.java",
+      "sha256": "607c209b3e502e81374ac20fd45aa9737fd984db5b671a97a6f42ec8bbeaa7cf"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/validation/CitationValidationResult.java",
+      "sha256": "051c9023628fc16562ec505a04b9fcb07323f0b75e87570f9d5fe1ef576e7533"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/rag/validation/ResponseValidationService.java",
+      "sha256": "448ac63efdf6b7f739b3d28730e3faa1784894d604fadb8f652698b98b079b53"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/resilience/ModelClientConfiguration.java",
+      "sha256": "7d6ed5e7cc961274c467ad8d8a76b37b0eb9657732b93eee79cd79f0d1ca248f"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/resilience/ModelErrorCategory.java",
+      "sha256": "bab512223b5076364492d35f1737d43843892ecbb580050a89e6b410e9b403c3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/resilience/ModelExceptionClassifier.java",
+      "sha256": "c4976b0f19b5a9b40b15afbfec35d9229738ccd8f862ea82aef989e39bd1ac41"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/resilience/ModelInvocationException.java",
+      "sha256": "1766282f4932c97cbe8ab6d3f94cd71e6d983069c339abeafaded8c9357921a1"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/resilience/ModelResilienceProperties.java",
+      "sha256": "a356eab710ac94fc267677745be9bc2540d6def3d29cd886ea90fd98596e2461"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/resilience/ModelResilienceSupport.java",
+      "sha256": "5fe9a76957f6dce225f677cf0868aa46e24b9a6de212a3a79cef6f91ce8ce631"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/AiChatResult.java",
+      "sha256": "3d3c12f3c23a5b0499a171d7bcead34407f882ff20d97c8a89c2f42399c9eac3"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/AiChatService.java",
+      "sha256": "f371ab8b0746e5350a661b8638470023de3e698664b8605838f6390dfa704d2b"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/ChatInvocation.java",
+      "sha256": "b4e90f8992659562f0f3ec4ad00d093b362dff1cbcff56476f528a1a2f3997f4"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/MockAiChatService.java",
+      "sha256": "952f1783ea56c507e622d930e88815764f385b69ea0351620bddc4607ba40356"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/ReasoningEffort.java",
+      "sha256": "1284a0a11f9805fcc3b9adfe87bbfc69bec9cecdcc375953ae0fd856f41251a9"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/RemoteAiChatService.java",
+      "sha256": "1339df788e94c52360845368209d3d6e8ba8f52fbed951f71c958570aa55b41d"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/StreamChunk.java",
+      "sha256": "16a9412fcd8fd8b668010f2464176e5bd4f047dba93dacd7a11e02e6e9dbd33e"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/ThinkingSettings.java",
+      "sha256": "bfcdb12ee0441d9f280a3f31766a5315ecbcd8b00435e88078f06e776133f991"
+    },
+    {
+      "file": "src/main/java/com/zl/d45/service/ThinkingSettingsResolver.java",
+      "sha256": "b360ec3bd83d630b4a9fbfbfe4b4d07b73fe05f2a124e52f88898f31b219fece"
+    }
+  ],
+  "testFiles": [
+    {
+      "file": "src/test/frontend/front-end-safety.test.js",
+      "sha256": "25394491fefffa9cff81a6964071415262d5c3fe8f570d7b17cbf458f834fd1c"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/prompt/PromptTemplateControllerGuardTest.java",
+      "sha256": "0aecbbb73fd8ae65fa194b374df31bc7614f9d96ed21c5125d8d23b588567a02"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/rag/orchestrator/RagOrchestratorRerankTest.java",
+      "sha256": "1b21f0552f0f14dccb874dc6850fb1c0d45d81c72d636ee9766cfc20d27a882b"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/rag/rerank/DashScopeRerankAdapterOfflineTest.java",
+      "sha256": "aaf7ae06172ba17672bf141879f3b25a03d69689601c2213f0b5fe1472f9507b"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/rag/rerank/LocalLexicalRerankAdapterTest.java",
+      "sha256": "20838df907852d247248f8cf43436b984411d626eab3bb8befedab71cf4a26e2"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/rag/rerank/RerankExceptionClassifierTest.java",
+      "sha256": "8a06da8ef4dcf9630f7874a4106919aced7aa90ee52c95ae6ef94874664a011b"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/rag/rerank/RerankPortContractTest.java",
+      "sha256": "c27f92b51b3d48da3caa18c01213410a8133c24b387aa3b77522338f90a32acf"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/service/RecoverStuckTasksScopeTest.java",
+      "sha256": "673bbe741efc9abab8b1dd3532cf42c2e9d3ee8fa35f9c61fa84efc6da24824a"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/AdminAuditServiceTest.java",
+      "sha256": "3a5ee72b86a626bb3530d9e93f22e6dd5961239c938cd01bc487b2fcb34a6aa2"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/CitationDeletedClassificationTest.java",
+      "sha256": "7c4826deed97ef964c9f06d50dbe45993610852dd76b22f6db8727eeeb8f5401"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/CitationTruthDefenseTest.java",
+      "sha256": "0815db931255bc2eab98b61b13dcd1d5a0bec1c1456fac7b4bf974b21ed3b30c"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/DocumentSyncServiceAtomicClaimTest.java",
+      "sha256": "6be3f131a089ea40b0fc119b3228731524c17fbbee7a0e3304ba428c9944e8f0"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/DocumentSyncServiceStateMachineTest.java",
+      "sha256": "dce07f713623826e1e725b93f8d5a7e4bff29b7811be37ea67003161153d6cdd"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/DxxSyncControllerConsistencyTest.java",
+      "sha256": "ac94dfc8f026d53d9169a450d6fcc2f6f1c4b79b3568df1a1aecc7aa10d1a723"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/FaultInjectingVectorStoreTest.java",
+      "sha256": "45c9f9fa14f5d64a4501784af32dd50650b2400dd1b858b506a13f54660e5989"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/ReconciliationReportViewDriftSummaryTest.java",
+      "sha256": "8ddd2041f91fff9ae62453752c29de78eaf8905eaeb8bdebb634f5ffb2a6b71b"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/SyncOperationAndReasonCodeTest.java",
+      "sha256": "bb89003bcdccc17b8131942e0d7a96414ea6ee32659d15d667f50bfa543ab562"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/sync/SyncRetryRunnerPipelineTest.java",
+      "sha256": "c6e50389104bd5918dcd952d77ef3130fe20d5ea272df52622dd4e994489a1b6"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/table/PdfTableFixtureTruthTest.java",
+      "sha256": "cc82fbdd97157ef18b211967ffda0ade4b50ced5707e6e0d84cf32494406bbcb"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/table/TableCellTypingTest.java",
+      "sha256": "4e58d78124f32cdd9455ac40684ff04bf4055f8d7a41692f790f47355ab5d60e"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/table/TableRecordRebuildTest.java",
+      "sha256": "acff9288cf67758d2e0008bb8086e71403bc5ba591a26156377c8575c87d6d4b"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/table/TextTableExtractorTest.java",
+      "sha256": "e80db31a0f40315ea4b09c737b6e09d48eb5b0cf774bc32dd8c407047b2bd885"
+    },
+    {
+      "file": "src/test/java/com/zl/d45/web/OneVectorIndexControllerGuardTest.java",
+      "sha256": "0158df9bffdd0ab4d1db7a47e895f949ddcf3b607e1d5199ec25bbdadde758b3"
+    },
+    {
+      "file": "src/test/resources/application-test.yml",
+      "sha256": "1d2e782c39ccf87291df5f8463050834baca152bc0fb62cbeca1dc09a43b0029"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-anomaly-crosspage.pdf",
+      "sha256": "50373d14a2f36a124a08afddeead1182e89cb5b00a40779aa3a055b6744d9037"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-anomaly-merged.pdf",
+      "sha256": "e723ab79fa38baaef841fb0be3aecf5a3036b2f8b5884fc1df521c97eb936be1"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-anomaly-missing.pdf",
+      "sha256": "1d85c128ed09938e4d9919773aa18f10600485329ba550afd5050c03a40529d4"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-fault-code.pdf",
+      "sha256": "98859b2f6dd54caffcafc2f7026ed78510f9c6d36416d0700882c85eddf7d5d9"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-image-table.pdf",
+      "sha256": "93fd8b4fd9ca6804201c29242ee2e65d702a01b8b63f6e84afbe43a363ae8531"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-no-table.pdf",
+      "sha256": "db247a6815f9ada178222a9308092f1e65e877f392f87decc41dc9ea5aa1c7cb"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-param-spec.pdf",
+      "sha256": "f7b8b0c4d7d074d7995083a6d7e8387ef49c148d3c9f5aac2b8365ff20991f56"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-pipe-continuation.md",
+      "sha256": "f60b7c93b92d3449de5aca9a13169a52455dc55b41341978ed2cca9b2a533ddd"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/d45-pipe-table.md",
+      "sha256": "075fb90d6597e92d712c093476e6e216b47757ebef3b4d8427f3399e1f322ca7"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/FIXTURE-SHA256.txt",
+      "sha256": "73824f87fb39486f783bb30e7f142fb859c4750a2d64b5d4b7b2fc80f6334dd9"
+    },
+    {
+      "file": "src/test/resources/d45-table-fixtures/fixture-truth.json",
+      "sha256": "a5370ccf1dcb784c7eac85776a39ff3c55de03a0607900aa2650285ff31c094e"
+    }
+  ],
+  "adjudicatedChanges": [
+    {
+      "id": "FIX-D45-001",
+      "kind": "migration-defect-repair",
+      "channel": "user-adjudicated Plan B (2026-11-28)",
+      "detail": "d44-table-fixtures -> d45-table-fixtures (dir + 9 fixture files git mv; FIXTURE-SHA256.txt regenerated; fixture-truth.json content already d45-names from skeleton migration)",
+      "verified": "mvn test 115/115 BUILD SUCCESS + frontend node 6/6"
+    }
+  ]
+}

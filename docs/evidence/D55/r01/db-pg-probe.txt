@@ -1,0 +1,60 @@
+D55 PostgreSQL 真连取证（执行轮现算）  12/08/2026 18:11:46
+driver = postgresql-42.7.11｜host 取 yml L305 192.168.200.153｜口令取环境变量 PG_VECTOR_PASSWORD（只报长度 13，值不打印）
+########## D55PgProbe
+FAIL jdbc:postgresql://127.0.0.1:5432/ai_pg :: PSQLException :: The server requested SCRAM-based authentication, but the password is an empty string.
+FAIL jdbc:postgresql://127.0.0.1:5432/postgres :: PSQLException :: The server requested SCRAM-based authentication, but the password is an empty string.
+FAIL jdbc:postgresql://localhost:5432/postgres :: PSQLException :: The server requested SCRAM-based authentication, but the password is an empty string.
+########## D55PgProbe2
+[cfg] host=192.168.200.153 port=5432 db=spring_ai user=postgres pwdLen=13 (值不打印)
+[OK] product=PostgreSQL ver=18.7 (Debian 18.7-1.pgdg12+2)
+[ext] ---
+      hstore 1.8
+      plpgsql 1.0
+      uuid-ossp 1.1
+      vector 0.8.7
+[tbl] public 下向量表抽样:
+      d30_pgvector_test
+      d30_vector_smoke_test
+      d30_vector_store
+      d30_vector_test
+      d31_it_vector_store
+      d31_pgvector_test
+      d31_vector_store
+      d32_it_vector_store
+      d32_vector_store
+      d33_vector_store
+      d34_vector_store
+      d35_vector_store
+      d36_exp_g0
+      d36_exp_g1
+      d36_exp_g2
+      d36_vector_store
+      d37_vector_store
+      d38_vector_store
+      d39_vector_store
+      d40_vector_store
+      d41_vector_store
+      d42_vector_store
+      d43_vector_store
+      d44_vector_store
+      d45_vector_store
+      d46_vector_store
+      d47_vector_store
+      d48_vector_store
+      d49_vector_store
+      d50_vector_store
+   列出=30
+[row] d55_vector_store = 0
+[row] d54_vector_store = 0
+[row] one_d55_vector_store -> SQLState=42P01 ERROR: relation "one_d55_vector_store" does not exist 位置：22
+[row] vector_store = 30
+########## D55PgGen
+[gen] *_vector_store 表数=26 -> d30_vector_store d31_vector_store d32_vector_store d33_vector_store d34_vector_store d35_vector_store d36_vector_store d37_vector_store d38_vector_store d39_vector_store d40_vector_store d41_vector_store d42_vector_store d43_vector_store d44_vector_store d45_vector_store d46_vector_store d47_vector_store d48_vector_store d49_vector_store d50_vector_store d51_vector_store d52_vector_store d53_vector_store d54_vector_store d55_vector_store 
+[one] one_ 前缀表 = one_d38_vector_store one_d43_vector_store one_d44_vector_store 
+[row] d51_vector_store = 0
+[row] d52_vector_store = 0
+[row] d53_vector_store = 0
+[row] d54_vector_store = 0
+[row] d55_vector_store = 0
+[row] d50_vector_store = 0 (对照)
+[total] public 表总数 = 40

@@ -1,0 +1,40 @@
+{"tag":"IDM-08","db":"second=4090","ts":"2026-12-08 18:42:18.527","detail":"first=ALLOWED","step":"service repeat"}
+{"tag":"IDM-02","db":"rows=1","ts":"2026-12-08 18:42:18.595","detail":"D55E2ET-I02-20502492437700","step":"uk_draft_id"}
+{"tag":"IDM-06","db":"null","ts":"2026-12-08 18:42:18.654","detail":"[AA-86021c2608234bd281ee2a6b44afa5e4, AA-369c0d68b4b24c97acd89a293220874a]","step":"uk audit_id"}
+{"tag":"IDM-05","db":"audit rows=4","ts":"2026-12-08 18:42:18.745","detail":"draft rows=1","step":"row invariant"}
+{"tag":"IDM-07","db":"null","ts":"2026-12-08 18:42:18.819","detail":"to_status=APPROVED","step":"single ALLOWED"}
+{"tag":"IDM-09","db":"null","ts":"2026-12-08 18:42:18.829","detail":"4 tokens","step":"hash parity"}
+{"tag":"IDM-01","db":"rows=1","ts":"2026-12-08 18:42:18.853","detail":"key-D55E2ET-I01-20502794135500","step":"uk_draft_key"}
+{"tag":"IDM-03","db":"D55E2ET-I03B-20502824480600","ts":"2026-12-08 18:42:18.902","detail":"D55E2ET-I03A-20502817649200","step":"independent"}
+{"tag":"IDM-04","db":"null","ts":"2026-12-08 18:42:18.971","detail":"[200, 4090, 4090]","step":"repeat x3"}
+{"tag":"IDM-10","db":"rows=1","ts":"2026-12-08 18:42:19.044","detail":"[200, 4090, 4090, 4090]","step":"concurrent x4"}
+{"db":"second=4090","tag":"IDM-08","step":"service repeat","detail":"first=ALLOWED","ts":"2026-12-08 19:06:05.946"}
+{"db":"rows=1","tag":"IDM-02","step":"uk_draft_id","detail":"D55E2ET-I02-21929908867800","ts":"2026-12-08 19:06:05.995"}
+{"db":"null","tag":"IDM-06","step":"uk audit_id","detail":"[AA-5946280a74ed4216834e0d7efbd797a5, AA-dd5276b1e25b44e1ad6159465b0dfca3]","ts":"2026-12-08 19:06:06.044"}
+{"db":"audit rows=4","tag":"IDM-05","step":"row invariant","detail":"draft rows=1","ts":"2026-12-08 19:06:06.127"}
+{"db":"null","tag":"IDM-07","step":"single ALLOWED","detail":"to_status=APPROVED","ts":"2026-12-08 19:06:06.191"}
+{"db":"null","tag":"IDM-09","step":"hash parity","detail":"4 tokens","ts":"2026-12-08 19:06:06.200"}
+{"db":"rows=1","tag":"IDM-01","step":"uk_draft_key","detail":"key-D55E2ET-I01-21930164793000","ts":"2026-12-08 19:06:06.223"}
+{"db":"D55E2ET-I03B-21930196249400","tag":"IDM-03","step":"independent","detail":"D55E2ET-I03A-21930186777200","ts":"2026-12-08 19:06:06.267"}
+{"db":"null","tag":"IDM-04","step":"repeat x3","detail":"[200, 4090, 4090]","ts":"2026-12-08 19:06:06.329"}
+{"db":"rows=1","tag":"IDM-10","step":"concurrent x4","detail":"[4090, 4090, 4090, 200]","ts":"2026-12-08 19:06:06.398"}
+{"db":"second=4090","ts":"2026-12-08 19:12:47.638","detail":"first=ALLOWED","step":"service repeat","tag":"IDM-08"}
+{"db":"rows=1","ts":"2026-12-08 19:12:47.701","detail":"D55E2ET-I02-22331603938400","step":"uk_draft_id","tag":"IDM-02"}
+{"db":"null","ts":"2026-12-08 19:12:47.757","detail":"[AA-bf5715674ca84ef6abe5b7801074b564, AA-3e806e8d7bcc46468b506fb4b01fa144]","step":"uk audit_id","tag":"IDM-06"}
+{"db":"audit rows=4","ts":"2026-12-08 19:12:47.849","detail":"draft rows=1","step":"row invariant","tag":"IDM-05"}
+{"db":"null","ts":"2026-12-08 19:12:47.931","detail":"to_status=APPROVED","step":"single ALLOWED","tag":"IDM-07"}
+{"db":"null","ts":"2026-12-08 19:12:47.941","detail":"4 tokens","step":"hash parity","tag":"IDM-09"}
+{"db":"rows=1","ts":"2026-12-08 19:12:47.968","detail":"key-D55E2ET-I01-22331905451700","step":"uk_draft_key","tag":"IDM-01"}
+{"db":"D55E2ET-I03B-22331943789700","ts":"2026-12-08 19:12:48.020","detail":"D55E2ET-I03A-22331935529500","step":"independent","tag":"IDM-03"}
+{"db":"null","ts":"2026-12-08 19:12:48.104","detail":"[200, 4090, 4090]","step":"repeat x3","tag":"IDM-04"}
+{"db":"rows=1","ts":"2026-12-08 19:12:48.174","detail":"[200, 4090, 4090, 4090]","step":"concurrent x4","tag":"IDM-10"}
+{"ts":"2026-12-09 00:00:16.215","db":"second=4090","tag":"IDM-08","step":"service repeat","detail":"first=ALLOWED"}
+{"ts":"2026-12-09 00:00:16.269","db":"rows=1","tag":"IDM-02","step":"uk_draft_id","detail":"D55E2ET-I02-39580753786700"}
+{"ts":"2026-12-09 00:00:16.323","db":"null","tag":"IDM-06","step":"uk audit_id","detail":"[AA-fe05fad8c8ee4045a2c2e2ea3a7ddf84, AA-1f4fb78094734ee9a72cbb3e3d670f23]"}
+{"ts":"2026-12-09 00:00:16.405","db":"audit rows=4","tag":"IDM-05","step":"row invariant","detail":"draft rows=1"}
+{"ts":"2026-12-09 00:00:16.469","db":"null","tag":"IDM-07","step":"single ALLOWED","detail":"to_status=APPROVED"}
+{"ts":"2026-12-09 00:00:16.478","db":"null","tag":"IDM-09","step":"hash parity","detail":"4 tokens"}
+{"ts":"2026-12-09 00:00:16.497","db":"rows=1","tag":"IDM-01","step":"uk_draft_key","detail":"key-D55E2ET-I01-39581014600700"}
+{"ts":"2026-12-09 00:00:16.539","db":"D55E2ET-I03B-39581039392700","tag":"IDM-03","step":"independent","detail":"D55E2ET-I03A-39581033556000"}
+{"ts":"2026-12-09 00:00:16.605","db":"null","tag":"IDM-04","step":"repeat x3","detail":"[200, 4090, 4090]"}
+{"ts":"2026-12-09 00:00:16.684","db":"rows=1","tag":"IDM-10","step":"concurrent x4","detail":"[4090, 4090, 200, 4090]"}

@@ -1,0 +1,18 @@
+# D135 注释面修正留痕（用户裁决 2026-12-08；Get-Date 实测 23:52:40）
+
+- `tool\meta\ToolDescriptor.java`：1 处注释锚全部命中且唯一；7453 B → 7666 B（Δ 213 B），行数 155，CR=0
+- `tool\ToolContextKeys.java`：1 处注释锚全部命中且唯一；3540 B → 3837 B（Δ 297 B），行数 65，CR=0
+- `tool\ToolDefinitionFactory.java`：4 处注释锚全部命中且唯一；9954 B → 10102 B（Δ 148 B），行数 204，CR=0
+- `tool\ToolExecutionService.java`：1 处注释锚全部命中且唯一；64283 B → 64353 B（Δ 70 B），行数 1071，CR=0
+- `tool\ToolRegistry.java`：3 处注释锚全部命中且唯一；7389 B → 7468 B（Δ 79 B），行数 138，CR=0
+
+## 追加更正（S-108）：上方各行的「CR=0」系照抄的字面量、写入时未实测，现补实测- `D55\D55_MCP_PAVB\src\main\java\com\zl\d55\common\GlobalExceptionHandler.java`：9974 B / 行 194 / CR=0 / LF=194 / BOM=False / 判定 纯LF
+- `D55\D55_MCP_PAVB\src\test\java\com\zl\d55\e2e\D55EndToEndNegativeTest.java`：18089 B / 行 338 / CR=0 / LF=338 / BOM=False / 判定 纯LF
+- `D55\D55_MCP_PAVB\src\main\java\com\zl\d55\tool\ToolDefinitionFactory.java`：10102 B / 行 204 / CR=0 / LF=204 / BOM=False / 判定 纯LF
+- `D55\D55_MCP_PAVB\src\main\java\com\zl\d55\tool\ToolRegistry.java`：7529 B / 行 139 / CR=0 / LF=139 / BOM=False / 判定 纯LF
+- `D55\D55_MCP_PAVB\src\main\java\com\zl\d55\tool\ToolContextKeys.java`：3837 B / 行 65 / CR=0 / LF=65 / BOM=False / 判定 纯LF
+- `D55\D55_MCP_PAVB\src\main\java\com\zl\d55\tool\meta\ToolDescriptor.java`：7666 B / 行 155 / CR=0 / LF=155 / BOM=False / 判定 纯LF
+- `D55\D55_MCP_PAVB\src\main\java\com\zl\d55\tool\ToolExecutionService.java`：64353 B / 行 1071 / CR=0 / LF=1071 / BOM=False / 判定 纯LF
+- `D55\D55_MCP_PAVB\src\test\java\com\zl\d55\tool\D55ResilienceGuardTest.java`：26342 B / 行 474 / CR=0 / LF=474 / BOM=False / 判定 纯LF
+
+另：§13.5 表中 `.gitattributes` 的「改前」值不可测——该件为本代新建且从未提交（porcelain 中为 ??），无历史 blob 可回溯；本轮由 4 条点名规则扩为含全仓策略，终态 6,321 B / 78 行。原写「5,4xx B」系占位数，非实测，已作废。

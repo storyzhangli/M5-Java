@@ -1,0 +1,3 @@
+FIXTURE_DIR=d45-table-fixtures
+EXISTING=10 GENERATED=10 DRIFT=0
+O14-REHEARSAL: PASS (generator reproduces physical manifest exactly; diff=0)

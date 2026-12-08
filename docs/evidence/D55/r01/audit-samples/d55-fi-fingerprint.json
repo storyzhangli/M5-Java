@@ -1,0 +1,11 @@
+{
+  "offline" : "BACKEND_FAIL|5000|1|UNKNOWN_OR_UNIMPLEMENTED_TOOL",
+  "exception" : "BACKEND_FAIL|5000|1|系统繁忙",
+  "duplicate" : "BACKEND_FAIL|5000|2|BACKEND_FAIL",
+  "timeout" : "TIMEOUT|5002|1|TIMEOUT",
+  "chain-budget" : "TIMEOUT|5002|1|CHAIN_BUDGET",
+  "throttle" : "DENIED|4030|1|CONCURRENCY_GUARD",
+  "injectedBy" : "D55FaultInjectionTest#FI-15",
+  "generation" : "d55",
+  "warnCount" : 3
+}

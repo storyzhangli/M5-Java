@@ -1,0 +1,6 @@
+zero-write-and-hygiene (C18) 2026-11-28
+SECRET_LITERAL_HITS_in_docs=0 expect=0
+REMOTE_CALLS: DeepSeek 0 / 百炼 0 / 远程rerank 0 / Token 0 / JDBC在线核对 0（设计轮全离线，本记录即权威声明；AI_MODE=mock 默认实扫）
+ONLINE_WRITE=0（零 DDL/零 seeding/零评测；无连接产生——本轮证据链全为文件面）
+LOGS_NOT_TRACKED=TRUE（/logs/* gitignore 在册）
+temp_docs 保留：True（不删除，纪律在册）

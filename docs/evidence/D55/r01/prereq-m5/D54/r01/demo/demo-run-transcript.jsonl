@@ -1,0 +1,36 @@
+{"note":"本件是 A-39 录屏的机器可复现替身：逐行由测试 appendJsonl 落盘，非事后手写。录屏本身仍须记 NOT RUN（Agent 无录屏能力），禁以本件冒充录屏。","rows":35,"sourceFile":"docs\\evidence\\D54\\r01\\e1-demo-chain.jsonl","generated":"2026-12-08 00:49:11","source":"com.zl.d54.e2e.D54EndToEndDemoChainTest（真容器 RANDOM_PORT + TestRestTemplate + 真 MySQL 回读）","kind":"demo-run-transcript"}
+{"observed":"14/14","step":"schema","tag":"CHN-11","note":"idx=4","principals":"4","ts":"2026-12-08 00:02:34.002"}
+{"observed":"mock","step":"mode","tag":"CHN-04","note":"null","principals":"4","ts":"2026-12-08 00:02:34.039"}
+{"observed":"com.zl.d54.tool.ToolExecutionService","step":"wiring","tag":"CHN-07","note":"null","principals":"4","ts":"2026-12-08 00:02:34.086"}
+{"observed":"200","step":"hop2 retrieval","tag":"CHN-09","note":"null","principals":"4","ts":"2026-12-08 00:02:34.334"}
+{"observed":"18","step":"hop1 read","tag":"CHN-08","note":"null","principals":"4","ts":"2026-12-08 00:02:34.415"}
+{"observed":"draftRows=3","step":"mock boundary","tag":"CHN-12","note":"auditRows=10 :: mock 不选工具，E1 末环记 NOT RUN","principals":"4","ts":"2026-12-08 00:02:34.430"}
+{"observed":"status=APPROVED","step":"hop3+4","tag":"CHN-10","note":"audit 0->2","principals":"4","ts":"2026-12-08 00:02:34.501"}
+{"observed":"60295","step":"port","tag":"CHN-01","note":"TCP connected","principals":"4","ts":"2026-12-08 00:02:34.530"}
+{"observed":"6","step":"closure","tag":"CHN-06","note":"no drift","principals":"4","ts":"2026-12-08 00:02:34.542"}
+{"observed":"200","step":"http","tag":"CHN-03","note":"application/json","principals":"4","ts":"2026-12-08 00:02:34.566"}
+{"observed":"14/14","step":"schema","tag":"CHN-11","note":"idx=4","principals":"4","ts":"2026-12-08 00:12:09.121"}
+{"observed":"mock","step":"mode","tag":"CHN-04","note":"null","principals":"4","ts":"2026-12-08 00:12:09.161"}
+{"observed":"ai_db@9.7.0-commercial/jdbc:mysql://127.0.0.1:3306/ai_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true","step":"db","tag":"CHN-02","note":"null","principals":"4","ts":"2026-12-08 00:12:09.179"}
+{"observed":"com.zl.d54.tool.ToolExecutionService","step":"wiring","tag":"CHN-07","note":"null","principals":"4","ts":"2026-12-08 00:12:09.200"}
+{"observed":"200","step":"hop2 retrieval","tag":"CHN-09","note":"null","principals":"4","ts":"2026-12-08 00:12:09.433"}
+{"observed":"18","step":"hop1 read","tag":"CHN-08","note":"null","principals":"4","ts":"2026-12-08 00:12:09.524"}
+{"observed":"draftRows=3","step":"mock boundary","tag":"CHN-12","note":"auditRows=11 :: mock 不选工具，E1 末环记 NOT RUN","principals":"4","ts":"2026-12-08 00:12:09.547"}
+{"observed":"NOT RUN","step":"E1 honesty","tag":"CHN-13","note":"null","principals":"4","ts":"2026-12-08 00:12:09.566"}
+{"observed":"status=APPROVED","step":"hop3+4","tag":"CHN-10","note":"audit 0->2","principals":"4","ts":"2026-12-08 00:12:09.629"}
+{"observed":"63331","step":"port","tag":"CHN-01","note":"TCP connected","principals":"4","ts":"2026-12-08 00:12:09.675"}
+{"observed":"6","step":"closure","tag":"CHN-06","note":"no drift","principals":"4","ts":"2026-12-08 00:12:09.689"}
+{"observed":"200","step":"http","tag":"CHN-03","note":"application/json","principals":"4","ts":"2026-12-08 00:12:09.717"}
+{"tag":"CHN-11","note":"idx=4","principals":"4","ts":"2026-12-08 00:17:11.526","observed":"14/14","step":"schema"}
+{"tag":"CHN-04","note":"null","principals":"4","ts":"2026-12-08 00:17:11.562","observed":"mock","step":"mode"}
+{"tag":"CHN-02","note":"null","principals":"4","ts":"2026-12-08 00:17:11.580","observed":"ai_db@9.7.0-commercial/jdbc:mysql://127.0.0.1:3306/ai_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true","step":"db"}
+{"tag":"CHN-07","note":"null","principals":"4","ts":"2026-12-08 00:17:11.597","observed":"com.zl.d54.tool.ToolExecutionService","step":"wiring"}
+{"tag":"CHN-09","note":"null","principals":"4","ts":"2026-12-08 00:17:11.852","observed":"200","step":"hop2 retrieval"}
+{"tag":"CHN-08","note":"null","principals":"4","ts":"2026-12-08 00:17:11.940","observed":"18","step":"hop1 read"}
+{"tag":"CHN-12","note":"auditRows=12 :: mock 不选工具，E1 末环记 NOT RUN","principals":"4","ts":"2026-12-08 00:17:11.959","observed":"draftRows=3","step":"mock boundary"}
+{"tag":"CHN-13","note":"null","principals":"4","ts":"2026-12-08 00:17:11.975","observed":"NOT RUN","step":"E1 honesty"}
+{"tag":"CHN-10","note":"audit 0->2","principals":"4","ts":"2026-12-08 00:17:12.042","observed":"status=APPROVED","step":"hop3+4"}
+{"tag":"CHN-05","note":"query_spare_stock,get_device_status,query_spare_part,create_ticket_draft,query_maintenance_ticket,search_fault_manual","principals":"4","ts":"2026-12-08 00:17:12.070","observed":"6","step":"catalog"}
+{"tag":"CHN-01","note":"TCP connected","principals":"4","ts":"2026-12-08 00:17:12.083","observed":"62800","step":"port"}
+{"tag":"CHN-06","note":"no drift","principals":"4","ts":"2026-12-08 00:17:12.099","observed":"6","step":"closure"}
+{"tag":"CHN-03","note":"application/json","principals":"4","ts":"2026-12-08 00:17:12.122","observed":"200","step":"http"}

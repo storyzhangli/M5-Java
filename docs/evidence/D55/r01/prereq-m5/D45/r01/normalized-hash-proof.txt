@@ -1,0 +1,6 @@
+normalized-hash-proof (M4 main 352 vs N(M3) 全量归一化对照) 2026-11-28
+METHOD: M3 文件内容 -creplace d44->d45 / D44->D45 后 SHA256，对照 r01/freeze-manifest-d45.json
+RESULT: 351/352 纯标识符替换恒等 + 1 映射伪差（D45SpringAiApplication 文件名含 D45，按文件名映射后 MATCH=True）
+REAL DIFF=1: history/mapper/HistoryMessageMapper.java — M3 的 `import com.zl.d44.history.mapper.ChatSessionMapper;`（同包冗余 import）在迁移中被 IDE 自动清理删除
+  定界: 同包类无 import 亦合法（编译 115/115 实证）→ 无害归一化差，无语义漂移
+VERDICT: PURE IDENTIFIER REPLACEMENT PROVEN（352/352 语义等价，M3-D44 冻结体 → M4 无隐性改写）

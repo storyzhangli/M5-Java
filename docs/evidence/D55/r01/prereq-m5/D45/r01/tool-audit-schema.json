@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zl.d45/audit/tool-call-event.schema.json",
+  "title": "TOOL_CALL audit event（ModelCallRecord 同族扩展，H6/D6）",
+  "description": "纪律：六不写（API Key/Authorization/Cookie/完整 Prompt/用户原文/完整响应）；缺失保留 null 不填 0；参数只落摘要与键名。落点=ModelCallRecorder 同族独立事件（复用其序列化/有序 Map 纪律与 logback appender），traceId 与 MODEL_CALL 同链。本 schema 描述事件键集白名单——实现轮（D46）新增键须先改本契约过评审（B4 断言键集相等）。",
+  "type": "object",
+  "properties": {
+    "event": { "const": "TOOL_CALL" },
+    "traceId": { "type": ["string", "null"], "description": "TraceIdFilter 注入，与 MODEL_CALL 同链关联" },
+    "requestId": { "type": ["string", "null"] },
+    "toolName": { "type": "string", "enum": ["get_device_status", "search_fault_manual", "query_maintenance_ticket", "query_spare_part"] },
+    "riskLevel": { "type": "string", "enum": ["R1", "R2"] },
+    "authzMode": { "type": "string", "enum": ["ENABLED", "DISABLED"], "description": "DISABLED 态可观测不缺失（A5 条件项）" },
+    "callerUser": { "type": ["string", "null"], "description": "脱敏标识（LogMaskingUtils 同纪律），禁原始 userId 明文可关联面" },
+    "callerTenant": { "type": ["string", "null"], "description": "服务端 AuthContext 快照，非模型参数" },
+    "effectiveScopeDigest": { "type": ["string", "null"], "description": "PermissionScope SHA-256 前 12 位" },
+    "argsDigest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{12}$", "description": "toolInput JSON 规范化后 SHA-256 前 12 位（禁参数原文）" },
+    "argKeys": { "type": "array", "items": { "type": "string" }, "maxItems": 8, "description": "只记键名不记值（含故障码等敏感参数场景）" },
+    "outcome": { "type": "string", "enum": ["SUCCESS", "EMPTY", "DENIED", "TIMEOUT", "INVALID_ARGS", "BACKEND_FAIL", "DISABLED"], "description": "EMPTY=成功空集（空结果≠失败，用户硬契约）；DISABLED=执行体默认禁用显式回断" },
+    "errorCode": { "type": ["string", "null"], "description": "映射既有族：4030/4001/5000；成功/空结果为 null（禁填 0 或空串）" },
+    "durationMs": { "type": "integer", "minimum": 0 },
+    "resultBytes": { "type": ["integer", "null"], "description": "出参体积（LLM06 观测面）" },
+    "resultCount": { "type": ["integer", "null"], "description": "命中条数；失败场景为 null 不填 0" },
+    "dataOrigin": { "type": "string", "enum": ["AVAILABLE", "DERIVED", "MISSING"], "description": "MISSING 工具被调用在日志面直接可发现（H4 防线）" },
+    "dataSource": { "type": "string", "enum": ["corpus", "rag_vector_store", "conversation_projection", "none"] },
+    "deadlineMs": { "type": ["integer", "null"], "minimum": 0, "maximum": 30000 },
+    "attempt": { "type": ["integer", "null"], "minimum": 1, "maximum": 2, "description": "重试观测（≤maxAttempts=2，幂等只读才重试）" }
+  },
+  "required": ["event", "traceId", "toolName", "riskLevel", "authzMode", "outcome", "dataOrigin", "dataSource", "durationMs"],
+  "additionalProperties": false,
+  "_contract": {
+    "sixNeverWrite": ["apiKey", "api_key", "authorization", "cookie", "prompt全文", "用户原文", "完整响应"],
+    "nullDiscipline": "缺失保留 null 不填 0（对齐 ModelCallRecord 17 字段白名单纪律）",
+    "digestPolicy": "参数原文一律 argsDigest(SHA-256 前 12)+argKeys；禁 toolInput 原文入日志",
+    "toolContextKeys": {
+      "TOOL_CTX_AUTH_CONTEXT": "com.zl.d45.access.AuthContext（受控 record）",
+      "TOOL_CTX_TRACE_ID": "java.lang.String",
+      "TOOL_CTX_DEADLINE_MS": "java.lang.Long",
+      "TOOL_CTX_PERMISSION_SCOPE": "com.zl.d45.access.PermissionScope（受控 record）",
+      "rule": "键常量化禁字面量散落；值仅 4 受控类型；读取即判型 fail-closed；模型同名键一律忽略；SSE 显式快照禁 ThreadLocal"
+    }
+  }
+}

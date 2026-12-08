@@ -1,0 +1,6 @@
+endpoint-baseline-verify (C16) 2026-11-28
+ENDPOINT_MAPPING_COUNT=57 expect=57 IDENT=True
+TOOL_SYMBOL_HITS=0 expect=0 IDENT=True
+ADMIN/PUBLIC=22/35（继承 D44 归档 api-inventory.md 互证，本轮 src 零改动 → 分级恒等）
+NEW_TABLES_DDL=0（本轮无 SQL 交付；schema 7 件恒等：7）
+NEW_JAVA_FILES=0 / DELETED=0 / MODIFIED=0（git diff name-status src 实测：10 R100 rename 资源 + 1 R053 SHA 清单，Java 面零改动）

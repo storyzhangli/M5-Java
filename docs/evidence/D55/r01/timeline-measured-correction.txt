@@ -1,0 +1,77 @@
+# 时间轴实测更正（S-103）
+
+- 更正时点：2026-12-08 19:34:43（`Get-Date` 实测）
+- 问题：质量报告与 `blacklist-scan-r4/r5/r6`、`lock5-recheck-after-docfix`、`count-basis-correction` 等件的**页眉时刻是我按叙述顺序推写的**（写作 19:40 / 19:45 / 19:50 / 19:55 / 19:58 / 20:02），未执行 `Get-Date` 取时。文件系统实测显示这些动作实际发生在 **19:29–19:34**，即推写值比真值**超前约 6–28 分钟**。
+- 影响判定：**不影响任何结论**（四码、DoD、回归数、文件大小、黑名单命中均与时刻无关），但属于「未经实测即写入具体数值」的同类失真，与 (M4/D54) D112、本轮 D139 同族，必须留痕而非静默修正。
+- 权威时间轴（`Get-ChildItem | Sort LastWriteTime` 实测，节选）：
+
+```
+  见本件下方附表（由脚本直接生成的 mtime 序）
+```
+
+- 未失真的时间锚（已交叉核对，可信）：终轮全量回归 **19:13:09**（`mvn-full-regression-final.txt` 与 `M5-Java\logs\D55\D55-access.log` mtime 同为 19:13:09，互相印证）；首版黑名单快照 **18:25:46**；r2/r3 快照同为 **19:18:26**（报告正文写的「19:15 抓红 / 19:20 归零」应以此为准，两次快照在同一分钟内完成）。
+- 处置：不改写已归档件（证据只追加，含其错误页眉）；本件为该失真的独立更正源。**下轮硬规则**：任何写入交付件的时钟值必须先 `Get-Date` 取值再拼串，禁止由叙述顺序推演。
+    18:06:55  docs\evidence\D55\r01\dependency-availability.txt
+  18:09:43  docs\evidence\D55\r01\mcp-jar-probe.txt
+  18:11:43  docs\evidence\D55\r01\db-mysql-probe.txt
+  18:11:46  docs\evidence\D55\r01\db-pg-probe.txt
+  18:12:15  docs\evidence\D55\r01\log-home-fix\m4-baseline-PRE.txt
+  18:13:05  docs\evidence\D55\r01\log-home-fix\patch-POST-readback.txt
+  18:14:08  docs\evidence\D55\r01\log-home-fix\mvn-config-consistency.log
+  18:16:47  docs\evidence\D55\r01\code-anchor-scan.txt
+  18:25:46  docs\evidence\D55\r01\blacklist-scan.txt
+  18:34:52  docs\evidence\D55\r01\dependency-tree-mcp.txt
+  18:36:19  docs\evidence\D55\r01\mcp-architecture.md
+  18:38:05  docs\evidence\D55\r01\adr-mcp-dependency-transport.md
+  18:39:57  docs\evidence\D55\r01\mcp-glossary.md
+  18:42:38  docs\evidence\D55\r01\mvn-full-regression.log
+  19:04:41  docs\evidence\D55\r01\prereq-m5\README.md
+  19:12:11  docs\evidence\D55\r01\concurrency-approval.md
+  19:12:11  docs\evidence\D55\r01\concurrency-approval.json
+  19:12:31  docs\evidence\D55\r01\kp33-audit-failure-injection.md
+  19:12:36  docs\evidence\D55\r01\verify\frozen-hashes.json
+  19:12:47  docs\evidence\D55\r01\e4-approval-chain.jsonl
+  19:12:47  docs\evidence\D55\r01\e1-demo-chain.jsonl
+  19:12:48  docs\evidence\D55\r01\e5-idempotency.jsonl
+  19:12:48  docs\evidence\D55\r01\e2-permission.jsonl
+  19:12:54  docs\evidence\D55\r01\verify\c04-schema-equality.json
+  19:12:54  docs\evidence\D55\r01\timeout-recheck.json
+  19:12:57  docs\evidence\D55\r01\audit-samples\d55-fi-timeout.json
+  19:12:57  docs\evidence\D55\r01\audit-samples\d55-fi-thrown-exception.json
+  19:12:57  docs\evidence\D55\r01\audit-samples\d55-fi-arch-double-fail.json
+  19:12:57  docs\evidence\D55\r01\audit-samples\d55-fi-arch-backend-fail-retried.json
+  19:12:57  docs\evidence\D55\r01\audit-samples\d55-fi-arch-thrown.json
+  19:12:57  docs\evidence\D55\r01\audit-samples\d55-fi-arch-chain-budget.json
+  19:12:57  docs\evidence\D55\r01\audit-samples\tool-call-d55-offline.jsonl
+  19:12:57  docs\evidence\D55\r01\audit-samples\tool-call-d55-retry-sideeffect.jsonl
+  19:12:57  docs\evidence\D55\r01\audit-samples\tool-call-d55-duplicate-response.jsonl
+  19:12:57  docs\evidence\D55\r01\audit-samples\tool-call-d55-timeout.jsonl
+  19:12:57  docs\evidence\D55\r01\audit-samples\tool-call-d55-throttle.jsonl
+  19:12:57  docs\evidence\D55\r01\audit-samples\tool-call-d55-chain-budget.jsonl
+  19:12:58  docs\evidence\D55\r01\audit-samples\d55-fi-fingerprint.json
+  19:12:58  docs\evidence\D55\r01\audit-samples\d55-fi-concurrency-denied.json
+  19:12:58  docs\evidence\D55\r01\audit-samples\d55-fi-double-fail.json
+  19:12:58  docs\evidence\D55\r01\audit-samples\d55-fi-backend-fail-retried.json
+  19:13:00  docs\evidence\D55\r01\audit-samples\d55-fi-chain-budget.json
+  19:13:02  docs\evidence\D55\r01\verify\mapper-registry.json
+  19:13:06  docs\evidence\D55\r01\permission-matrix-t4t5-replay.csv
+  19:13:07  docs\evidence\D55\r01\verify\x3-t3-permission-matrix-replay.json
+  19:13:07  docs\evidence\D55\r01\audit-samples\tool-call-d50-audit-success.jsonl
+  19:13:07  docs\evidence\D55\r01\audit-samples\tool-call-d50-audit-empty.jsonl
+  19:13:07  docs\evidence\D55\r01\audit-samples\tool-call-d50-audit-invalid.jsonl
+  19:13:07  docs\evidence\D55\r01\audit-samples\tool-call-d50-audit-denied.jsonl
+  19:13:07  docs\evidence\D55\r01\audit-samples\tool-call-d50-audit-disabled.jsonl
+  19:13:07  docs\evidence\D55\r01\audit-samples\index.json
+  19:13:07  docs\evidence\D55\r01\verify\x3-permission-matrix-replay.json
+  19:13:08  docs\evidence\D55\r01\chain\chain-events.jsonl
+  19:13:09  docs\evidence\D55\r01\mvn-full-regression-final.txt
+  19:14:11  docs\evidence\D55\r01\a41-kp77-verify-final.txt
+  19:18:26  docs\evidence\D55\r01\blacklist-scan-r2-final.txt
+  19:18:26  docs\evidence\D55\r01\blacklist-scan-r3-postfix.txt
+  19:30:15  docs\evidence\D55\r01\blacklist-scan-r4-fullset.txt
+  19:31:25  docs\evidence\D55\r01\lock5-recheck-after-docfix.txt
+  19:32:41  docs\evidence\D55\r01\quality-report-R01.md
+  19:33:07  docs\evidence\D55\r01\blacklist-scan-r5-final.txt
+  19:33:56  docs\evidence\D55\r01\iteration_records\D55_state_R01.md
+  19:33:57  docs\evidence\D55\r01\blacklist-scan-r6-terminal.txt
+  19:34:29  docs\evidence\D55\r01\count-basis-correction.txt

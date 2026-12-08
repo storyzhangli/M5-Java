@@ -1,0 +1,49 @@
+=== D55 MCP 构件可得性矩阵  2026-12-08 18:06:55 ===
+REPO = D:\SoftwareInstall\Apache\repository
+VER  = 1.1.8
+BOM  = D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-bom\1.1.8\spring-ai-bom-1.1.8.pom
+BOM-BYTES = 38902
+
+BOM-DECLARED-MCP-COUNT = 14
+
+MCP-ARTIFACT-MATRIX (artifactId | state | jar-bytes)
+spring-ai-autoconfigure-mcp-client-common | NOT-EXISTS | -
+spring-ai-autoconfigure-mcp-client-httpclient | NOT-EXISTS | -
+spring-ai-autoconfigure-mcp-client-webflux | NOT-EXISTS | -
+spring-ai-autoconfigure-mcp-server-common | NOT-EXISTS | -
+spring-ai-autoconfigure-mcp-server-webflux | NOT-EXISTS | -
+spring-ai-autoconfigure-mcp-server-webmvc | NOT-EXISTS | -
+spring-ai-mcp | NOT-EXISTS | -
+spring-ai-mcp-annotations | NOT-EXISTS | -
+spring-ai-starter-mcp-client | NOT-EXISTS | -
+spring-ai-starter-mcp-client-webflux | NOT-EXISTS | -
+spring-ai-starter-mcp-server | NOT-EXISTS | -
+spring-ai-starter-mcp-server-common | NOT-EXISTS | -
+spring-ai-starter-mcp-server-webflux | NOT-EXISTS | -
+spring-ai-starter-mcp-server-webmvc | NOT-EXISTS | -
+
+HIT = 0
+MISS = 14
+POM-ONLY = 0
+DECLARED = 14
+CHECK (HIT+MISS+POM-ONLY vs DECLARED) = True
+
+=== io\modelcontextprotocol 子树实存 ===
+sdk\mcp-core\0.18.3\_remote.repositories | 214 B
+sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar | 508609 B
+sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar.sha1 | 40 B
+sdk\mcp-core\0.18.3\mcp-core-0.18.3.pom | 2135 B
+sdk\mcp-core\0.18.3\mcp-core-0.18.3.pom.sha1 | 40 B
+sdk\mcp-json-jackson2\0.18.3\_remote.repositories | 232 B
+sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.jar | 18026 B
+sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.jar.sha1 | 40 B
+sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.pom | 1900 B
+sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.pom.sha1 | 40 B
+
+=== SDK 侧本地缺失项（对照 java.sdk.modelcontextprotocol.io 模块名录）===
+mcp | NOT-EXISTS
+mcp-bom | NOT-EXISTS
+mcp-json-jackson3 | NOT-EXISTS
+mcp-spring-webmvc | NOT-EXISTS
+mcp-spring-webflux | NOT-EXISTS
+mcp-test | NOT-EXISTS

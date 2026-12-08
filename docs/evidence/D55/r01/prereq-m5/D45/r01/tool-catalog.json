@@ -1,0 +1,118 @@
+{
+  "catalogVersion": "d45-r01",
+  "frozenAt": "2026-11-28",
+  "frameworkFact": "Spring AI 1.1.8 javap 实证：ToolDefinition.inputSchema() 返回 JSON 文本，本目录 schemas/ 即 D46 ToolDefinition 直接输入；ToolMetadata 仅 returnDirect()——riskLevel/sideEffect/sensitivity/dataOrigin/deadlineMs/allowedFields 为【本项目扩展元数据，非框架字段】（偏差 D3），D46 以自建 record 承载，禁塞框架接口签名。",
+  "executionBoundary": "internalToolExecutionEnabled=false（框架把工具调用交回应用端执行）为应用端安全决策边界的技术支点；本契约规定其语义，D46 落地。",
+  "globalConstraints": {
+    "authz": "身份一律服务端 AuthContext→PermissionScope.of(ctx, wildcardSentinel)（第四消费点），模型参数不可表达身份；Schema 含 tenantId/deptId/deviceScopes/role/userId 即评审不通过",
+    "endpoints": "零新增 HTTP 端点（57=22 ADMIN+35 PUBLIC 恒等，C16）；零新增 Controller；不新增 Java 类（H1）",
+    "budget": "maxToolCallsPerTurn=4；modelTurnReservedMs=30000；Σ deadline ≤ 30000；单工具 deadline ≤ 30000（R1）/ ≤10000（R2）",
+    "failureCodes": ["TIMEOUT", "PERMISSION_DENIED(4030)", "EMPTY_RESULT(非失败)", "BACKEND_FAIL(5000 族)", "INVALID_ARGS(4001 族)"],
+    "emptyResultSemantics": "空结果=正常成功（outcome=EMPTY，非 errorCode）",
+    "disabledMode": "ACCESS_ENABLED=false 时沿用门禁整体跳过既有语义，但 TOOL_CALL 审计必落 authzMode=DISABLED（A5 条件项）"
+  },
+  "tools": [
+    {
+      "name": "get_device_status",
+      "description": "查询当前对话会话内已收集的设备信息投影（型号/编号/故障码/发生场景/观察症状及来源标注），非设备台账。",
+      "riskLevel": "R1",
+      "sideEffect": "NONE",
+      "dataOrigin": "DERIVED",
+      "dataSource": "conversation:DeviceInformationExtractor 每轮重建，服务不持有不落库；无台账表（device_status 实测 0 命中）",
+      "allowedFields": ["deviceSerial", "deviceModel", "faultCode", "occurrenceInfo", "observedSymptoms", "sourceType", "origin"],
+      "outputInvariant": "必须携带 origin=CONVERSATION_PROFILE；跨会话不可得即返回 EMPTY，禁伪造台账语义（状态枚举/最后更新时间两字段因无代码符号支撑被裁出，列 D46 台账建模）",
+      "deadlineMs": 5000,
+      "authzRule": "PermissionScope.of(AuthContext)：deviceSerial ∈ deviceScopes OR '*'，否则 DENY 4030；ANON/expired 在 enabled 态 Filter 层已 fail-closed",
+      "failureSemantics": "INVALID_ARGS(Schema 拒) / PERMISSION_DENIED(不在域) / EMPTY(会话内无该设备信息)",
+      "auditEvent": "TOOL_CALL(dataOrigin=DERIVED, dataSource=none)",
+      "reviewStatus": "ACCEPT-WITH-CONDITION",
+      "conditions": ["C-1 出参 origin 标记强制（D46 实现断言）", "C-2 真实状态查询列 D46+ 台账建模（属主链须授权）"]
+    },
+    {
+      "name": "search_fault_manual",
+      "description": "在设备故障手册语料中检索故障处置条目，返回手册摘录（含文档/章节/页码溯源）。",
+      "riskLevel": "R1",
+      "sideEffect": "NONE",
+      "dataOrigin": "AVAILABLE",
+      "dataSource": "knowledge/equipment-fault-corpus.json 实测 3 文档 8 chunk（DOC-CNC-COOLING-001×3/DOC-SERVO-TROUBLE-002×3/DOC-WORKORDER-SPEC-003×2，chunk 字段=chunkId/section/page/excerpt）+ 既有 RAG 检索链路（d45_vector_store）",
+      "allowedFields": ["chunkId", "documentId", "section", "page", "excerpt", "similarity"],
+      "outputInvariant": "excerpt 为不可信数据包装（二次注入防线 A3）；documentId 枚举=实测 corpus 全集",
+      "deadlineMs": 5000,
+      "authzRule": "检索结果逐 chunk PermissionScope.matches(chunkTenant, chunkDept, chunkDevice) 过滤（第三→第四消费点同代数）",
+      "failureSemantics": "INVALID_ARGS / TIMEOUT / EMPTY(无匹配=成功空集) / BACKEND_FAIL(向量库不可达，不降级全表)",
+      "auditEvent": "TOOL_CALL(dataOrigin=AVAILABLE, dataSource=corpus|rag_vector_store)",
+      "reviewStatus": "ACCEPT",
+      "conditions": [],
+      "note": "唯一可端到端真实执行的只读路径，D46 首落。"
+    },
+    {
+      "name": "query_maintenance_ticket",
+      "description": "查询当前会话已生成的工单候选投影（结构化候选，非正式工单）。",
+      "riskLevel": "R2",
+      "sideEffect": "NONE",
+      "dataOrigin": "MISSING",
+      "dataSource": "无工单表（7 schema 件实测）；FaultTicketCandidate 仅对话内 DTO；FormalTicketPort+DisabledFormalTicketPort 结构级禁用（DeviceChatService 不注入 Port，实证 @ConditionalOnMissingBean+UOE）",
+      "allowedFields": ["symptomSummary", "ticketCategory", "deviceModel", "faultCode", "observedSymptoms", "missingInformation", "uncertaintyNote", "candidateStatus", "confidenceLevel", "sourceType", "origin"],
+      "outputInvariant": "origin=CANDIDATE_PROJECTION；候选编号/创建时间无 DTO 符号支撑被裁出（D46 台账化补齐）；成本/客户身份字段二次收窄不入 Schema；symptomSummary/uncertaintyNote 出参走 LogMaskingUtils 脱敏；执行体默认禁用（TOOL_ENABLED 类开关 D46 落），启用须用户授权",
+      "deadlineMs": 8000,
+      "authzRule": "候选投影仅取当前会话（conversationId 服务端上下文绑定，模型参数不含会话指针）；跨租户 DENY 4030",
+      "failureSemantics": "INVALID_ARGS / PERMISSION_DENIED / EMPTY(无候选) / DISABLED(执行体禁用时显式回断，禁静默空)",
+      "auditEvent": "TOOL_CALL(dataOrigin=MISSING)——MISSING 被调用在日志面直接可发现",
+      "reviewStatus": "ACCEPT-WITH-CONDITION",
+      "conditions": ["C-3 禁建单/派单参数与返回（H3 继承 DisabledFormalTicketPort 范式，D46 实现断言）", "C-4 历史工单查询= D46 建模输入（须授权）", "C-5 执行体默认禁用"]
+    },
+    {
+      "name": "query_spare_part",
+      "description": "在手册语料中检索备件相关条目文本（非库存查询、非价格查询）。",
+      "riskLevel": "R2",
+      "sideEffect": "NONE",
+      "dataOrigin": "MISSING",
+      "dataSource": "无 spare/inventory 表（实测）；仅 corpus 文本提及",
+      "allowedFields": ["chunkId", "documentId", "section", "page", "excerpt", "origin"],
+      "rejectedFields": {
+        "spareName/compatibleModels/suggestedAction": "凭空字段（无代码/语料结构符号支撑），收缩为 excerpt 文本形态",
+        "stockQuantity/price": "REJECT 裁决：无数据源 + 敏感/误导风险（模型会据此生成生产性结论），禁以夹具冒充生产库存/价格语义（H4）"
+      },
+      "outputInvariant": "origin=MANUAL_EXCERPT；检索语义同 T2 不可信数据包装",
+      "deadlineMs": 8000,
+      "authzRule": "同 T2（PermissionScope chunk 过滤）",
+      "failureSemantics": "INVALID_ARGS / PERMISSION_DENIED / EMPTY / DISABLED",
+      "auditEvent": "TOOL_CALL(dataOrigin=MISSING, dataSource=corpus)",
+      "reviewStatus": "ACCEPT-WITH-CONDITION",
+      "conditions": ["C-6 库存/价格语义永久不入本工具（如业务需要=另立工具+完整授权建模评审）", "C-5 执行体默认禁用"],
+      "allowedFieldsExtendedD49": {
+        "registration": "D49 授权①追加键（原 allowedFields 6 项逐字节不动，D12）；扩展 Schema 副本双 SHA 登记 docs/evidence/D49/r01/d49-protocol.json",
+        "docVersion": {"type": "integer", "source": "document_chunk_index.version", "semantics": "文档侧版本时效（非库存语义）"},
+        "docUpdatedAt": {"type": "string(ISO-8601)", "source": "document_chunk_index.updated_at", "semantics": "摘录所在 chunk 的文档更新时刻；禁取记录写入时刻顶替（C-08）"},
+        "excerptStaleness": {"type": "string", "enum": ["ACTIVE", "DEPRECATED", "UNKNOWN"], "source": "knowledge_document.lifecycle_status", "semantics": "文档陈旧三态；表述限「文档版本陈旧」禁表述为库存过期（D5）"}
+      }
+    },
+    {
+      "name": "query_spare_stock",
+      "description": "查询备件库存记录（可用状态/数量/单位/库存时刻/新鲜度），库存台账语义；非手册摘录本体。",
+      "riskLevel": "R2",
+      "sideEffect": "NONE",
+      "dataOrigin": "AVAILABLE",
+      "dataSource": "ai_db.one_spare_stock（D49 授权②建表，KP9 快照实证；转正依据=建表前后 information_schema 留痕，MISSING→AVAILABLE）",
+      "allowedFields": ["partCode", "partName", "deviceModel", "availability", "quantity", "quantityUnit", "stockUpdatedAt", "isStale", "sourceSystem", "origin"],
+      "rejectedFields": {
+        "tenantId/deptId": "服务端权限键禁入出参（H3）",
+        "freshnessTtlMs": "内部判定参数禁入出参（§8.2）",
+        "manualExcerpt": "手册摘录属 T4 职责，T5 禁串轨（H13）"
+      },
+      "outputInvariant": "origin=SPARE_STOCK_RECORD；availability 四态封闭 IN_STOCK/OUT_OF_STOCK/UNKNOWN/STALE（S-02）；quantity NULL=未知与 0=零库存禁折叠（KP10）；quantity 有值必带 quantity_unit（S-03）；STALE=成功态非失败态",
+      "deadlineMs": 8000,
+      "authzRule": "tenant_id/dept_id 服务端下推且先于分页与 limit（S-07）；越权 DENIED 4030",
+      "failureSemantics": "INVALID_ARGS(4001) / PERMISSION_DENIED(4030) / EMPTY(确无库存记录，HTTP 200 非失败) / DISABLED / BACKEND_FAIL(数据源不可达=5030 DATA_SOURCE_UNAVAILABLE，D15)",
+      "auditEvent": "TOOL_CALL(dataOrigin=AVAILABLE, dataSource=spare_stock_table)",
+      "reviewStatus": "ACCEPT-WITH-CONDITION",
+      "conditions": ["D49 授权②=另立工具+完整授权建模评审（C-6 合法出口，T4 语义不受影响）", "5030 禁进权限矩阵（H9-②）", "工具链零业务写（S-05，insert/update 计数=0，DDL 除外）", "合成数据 TEST- 前缀测后清理复验 0 行（§8.4）"]
+    }
+  ],
+  "toolContextContract": {
+    "keys": ["TOOL_CTX_AUTH_CONTEXT(AuthContext)", "TOOL_CTX_TRACE_ID(String)", "TOOL_CTX_DEADLINE_MS(Long)", "TOOL_CTX_PERMISSION_SCOPE(PermissionScope)"],
+    "valueTypes": "仅 AuthContext/PermissionScope/String/Long 受控 record；禁业务对象与集合",
+    "consumeRule": "读取即判型，类型不符 fail-closed 抛 PERMISSION_DENIED；模型同名键一律忽略",
+    "async": "SSE/异步显式快照传递，禁 ThreadLocal（AuthContext 注释既有规则）"
+  }
+}

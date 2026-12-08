@@ -1,0 +1,29 @@
+# D55 R01 工具 Schema SHA-256 台账（本代实算，唯一落点）
+
+- 生成时刻：2026-12-08 23:51:35（Get-Date 实测）
+- 算法口径：SHA-256 over **文件原始字节**（`[IO.File]::ReadAllBytes`，不做任何 EOL / 编码归一）；小写十六进制。
+- 计算方式：PowerShell 7 本机现算，非引用任何历史台账。
+- 用途：主源码注释中「SHA 见 …」的唯一真实指向。
+
+| classpath 资源 | 字节 | SHA-256 |
+|---|---|---|
+| `tools/create_ticket_draft.schema.json` | 1391 | `bb91d697a53e344f3c8a9974206fd9fd038b6adb8a455e037224cf8b9df707d7` |
+| `tools/get_device_status.schema.json` | 1020 | `06d3024fe1b6ce43233e6f770bd5da31fa5e9ff86cce4ee4a80f53d7c1004e28` |
+| `tools/query_maintenance_ticket.schema.json` | 1186 | `82eac28fbb2243656ecf4aacf869b8bba9cfcae42cdb8d5e28be3b65d7d9e8ff` |
+| `tools/query_spare_part.schema.json` | 1017 | `ab7ae9f37c497cc1c9b6e29ceb6375be282c0458e1b74b493a1e7966f4364ea2` |
+| `tools/query_spare_stock.schema.json` | 1306 | `27a0d063788f9d9786aaf339fcd19cd32d6107873d5d53c3e37ff61465811bdd` |
+| `tools/search_fault_manual.schema.json` | 1403 | `fd51cb5a84afce85f4734d822f74e300032974bebad567acac40d1c086246c27` |
+
+## 交叉核对（本台账与既有测试锚，机械互证）
+
+- `query_maintenance_ticket` = ``82eac28fbb2243656ecf4aacf869b8bba9cfcae42cdb8d5e28be3b65d7d9e8ff`` ↔ `D55ContractTest#schemaShasIdentical` L62 锚 `82eac28f…d9e8ff`：**一致**
+- `query_spare_part` = ``ab7ae9f37c497cc1c9b6e29ceb6375be282c0458e1b74b493a1e7966f4364ea2`` ↔ 同方法 L38 锚 `ab7ae9f3…4364ea2`：**一致**
+- `query_spare_stock` = ``27a0d063788f9d9786aaf339fcd19cd32d6107873d5d53c3e37ff61465811bdd`` ↔ 同方法 L55 本代锚 `27a0d063…5811bdd`：**一致**
+- `create_ticket_draft` = ``bb91d697a53e344f3c8a9974206fd9fd038b6adb8a455e037224cf8b9df707d7`` ↔ 本代重锚值（RG-11 / D55FaultInjectionTest）：**一致**
+- 其余两件（`get_device_status` / `search_fault_manual`）的锚值 `06d3024f…` / `fd51cb5a…` 属前代未动锚，本代实测未变。
+
+## 偏差 D135 说明（本台账的存在理由）
+
+- 主源码 9 处注释原指向 `probe/d55-protocol.json` 的 `schemaSha256` 键。2026-12-08 实测：该件在本仓**从未存在**（`Test-Path` 假），且其在 M4/D54 线的同名前身 `docs\evidence\D54\probe\d54-protocol.json`（6,608 B，本代已逐字节快照入 `prereq-m5\`）内 **`schemaSha256` 键命中 0** → 原注释属**双重虚假指向**（路径不存在 + 键也不存在）。
+- 处置：按 2026-12-08 用户裁决「本代破例改注释面」，把 9 处指向改为本件（真实可核），并把 ToolRegistry 注释里对状态件的错误节号引用由 §5（mvn 执行记录）改为 §9（偏差处置表）。
+- 边界：仅改注释文本，**未改任何代码语义**；改动文件的字节数与逐处 diff 见 `comment-fix-d135.txt`。

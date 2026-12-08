@@ -1,0 +1,31 @@
+{
+  "protocol": "validation-protocol",
+  "frozenAt": "2026-11-28",
+  "kp2Adjudication": {
+    "probe": [
+      { "candidate": "python jsonschema", "result": "UNAVAILABLE", "evidence": "ModuleNotFoundError: import jsonschema 失败（本机 python 无该模块，设计轮禁 pip install 引入环境漂移）" },
+      { "candidate": "node ajv", "result": "UNAVAILABLE", "evidence": "node v22.23.2 在册但 require('ajv') 与 require('ajv/dist/2020') 均 MODULE_NOT_FOUND" }
+    ],
+    "selected": "self-written PowerShell structural validator: docs/temp_docs/D45/d45_validate-contracts.ps1",
+    "honestyBoundary": "未做 JSON Schema draft 2020-12 官方 meta-schema 校验（无现成校验器且零远程禁下载）。已声明：本校验器覆盖 C05 八项断言 + 结构自洽性（关键字合法性/类型引用/required 与 properties 一致性），不保证 2020-12 全语义。D46 若装 ajv 可无损重放同一断言集。",
+    "assertionSet": [
+      "A1 $schema == https://json-schema.org/draft/2020-12/schema",
+      "A2 additionalProperties == false（根层与全部 object 子层）",
+      "A3 required 数组非空且 ⊆ properties 键集",
+      "A4 每属性 type ∈ {string,integer,boolean,array,object} 合法值",
+      "A5 长度约束成在（string: minLength/maxLength|pattern；array: maxItems）",
+      "A6 pattern 可编译（.NET Regex 试编译）",
+      "A7 enum 值与 type 一致且无重复",
+      "A8 越权字段黑名单零命中：tenantId/tenant/deptId/dept/role/deviceScopes/userId/principal/scopes",
+      "A9 顶层键集 ⊆ {type,properties,required,additionalProperties,$schema,$id,title,description}（防夹带未知关键字）",
+      "A10 maxToolCallsPerTurn 与 topK 封顶等 LLM06 数值约束在位"
+    ],
+    "auditSchemaAssertions": [
+      "B1 六不写键禁出现：apiKey/authorization/cookie/prompt全文/rawUserInput/fullResponse 原文字段",
+      "B2 参数原文不入白名单（仅 argsDigest + argKeys）",
+      "B3 缺失语义字段允许 null（errorCode/resultCount）",
+      "B4 键集与本 schema properties 完全相等（防实现轮私加字段）"
+    ]
+  },
+  "schemaTargets": ["get_device_status", "search_fault_manual", "query_maintenance_ticket", "query_spare_part", "TOOL_CALL-audit"]
+}
