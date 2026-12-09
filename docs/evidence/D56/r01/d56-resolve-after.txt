@@ -1,0 +1,300 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] D56                                                                [pom]
+[INFO] D56_MIOLMS                                                         [jar]
+[INFO] 
+[INFO] --------------------------< org.ai.m4.qw:D56 >--------------------------
+[INFO] Building D56 1.0-SNAPSHOT                                          [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.8.1:resolve (default-cli) @ D56 ---
+[INFO] 
+[INFO] The following files have been resolved:
+[INFO]    none
+[INFO] 
+[INFO] 
+[INFO] ----------------------< org.ai.m4.qw:D56_MIOLMS >-----------------------
+[INFO] Building D56_MIOLMS 1.0-SNAPSHOT                                   [2/2]
+[INFO]   from D56_MIOLMS\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- dependency:3.8.1:resolve (default-cli) @ D56_MIOLMS ---
+[INFO] Can't extract module name from mybatis-plus-spring-boot-native-image-3.5.17.jar: mybatis.plus.spring.boot.native.image: Invalid module name: 'native' is not a Java identifier
+[INFO] Can't extract module name from mcp-core-0.18.3.jar: Automatic-Module-Name: io.modelcontextprotocol.sdk.mcp-core: Invalid module name: 'mcp-core' is not a Java identifier
+[INFO] Can't extract module name from mcp-json-jackson2-0.18.3.jar: Automatic-Module-Name: io.modelcontextprotocol.sdk.mcp-json-jackson2: Invalid module name: 'mcp-json-jackson2' is not a Java identifier
+[INFO] Can't extract module name from tika-parsers-standard-package-3.3.1.jar: Provider class org.apache.tika.parser.external.CompositeExternalParser not in JAR file tika-parsers-standard-package-3.3.1.jar
+[INFO] 
+[INFO] The following files have been resolved:
+[INFO]    com.alibaba:dashscope-sdk-java:jar:2.23.6:compile -- module dashscope.sdk.java (auto)
+[INFO]    io.reactivex.rxjava2:rxjava:jar:2.2.21:compile -- module io.reactivex.rxjava2 [auto]
+[INFO]    org.reactivestreams:reactive-streams:jar:1.0.4:compile -- module org.reactivestreams [auto]
+[INFO]    com.google.code.gson:gson:jar:2.13.2:compile -- module com.google.gson
+[INFO]    com.google.errorprone:error_prone_annotations:jar:2.41.0:compile -- module com.google.errorprone.annotations
+[INFO]    org.slf4j:slf4j-api:jar:2.0.18:compile -- module org.slf4j
+[INFO]    org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.9.25:compile -- module kotlin.stdlib.jdk8
+[INFO]    org.jetbrains.kotlin:kotlin-stdlib:jar:1.9.25:compile -- module kotlin.stdlib
+[INFO]    org.jetbrains:annotations:jar:13.0:compile -- module annotations (auto)
+[INFO]    org.jetbrains.kotlin:kotlin-stdlib-jdk7:jar:1.9.25:compile -- module kotlin.stdlib.jdk7
+[INFO]    com.squareup.okio:okio:jar:3.6.0:compile -- module okio (auto)
+[INFO]    com.squareup.okio:okio-jvm:jar:3.6.0:compile -- module okio [auto]
+[INFO]    org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.25:compile -- module kotlin.stdlib.common (auto)
+[INFO]    com.squareup.okhttp3:logging-interceptor:jar:4.12.0:compile -- module okhttp3.logging [auto]
+[INFO]    com.squareup.okhttp3:okhttp-sse:jar:4.12.0:compile -- module okhttp3.sse [auto]
+[INFO]    com.squareup.okhttp3:okhttp:jar:4.12.0:compile -- module okhttp3 [auto]
+[INFO]    com.github.victools:jsonschema-generator:jar:4.31.1:compile -- module com.github.victools.jsonschema.generator
+[INFO]    com.fasterxml:classmate:jar:1.7.3:compile -- module com.fasterxml.classmate
+[INFO]    com.fasterxml.jackson.core:jackson-core:jar:2.21.4:compile -- module com.fasterxml.jackson.core
+[INFO]    com.openai:openai-java:jar:4.107.0:compile -- module openai.java (auto)
+[INFO]    com.openai:openai-java-client-okhttp:jar:4.107.0:compile -- module openai.java.client.okhttp (auto)
+[INFO]    com.openai:openai-java-core:jar:4.107.0:compile -- module openai.java.core (auto)
+[INFO]    io.swagger.core.v3:swagger-annotations:jar:2.2.31:compile -- module io.swagger.v3.oas.annotations [auto]
+[INFO]    org.jetbrains.kotlin:kotlin-reflect:jar:1.9.25:runtime -- module kotlin.reflect
+[INFO]    com.fasterxml.jackson.module:jackson-module-kotlin:jar:2.21.4:runtime -- module com.fasterxml.jackson.kotlin
+[INFO]    com.github.victools:jsonschema-module-jackson:jar:4.38.0:compile -- module com.github.victools.jsonschema.module.jackson
+[INFO]    com.github.victools:jsonschema-module-swagger-2:jar:4.38.0:compile -- module com.github.victools.jsonschema.module.swagger.two
+[INFO]    com.baomidou:mybatis-plus-generator:jar:3.5.17:compile -- module mybatis.plus.generator (auto)
+[INFO]    org.apache.velocity:velocity-engine-core:jar:2.3:compile -- module velocity.engine.core (auto)
+[INFO]    org.apache.commons:commons-lang3:jar:3.17.0:compile -- module org.apache.commons.lang3
+[INFO]    com.baomidou:mybatis-plus-jsqlparser:jar:3.5.17:compile -- module mybatis.plus.jsqlparser (auto)
+[INFO]    com.github.jsqlparser:jsqlparser:jar:5.2:compile -- module net.sf.jsqlparser
+[INFO]    com.baomidou:mybatis-plus-jsqlparser-common:jar:3.5.17:compile -- module mybatis.plus.jsqlparser.common (auto)
+[INFO]    com.baomidou:mybatis-plus-extension:jar:3.5.17:compile -- module mybatis.plus.extension (auto)
+[INFO]    com.baomidou:mybatis-plus-spring-boot3-starter:jar:3.5.17:compile -- module mybatis.plus.spring.boot3.starter (auto)
+[INFO]    com.baomidou:mybatis-plus:jar:3.5.17:compile -- module mybatis.plus (auto)
+[INFO]    com.baomidou:mybatis-plus-core:jar:3.5.17:compile -- module mybatis.plus.core (auto)
+[INFO]    com.baomidou:mybatis-plus-annotation:jar:3.5.17:compile -- module mybatis.plus.annotation (auto)
+[INFO]    com.baomidou:mybatis-plus-spring:jar:3.5.17:compile -- module mybatis.plus.spring (auto)
+[INFO]    org.mybatis:mybatis:jar:3.5.19:compile -- module org.mybatis [auto]
+[INFO]    org.mybatis:mybatis-spring:jar:3.0.5:compile -- module org.mybatis.spring [auto]
+[INFO]    com.baomidou:mybatis-plus-spring-boot-autoconfigure:jar:3.5.17:compile -- module mybatis.plus.spring.boot.autoconfigure (auto)
+[INFO]    com.baomidou:mybatis-plus-spring-boot-native-image:jar:3.5.17:compile
+[INFO]    org.springframework.boot:spring-boot-autoconfigure:jar:3.5.16:compile -- module spring.boot.autoconfigure [auto]
+[INFO]    org.springframework.boot:spring-boot:jar:3.5.16:compile -- module spring.boot [auto]
+[INFO]    org.springframework.boot:spring-boot-starter-jdbc:jar:3.5.16:compile -- module spring.boot.starter.jdbc [auto]
+[INFO]    com.zaxxer:HikariCP:jar:6.3.3:compile -- module com.zaxxer.hikari
+[INFO]    org.springframework:spring-jdbc:jar:6.2.19:compile -- module spring.jdbc [auto]
+[INFO]    org.springframework.security:spring-security-crypto:jar:6.5.11:compile -- module spring.security.crypto [auto]
+[INFO]    org.springframework.boot:spring-boot-starter-data-redis:jar:3.5.16:compile -- module spring.boot.starter.data.redis [auto]
+[INFO]    org.springframework.boot:spring-boot-starter:jar:3.5.16:compile -- module spring.boot.starter [auto]
+[INFO]    org.springframework.boot:spring-boot-starter-logging:jar:3.5.16:compile -- module spring.boot.starter.logging [auto]
+[INFO]    ch.qos.logback:logback-classic:jar:1.5.34:compile -- module ch.qos.logback.classic
+[INFO]    ch.qos.logback:logback-core:jar:1.5.34:compile -- module ch.qos.logback.core
+[INFO]    org.apache.logging.log4j:log4j-to-slf4j:jar:2.24.3:compile -- module org.apache.logging.log4j.to.slf4j
+[INFO]    org.apache.logging.log4j:log4j-api:jar:2.24.3:compile -- module org.apache.logging.log4j
+[INFO]    org.slf4j:jul-to-slf4j:jar:2.0.18:compile -- module jul.to.slf4j
+[INFO]    jakarta.annotation:jakarta.annotation-api:jar:2.1.1:compile -- module jakarta.annotation
+[INFO]    org.yaml:snakeyaml:jar:2.4:compile -- module org.yaml.snakeyaml
+[INFO]    io.lettuce:lettuce-core:jar:6.6.0.RELEASE:compile -- module lettuce.core [auto]
+[INFO]    redis.clients.authentication:redis-authx-core:jar:0.1.1-beta2:compile -- module redis.clients.authentication.core [auto]
+[INFO]    io.netty:netty-common:jar:4.1.135.Final:compile -- module io.netty.common [auto]
+[INFO]    io.netty:netty-handler:jar:4.1.135.Final:compile -- module io.netty.handler [auto]
+[INFO]    io.netty:netty-resolver:jar:4.1.135.Final:compile -- module io.netty.resolver [auto]
+[INFO]    io.netty:netty-buffer:jar:4.1.135.Final:compile -- module io.netty.buffer [auto]
+[INFO]    io.netty:netty-transport-native-unix-common:jar:4.1.135.Final:compile -- module io.netty.transport.unix.common [auto]
+[INFO]    io.netty:netty-codec:jar:4.1.135.Final:compile -- module io.netty.codec [auto]
+[INFO]    io.netty:netty-transport:jar:4.1.135.Final:compile -- module io.netty.transport [auto]
+[INFO]    org.springframework.data:spring-data-redis:jar:3.5.13:compile -- module spring.data.redis [auto]
+[INFO]    org.springframework.data:spring-data-keyvalue:jar:3.5.13:compile -- module spring.data.keyvalue [auto]
+[INFO]    org.springframework.data:spring-data-commons:jar:3.5.13:compile -- module spring.data.commons [auto]
+[INFO]    org.springframework:spring-tx:jar:6.2.19:compile -- module spring.tx [auto]
+[INFO]    org.springframework:spring-oxm:jar:6.2.19:compile -- module spring.oxm [auto]
+[INFO]    org.springframework:spring-context-support:jar:6.2.19:compile -- module spring.context.support [auto]
+[INFO]    com.mysql:mysql-connector-j:jar:8.0.33:compile -- module mysql.connector.j (auto)
+[INFO]    org.springframework.boot:spring-boot-starter-web:jar:3.5.16:compile -- module spring.boot.starter.web [auto]
+[INFO]    org.springframework.boot:spring-boot-starter-json:jar:3.5.16:compile -- module spring.boot.starter.json [auto]
+[INFO]    com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.4:compile -- module com.fasterxml.jackson.datatype.jdk8
+[INFO]    com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.4:compile -- module com.fasterxml.jackson.datatype.jsr310
+[INFO]    com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.21.4:compile -- module com.fasterxml.jackson.module.paramnames
+[INFO]    org.springframework.boot:spring-boot-starter-tomcat:jar:3.5.16:compile -- module spring.boot.starter.tomcat [auto]
+[INFO]    org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.55:compile -- module org.apache.tomcat.embed.core
+[INFO]    org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.55:compile -- module org.apache.tomcat.embed.websocket
+[INFO]    org.springframework:spring-web:jar:6.2.19:compile -- module spring.web [auto]
+[INFO]    org.springframework:spring-beans:jar:6.2.19:compile -- module spring.beans [auto]
+[INFO]    io.micrometer:micrometer-observation:jar:1.15.12:compile -- module micrometer.observation [auto]
+[INFO]    io.micrometer:micrometer-commons:jar:1.15.12:compile -- module micrometer.commons [auto]
+[INFO]    org.springframework:spring-webmvc:jar:6.2.19:compile -- module spring.webmvc [auto]
+[INFO]    org.springframework:spring-context:jar:6.2.19:compile -- module spring.context [auto]
+[INFO]    org.springframework:spring-expression:jar:6.2.19:compile -- module spring.expression [auto]
+[INFO]    org.springframework.boot:spring-boot-starter-validation:jar:3.5.16:compile -- module spring.boot.starter.validation [auto]
+[INFO]    org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.55:compile -- module org.apache.tomcat.embed.el
+[INFO]    org.hibernate.validator:hibernate-validator:jar:8.0.3.Final:compile -- module org.hibernate.validator [auto]
+[INFO]    jakarta.validation:jakarta.validation-api:jar:3.0.2:compile -- module jakarta.validation
+[INFO]    org.jboss.logging:jboss-logging:jar:3.6.3.Final:compile -- module org.jboss.logging
+[INFO]    org.springframework.boot:spring-boot-starter-aop:jar:3.5.16:compile -- module spring.boot.starter.aop [auto]
+[INFO]    org.springframework:spring-aop:jar:6.2.19:compile -- module spring.aop [auto]
+[INFO]    org.aspectj:aspectjweaver:jar:1.9.25.1:compile -- module org.aspectj.weaver [auto]
+[INFO]    io.modelcontextprotocol.sdk:mcp-core:jar:0.18.3:compile
+[INFO]    com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile -- module com.fasterxml.jackson.annotation
+[INFO]    io.projectreactor:reactor-core:jar:3.7.19:compile -- module reactor.core [auto]
+[INFO]    io.modelcontextprotocol.sdk:mcp-json-jackson2:jar:0.18.3:compile
+[INFO]    com.fasterxml.jackson.core:jackson-databind:jar:2.21.4:compile -- module com.fasterxml.jackson.databind
+[INFO]    com.networknt:json-schema-validator:jar:2.0.0:compile -- module com.networknt.schema
+[INFO]    com.ethlo.time:itu:jar:1.14.0:compile -- module com.ethlo.time
+[INFO]    com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.21.4:compile -- module com.fasterxml.jackson.dataformat.yaml
+[INFO]    org.springframework.ai:spring-ai-markdown-document-reader:jar:1.1.8:compile -- module spring.ai.markdown.document.reader (auto)
+[INFO]    org.springframework.ai:spring-ai-commons:jar:1.1.8:compile -- module spring.ai.commons (auto)
+[INFO]    io.micrometer:micrometer-core:jar:1.15.12:compile -- module micrometer.core [auto]
+[INFO]    org.hdrhistogram:HdrHistogram:jar:2.2.2:runtime -- module HdrHistogram (auto)
+[INFO]    org.latencyutils:LatencyUtils:jar:2.0.3:runtime -- module LatencyUtils (auto)
+[INFO]    io.micrometer:context-propagation:jar:1.1.4:compile -- module context.propagation [auto]
+[INFO]    com.fasterxml.jackson.module:jackson-module-jsonSchema:jar:2.21.4:compile -- module com.fasterxml.jackson.module.jsonSchema
+[INFO]    javax.validation:validation-api:jar:1.1.0.Final:compile -- module validation.api (auto)
+[INFO]    com.knuddels:jtokkit:jar:1.1.0:compile -- module jtokkit (auto)
+[INFO]    org.commonmark:commonmark:jar:0.22.0:compile -- module org.commonmark
+[INFO]    org.springframework.ai:spring-ai-pdf-document-reader:jar:1.1.8:compile -- module spring.ai.pdf.document.reader (auto)
+[INFO]    org.apache.pdfbox:pdfbox:jar:3.0.7:compile -- module org.apache.pdfbox [auto]
+[INFO]    org.apache.pdfbox:pdfbox-io:jar:3.0.7:compile -- module org.apache.pdfbox.io [auto]
+[INFO]    org.apache.pdfbox:fontbox:jar:3.0.7:compile -- module org.apache.fontbox [auto]
+[INFO]    org.springframework.ai:spring-ai-jsoup-document-reader:jar:1.1.8:compile -- module spring.ai.jsoup.document.reader (auto)
+[INFO]    org.jsoup:jsoup:jar:1.22.2:compile -- module org.jsoup
+[INFO]    org.springframework.ai:spring-ai-tika-document-reader:jar:1.1.8:compile -- module spring.ai.tika.document.reader (auto)
+[INFO]    org.apache.tika:tika-core:jar:3.3.1:compile -- module org.apache.tika.core [auto]
+[INFO]    commons-io:commons-io:jar:2.22.0:compile -- module org.apache.commons.io
+[INFO]    org.apache.tika:tika-parsers-standard-package:jar:3.3.1:compile
+[INFO]    org.apache.tika:tika-parser-apple-module:jar:3.3.1:compile -- module org.apache.tika.parser.apple [auto]
+[INFO]    org.apache.tika:tika-parser-zip-commons:jar:3.3.1:compile -- module org.apache.tika.parser.zip [auto]
+[INFO]    com.googlecode.plist:dd-plist:jar:1.29:compile -- module com.dd.plist
+[INFO]    org.apache.tika:tika-parser-audiovideo-module:jar:3.3.1:compile -- module org.apache.tika.parser.audiovideo [auto]
+[INFO]    com.drewnoakes:metadata-extractor:jar:2.20.0:compile -- module com.drew.metadata [auto]
+[INFO]    com.adobe.xmp:xmpcore:jar:6.1.11:compile -- module xmpcore (auto)
+[INFO]    org.apache.tika:tika-parser-cad-module:jar:3.3.1:compile -- module org.apache.tika.parser.cad [auto]
+[INFO]    org.apache.tika:tika-parser-code-module:jar:3.3.1:compile -- module org.apache.tika.parser.code [auto]
+[INFO]    org.codelibs:jhighlight:jar:1.1.1:compile -- module org.codelibs.jhighlight [auto]
+[INFO]    org.ow2.asm:asm:jar:9.10:compile -- module org.objectweb.asm
+[INFO]    com.epam:parso:jar:2.0.14:compile -- module parso (auto)
+[INFO]    org.tallison:jmatio:jar:1.5:compile -- module jmatio (auto)
+[INFO]    org.apache.tika:tika-parser-crypto-module:jar:3.3.1:compile -- module org.apache.tika.parser.crypto [auto]
+[INFO]    org.bouncycastle:bcjmail-jdk18on:jar:1.84:compile -- module org.bouncycastle.mail
+[INFO]    org.bouncycastle:bcpkix-jdk18on:jar:1.84:compile -- module org.bouncycastle.pkix
+[INFO]    org.bouncycastle:bcutil-jdk18on:jar:1.84:compile -- module org.bouncycastle.util
+[INFO]    org.bouncycastle:bcprov-jdk18on:jar:1.84:compile -- module org.bouncycastle.provider
+[INFO]    org.apache.tika:tika-parser-digest-commons:jar:3.3.1:compile -- module org.apache.tika.parser.digest.commons [auto]
+[INFO]    commons-codec:commons-codec:jar:1.18.0:compile -- module org.apache.commons.codec
+[INFO]    org.apache.tika:tika-parser-font-module:jar:3.3.1:compile -- module org.apache.tika.parser.font [auto]
+[INFO]    org.apache.tika:tika-parser-html-module:jar:3.3.1:compile -- module org.apache.tika.parser.html [auto]
+[INFO]    org.apache.tika:tika-parser-image-module:jar:3.3.1:compile -- module org.apache.tika.parser.image [auto]
+[INFO]    com.github.jai-imageio:jai-imageio-core:jar:1.4.0:compile -- module jai.imageio.core (auto)
+[INFO]    org.apache.pdfbox:jbig2-imageio:jar:3.0.5:compile -- module org.apache.pdfbox.jbig2 [auto]
+[INFO]    org.apache.tika:tika-parser-mail-module:jar:3.3.1:compile -- module org.apache.tika.parser.mail [auto]
+[INFO]    org.apache.tika:tika-parser-mail-commons:jar:3.3.1:compile -- module org.apache.tika.parser.mail.commons [auto]
+[INFO]    org.apache.james:apache-mime4j-core:jar:0.8.14:compile -- module apache.mime4j.core (auto)
+[INFO]    org.apache.james:apache-mime4j-dom:jar:0.8.14:compile -- module apache.mime4j.dom (auto)
+[INFO]    org.apache.tika:tika-parser-microsoft-module:jar:3.3.1:compile -- module org.apache.tika.parser.microsoft [auto]
+[INFO]    com.pff:java-libpst:jar:0.9.3:compile -- module java.libpst (auto)
+[INFO]    org.apache.poi:poi:jar:5.5.1:compile -- module org.apache.poi.poi
+[INFO]    org.apache.commons:commons-math3:jar:3.6.1:compile -- module commons.math3 (auto)
+[INFO]    com.zaxxer:SparseBitSet:jar:1.3:compile -- module com.zaxxer.sparsebitset [auto]
+[INFO]    org.apache.poi:poi-scratchpad:jar:5.5.1:compile -- module org.apache.poi.scratchpad
+[INFO]    org.apache.poi:poi-ooxml:jar:5.5.1:compile -- module org.apache.poi.ooxml
+[INFO]    org.apache.xmlbeans:xmlbeans:jar:5.3.0:compile -- module org.apache.xmlbeans
+[INFO]    com.github.virtuald:curvesapi:jar:1.08:compile -- module com.github.virtuald.curvesapi [auto]
+[INFO]    org.apache.poi:poi-ooxml-full:jar:5.5.1:compile -- module org.apache.poi.ooxml.schemas
+[INFO]    commons-logging:commons-logging:jar:1.3.6:compile -- module org.apache.commons.logging
+[INFO]    com.healthmarketscience.jackcess:jackcess:jar:4.0.10:compile -- module com.healthmarketscience.jackcess [auto]
+[INFO]    com.healthmarketscience.jackcess:jackcess-encrypt:jar:4.0.3:compile -- module com.healthmarketscience.jackcess.crypt [auto]
+[INFO]    org.slf4j:jcl-over-slf4j:jar:2.0.18:compile -- module org.apache.commons.logging
+[INFO]    org.apache.tika:tika-parser-miscoffice-module:jar:3.3.1:compile -- module org.apache.tika.parser.miscoffice [auto]
+[INFO]    org.apache.commons:commons-collections4:jar:4.5.0:compile -- module org.apache.commons.collections4
+[INFO]    org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:compile -- module org.glassfish.jaxb.runtime
+[INFO]    org.glassfish.jaxb:jaxb-core:jar:4.0.9:compile -- module org.glassfish.jaxb.core
+[INFO]    org.eclipse.angus:angus-activation:jar:2.0.3:runtime -- module org.eclipse.angus.activation
+[INFO]    org.glassfish.jaxb:txw2:jar:4.0.9:compile -- module com.sun.xml.txw2
+[INFO]    com.sun.istack:istack-commons-runtime:jar:4.1.2:compile -- module com.sun.istack.runtime
+[INFO]    org.apache.tika:tika-parser-news-module:jar:3.3.1:compile -- module org.apache.tika.parser.news [auto]
+[INFO]    com.rometools:rome:jar:2.1.0:compile -- module com.rometools.rome [auto]
+[INFO]    com.rometools:rome-utils:jar:2.1.0:compile -- module com.rometools.rome.utils [auto]
+[INFO]    org.jdom:jdom2:jar:2.0.6.1:compile -- module org.jdom2 [auto]
+[INFO]    org.apache.tika:tika-parser-ocr-module:jar:3.3.1:compile -- module org.apache.tika.parser.ocr [auto]
+[INFO]    org.apache.commons:commons-exec:jar:1.6.0:compile -- module org.apache.commons.exec
+[INFO]    org.apache.tika:tika-parser-pdf-module:jar:3.3.1:compile -- module org.apache.tika.parser.pdf [auto]
+[INFO]    org.apache.pdfbox:pdfbox-tools:jar:3.0.7:compile -- module org.apache.pdfbox.tools [auto]
+[INFO]    info.picocli:picocli:jar:4.7.7:compile -- module info.picocli
+[INFO]    org.apache.pdfbox:jempbox:jar:1.8.17:compile -- module jempbox (auto)
+[INFO]    org.apache.tika:tika-parser-pkg-module:jar:3.3.1:compile -- module org.apache.tika.parser.pkg [auto]
+[INFO]    org.tukaani:xz:jar:1.12:compile -- module org.tukaani.xz
+[INFO]    org.brotli:dec:jar:0.1.2:compile -- module dec (auto)
+[INFO]    com.github.junrar:junrar:jar:7.6.0:compile -- module junrar (auto)
+[INFO]    org.apache.tika:tika-parser-text-module:jar:3.3.1:compile -- module org.apache.tika.parser.txt [auto]
+[INFO]    com.github.albfernandez:juniversalchardet:jar:2.5.0:compile -- module com.github.albfernandez.juniversalchardet [auto]
+[INFO]    org.apache.commons:commons-csv:jar:1.14.1:compile -- module org.apache.commons.csv
+[INFO]    org.apache.tika:tika-parser-webarchive-module:jar:3.3.1:compile -- module org.apache.tika.parser.warc [auto]
+[INFO]    org.netpreserve:jwarc:jar:0.36.0:compile -- module jwarc (auto)
+[INFO]    org.apache.commons:commons-compress:jar:1.28.0:compile -- module org.apache.commons.compress
+[INFO]    org.apache.tika:tika-parser-xml-module:jar:3.3.1:compile -- module org.apache.tika.parser.xml [auto]
+[INFO]    org.apache.tika:tika-parser-xmp-commons:jar:3.3.1:compile -- module org.apache.tika.parser.xmp [auto]
+[INFO]    org.apache.pdfbox:xmpbox:jar:3.0.7:compile -- module org.apache.xmpbox [auto]
+[INFO]    org.gagravarr:vorbis-java-tika:jar:0.8:compile -- module vorbis.java.tika (auto)
+[INFO]    org.gagravarr:vorbis-java-core:jar:0.8:compile -- module vorbis.java.core (auto)
+[INFO]    org.springframework.ai:spring-ai-starter-model-deepseek:jar:1.1.8:compile -- module spring.ai.starter.model.deepseek (auto)
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-model-deepseek:jar:1.1.8:compile -- module spring.ai.autoconfigure.model.deepseek (auto)
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-model-tool:jar:1.1.8:compile -- module spring.ai.autoconfigure.model.tool (auto)
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-retry:jar:1.1.8:compile -- module spring.ai.autoconfigure.retry (auto)
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-model-chat-observation:jar:1.1.8:compile -- module spring.ai.autoconfigure.model.chat.observation (auto)
+[INFO]    org.springframework.ai:spring-ai-deepseek:jar:1.1.8:compile -- module spring.ai.deepseek (auto)
+[INFO]    org.springframework.ai:spring-ai-model:jar:1.1.8:compile -- module spring.ai.model (auto)
+[INFO]    org.springframework.ai:spring-ai-template-st:jar:1.1.8:compile -- module spring.ai.template.st (auto)
+[INFO]    org.antlr:ST4:jar:4.3.4:compile -- module ST4 (auto)
+[INFO]    org.antlr:antlr-runtime:jar:3.5.3:compile -- module antlr.runtime (auto)
+[INFO]    org.springframework:spring-messaging:jar:6.2.19:compile -- module spring.messaging [auto]
+[INFO]    org.antlr:antlr4-runtime:jar:4.13.1:compile -- module org.antlr.antlr4.runtime [auto]
+[INFO]    io.swagger.core.v3:swagger-annotations-jakarta:jar:2.2.38:compile -- module io.swagger.v3.oas.annotations [auto]
+[INFO]    org.springframework.ai:spring-ai-retry:jar:1.1.8:compile -- module spring.ai.retry (auto)
+[INFO]    org.springframework.retry:spring-retry:jar:2.0.13:compile -- module spring.retry [auto]
+[INFO]    org.springframework:spring-webflux:jar:6.2.19:compile -- module spring.webflux [auto]
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-model-chat-client:jar:1.1.8:compile -- module spring.ai.autoconfigure.model.chat.client (auto)
+[INFO]    org.springframework.ai:spring-ai-client-chat:jar:1.1.8:compile -- module spring.ai.client.chat (auto)
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-model-chat-memory:jar:1.1.8:compile -- module spring.ai.autoconfigure.model.chat.memory (auto)
+[INFO]    org.springframework.ai:spring-ai-starter-vector-store-pgvector:jar:1.1.8:compile -- module spring.ai.starter.vector.store.pgvector (auto)
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-vector-store-pgvector:jar:1.1.8:compile -- module spring.ai.autoconfigure.vector.store.pgvector (auto)
+[INFO]    org.springframework.ai:spring-ai-autoconfigure-vector-store-observation:jar:1.1.8:compile -- module spring.ai.autoconfigure.vector.store.observation (auto)
+[INFO]    org.springframework.ai:spring-ai-vector-store:jar:1.1.8:compile -- module spring.ai.vector.store (auto)
+[INFO]    org.springframework.ai:spring-ai-pgvector-store:jar:1.1.8:compile -- module spring.ai.pgvector.store (auto)
+[INFO]    com.pgvector:pgvector:jar:0.1.6:compile -- module pgvector (auto)
+[INFO]    org.postgresql:postgresql:jar:42.7.11:compile -- module org.postgresql.jdbc [auto]
+[INFO]    org.projectlombok:lombok:jar:1.18.46:compile -- module lombok
+[INFO]    org.springframework.boot:spring-boot-starter-test:jar:3.5.16:test -- module spring.boot.starter.test [auto]
+[INFO]    org.springframework.boot:spring-boot-test:jar:3.5.16:test -- module spring.boot.test [auto]
+[INFO]    org.springframework.boot:spring-boot-test-autoconfigure:jar:3.5.16:test -- module spring.boot.test.autoconfigure [auto]
+[INFO]    com.jayway.jsonpath:json-path:jar:2.9.0:test -- module json.path [auto]
+[INFO]    jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:compile -- module jakarta.xml.bind
+[INFO]    jakarta.activation:jakarta.activation-api:jar:2.1.4:compile -- module jakarta.activation
+[INFO]    net.minidev:json-smart:jar:2.5.2:test -- module json.smart (auto)
+[INFO]    net.minidev:accessors-smart:jar:2.5.2:test -- module accessors.smart (auto)
+[INFO]    org.assertj:assertj-core:jar:3.27.7:test -- module org.assertj.core
+[INFO]    net.bytebuddy:byte-buddy:jar:1.17.8:test -- module net.bytebuddy
+[INFO]    org.awaitility:awaitility:jar:4.2.2:test -- module awaitility (auto)
+[INFO]    org.hamcrest:hamcrest:jar:3.0:test -- module org.hamcrest [auto]
+[INFO]    org.junit.jupiter:junit-jupiter:jar:5.12.2:test -- module org.junit.jupiter
+[INFO]    org.junit.jupiter:junit-jupiter-api:jar:5.12.2:test -- module org.junit.jupiter.api
+[INFO]    org.opentest4j:opentest4j:jar:1.3.0:test -- module org.opentest4j
+[INFO]    org.junit.platform:junit-platform-commons:jar:1.12.2:test -- module org.junit.platform.commons
+[INFO]    org.apiguardian:apiguardian-api:jar:1.1.2:test -- module org.apiguardian.api
+[INFO]    org.junit.jupiter:junit-jupiter-params:jar:5.12.2:test -- module org.junit.jupiter.params
+[INFO]    org.junit.jupiter:junit-jupiter-engine:jar:5.12.2:test -- module org.junit.jupiter.engine
+[INFO]    org.junit.platform:junit-platform-engine:jar:1.12.2:test -- module org.junit.platform.engine
+[INFO]    org.mockito:mockito-core:jar:5.17.0:test -- module org.mockito
+[INFO]    net.bytebuddy:byte-buddy-agent:jar:1.17.8:test -- module net.bytebuddy.agent
+[INFO]    org.objenesis:objenesis:jar:3.3:test -- module org.objenesis [auto]
+[INFO]    org.mockito:mockito-junit-jupiter:jar:5.17.0:test -- module org.mockito.junit.jupiter
+[INFO]    org.skyscreamer:jsonassert:jar:1.5.3:test -- module jsonassert (auto)
+[INFO]    com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test -- module android.json (auto)
+[INFO]    org.springframework:spring-core:jar:6.2.19:compile -- module spring.core [auto]
+[INFO]    org.springframework:spring-jcl:jar:6.2.19:compile -- module spring.jcl [auto]
+[INFO]    org.springframework:spring-test:jar:6.2.19:test -- module spring.test [auto]
+[INFO]    org.xmlunit:xmlunit-core:jar:2.10.4:test -- module org.xmlunit [auto]
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for D56 1.0-SNAPSHOT:
+[INFO] 
+[INFO] D56 ................................................ SUCCESS [  1.917 s]
+[INFO] D56_MIOLMS ......................................... SUCCESS [  4.026 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.725 s
+[INFO] Finished at: 2026-12-09T10:34:46+08:00
+[INFO] ------------------------------------------------------------------------

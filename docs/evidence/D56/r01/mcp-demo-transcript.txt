@@ -1,0 +1,170 @@
+# D56 真链路演示 transcript（Stdio，两 OS 进程，零网络端口）
+
+生成时间：2026-12-09（本地）
+判据来源：任务书 §2 DoD-1、§9.2、§11 交付物 `mcp-demo-transcript.txt`、KP90
+取证方式：真实 `java` 子进程 + 真实 JSON-RPC 帧原文，未做任何文本修饰
+禁伪造声明：本件全部行均来自进程输出原文；`...` 省略号仅用于本文件展示宽度截断，
+完整原文另存 `docs\temp_docs\D56\probe-frames.txt`（2494 B）与 `probe-clean-stderr.txt`（215 B）。
+
+---
+
+## 1 取法与口径
+
+两条独立取证通道，互为交叉印证：
+
+1. **手工探针**：父进程 = PowerShell（PID 24928），子进程 = `java … McpLocalServerMain`（PID 23808）。
+   父进程逐帧写子进程 stdin、逐帧读 stdout，**不加载 Spring、不走任何 HTTP**。
+2. **surefire 用例**：父进程 = Maven fork 的测试 JVM（PID 17216），子进程 = `java …`（PID 29556）。
+   执行体 `McpLocalSubprocessIntegrationTest`，双 PID 由 `DoD-1c` 用例断言不等。
+
+PID 的**三源一致性**（本代最强的真实性证据）：
+
+| 来源 | 值 | 说明 |
+|---|---|---|
+| OS 层 `Process.Id` | 23808 | PowerShell 侧拿到的子进程句柄 |
+| 子进程 stderr 诊断 | `pid=23808` | 由 `McpLocalServerMain` 自己打印 |
+| 协议层 payload | `"runtime":{"pid":23808}` | 由工具 handler 在子进程内 `ProcessHandle.current()` 产生 |
+
+三者同为 23808 且与父进程 24928 不等，说明：确实存在第二个 OS 进程，
+且该进程真的在执行 handler 逻辑——**单 JVM 内 direct 调用不可能同时满足这三条**。
+
+---
+
+## 2 启动命令原文
+
+```powershell
+# Shell: PowerShell 7（父进程 PID 24928）
+$java = 'D:\SoftwareInstall\JDK\JDK21\bin\java.exe'
+$cp   = (Get-Content docs\temp_docs\D56\d56-run-cp.txt -Raw).Trim() +
+        ';E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\target\classes'
+# 子进程（PID 23808）：三个编码参数缺一不可，见 §5
+& $java '-Dfile.encoding=UTF-8' '-Dstdout.encoding=UTF-8' '-Dstderr.encoding=UTF-8' `
+        '-Dd56.mcp.enabled=true' '-Dd56.mcp.transport=stdio' -cp $cp `
+        com.zl.d56.mcp.McpLocalServerMain
+```
+
+classpath 长度实测 27942 字符（`d56-run-cp.txt` 27927 B + classes 段），
+逼近 Windows `CreateProcess` 命令行 32767 上限，已登记为已知边界（见 §6）。
+
+---
+
+## 3 六帧原始往返（stdout 全文，未改写）
+
+### 帧 1 — initialize
+
+```
+REQ> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"probe","version":"1.0"}}}
+RES< {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":true}},"serverInfo":{"name":"d56-local-server","version":"1.0.0"}}}
+```
+
+要点：协商回值 `2024-11-05`，而 jar 内常量 `LATEST_PROTOCOL_VERSION=2025-11-25`——
+两者不同源，**文档不得把 LATEST 当运行时事实**（偏差 D151）。
+`capabilities` 仅 `logging` 与 `tools`，`tools.listChanged=true` 来自
+`ServerCapabilities.builder().tools(true)`（偏差 D153）。
+
+### 帧 2 — initialized 通知
+
+```
+REQ> {"jsonrpc":"2.0","method":"notifications/initialized"}
+RES< （无响应帧——notification 按 JSON-RPC 约定不得有响应，本探针因此不等待）
+```
+
+### 帧 3 — tools/list
+
+```
+RES< {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"one_line_runtime_status","description":"返回本进程运行时快照（JVM/进程/服务器元信息，或数据库只读探测结果）。纯只读：不建表、不写表、不写文件、不发外部 HTTP、不改缓存。","inputSchema":{"type":"object","properties":{"scope":{"type":"string","enum":["app","db"]}, …
+```
+
+要点：工具数恰为 **1**（§4 冻结）；名称逐字 `one_line_runtime_status`，
+**不带代际前缀**；中文描述经管道后无乱码（编码硬令验收面）。
+
+### 帧 4 — tools/call（scope=app，正常路径）
+
+```
+RES< {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"tool\":\"one_line_runtime_status\",\"scope\":\"app\",\"readOnly\":true,\"sideEffectFree\":true,\"transport\":\"stdio\",\"generatedAt\":\"2026-12-09T03:16:30.451412500Z\",\"runtime\":{\"pid\":23808,\"javaVersion\":\"21.0.7\",\"jvmName\":\"Java HotSpot(TM) 64-Bit Server VM\",\"osName\":\"Windows 11\",\"uptimeMs\":368}}"}],"isError":false}}
+```
+
+要点：`transport=stdio` 由子进程自报；`pid=23808` 即 §1 的协议层来源；`isError=false`。
+
+### 帧 5 — tools/call（未知工具，协议层失败）
+
+```
+RES< {"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: no_such_tool"}}
+```
+
+要点（两处实测纠偏）：
+
+- `code=-32602` 即 **INVALID_PARAMS**，不是任务书 §8.4 表格写的 METHOD_NOT_FOUND(-32601) → 偏差 D161。
+- `message` 恒为固定串 `Unknown tool: invalid_tool_name`，**不回填请求名**；
+  回填发生在 `data` 字段（`Tool not found: no_such_tool`）→ 对偏差 D150 的精确化：
+  "不回填"仅指 message，data 里是有的。因此 §9.2 的禁令只适用于断言 message，
+  若改断 data 反而可以钉住请求名。本代按任务书只断 message，未擅自扩面。
+
+### 帧 6 — tools/call（枚举越界，业务层失败）
+
+```
+RES< {"jsonrpc":"2.0","id":5,"result":{"content":[{"type":"text","text":"{\"error\":\"invalid-arguments\",\"violationCount\":1,\"detail\":[\"/scope: 枚举 [\\\"app\\\", \\\"db\\\"] 中没有值\"],\"hint\":\"scope 必填且只能为 app 或 db；不接受任何未声明字段\"}"}],"isError":true}}
+```
+
+要点：方向与帧 5 相反——非法**入参**是业务层失败，走 `result + isError=true`，
+不是 JSON-RPC error。这是 T-C / T-D 两条断言方向不可互换的原始证据。
+`detail` 里的 `/scope` 是 JSON Pointer 形态，由服务端自校验（networknt 2.0.0）产出，
+证明拦截发生在**我们的 handler 内**而非 SDK——SDK 自己不校验 inputSchema（偏差 D149）。
+
+---
+
+## 4 子进程 stderr 全文（诊断只走 stderr）
+
+```
+[d56-mcp] channel guard bound, detached appenders=[console]
+[d56-mcp] server started transport=stdio tools=1 pid=23808
+[d56-mcp] main thread holding; pid=23808 tool=one_line_runtime_status args=0 timeoutMs=20000
+```
+
+第 1 行是本代新增的信道守卫输出：`detached appenders=[console]` 说明
+logback 默认 root 上原本挂着名为 `console` 的 ConsoleAppender（target=System.out），
+守卫把它摘掉并改绑 stderr。**这一行本身就是"污染源存在且已被摘除"的直接证据。**
+
+---
+
+## 5 信道纯净性对照（修复前 / 修复后）
+
+| 阶段 | stdout 总行 | 非帧脏行 | 结果 |
+|---|---|---|---|
+| 修复前（r1） | 33 | **31** | Client `initialize` 12 s 超时，L2 五个用例全 error |
+| 修复后（本件） | 2 | **0** | 六帧完整往返，L2 全绿 |
+
+修复前的脏行样本（原文，见 `docs\temp_docs\D56\probe-stdout.txt`）：
+
+```
+2026-12-09 10:31:07.412 [main] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request: …
+```
+
+根因不是我们的 `System.out`（本包 main 侧零 System.out，已被
+`McpJsonMapperEntryGuardTest` 静态钉住），而是：`McpLocalServerMain` 是**纯 main、零 Spring**
+的进程入口，因此不会装载 `logback-spring.xml`，logback 回落到内置默认配置——
+默认 root 挂 `ConsoleAppender(target=System.out)`，日志直接写进协议信道。
+
+两条已验证做不通、禁重复尝试的修法：
+
+- `-Dlogback.configurationFile=classpath:logback-mcp-stdio.xml` → **实测静默无效**
+  （stdout 仍 31 脏行/33 总行）。该形态下 classpath: 前缀不被 logback 识别为资源。
+  自建的那份 xml 已删除——留着一个"看似生效实则不生效"的配置，
+  正是 D55 D135 记载的虚假指向形态。
+- `ConsoleAppender.Target.SystemErr` → 编译失败，logback 1.5.34 无该枚举；
+  正确入口是 `setTarget(String)`（`ConsoleTarget` 枚举在 `joran.spi` 包，只服务 XML 解析）。
+
+---
+
+## 6 已知边界（如实登记，不记为通过）
+
+1. **EOF 后子进程不自行退出**：手工探针关闭 stdin 后，`McpLocalServerMain` 主线程仍
+   `LockSupport.park()`，进程留存需外部终止（本探针以 `Stop-Process` 收尾）。
+   真实 Client 走 `closeGracefully()` 路径时子进程随管道关闭而终止，
+   该路径已由 `McpServerShutdownTest` 的 T-E 用例覆盖（含 OS 层 `ProcessHandle` 复核）。
+2. **stderr 完整读取依赖进程退出**：子进程 park 期间流不关闭，`ReadToEnd()` 会阻塞；
+   本件是先取帧、再终止进程、后收 stderr 得到的 215 字符。
+3. **classpath 逼近上限**：27942 字符，距 Windows 32767 约 4.8 k 余量；
+   依赖若继续增长需改走 `@argfile` 或 pathing jar。
+4. 本件所有数值为一次真实运行采样，非多次取优；重跑 PID/时间戳必然变化，
+   帧结构与断言值不变。

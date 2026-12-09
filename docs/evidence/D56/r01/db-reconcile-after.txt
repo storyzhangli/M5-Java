@@ -1,0 +1,24 @@
+# D56 KP92 双库对账快照 - after
+# 采集时间(本地): 2026-12-09 11:13:46
+# 采集方式: java 单文件源码启动模式 + runtime classpath(docs\temp_docs\D56\d56-run-cp.txt)
+# 连接参数唯一来源: application.yml 占位符冒号后默认值; PG 口令取环境变量 PG_VECTOR_PASSWORD
+# 零 DDL / 零 DML: 仅 SELECT 与元数据查询
+
+== MySQL 侧 ==
+  product=MySQL 9.7.0-commercial
+  user=root@localhost catalog=ai_db
+  one_ticket_draft COUNT(*)=3 MAX(id)=402
+  one_ticket_approval_audit COUNT(*)=25 MAX(id)=480
+  表总数(跨 catalog, 尺①)=93
+  表总数(TABLE_CAT=ai_db, 尺②)=54
+  表总数(information_schema 直查, 尺③)=54
+  前缀族分布(尺②)={d39=1, d40=3, d41=5, d42=5, d43=5, d44=5, one_=6, other=24}
+== PostgreSQL 侧 ==
+  PG_VECTOR_PASSWORD 已设置=true
+  product=PostgreSQL 18.7 (Debian 18.7-1.pgdg12+2)
+  public BASE TABLE 数(尺②)=41
+  public 表数(元数据尺①)=41
+  extensions=[hstore, plpgsql, uuid-ossp, vector]
+  d56_vector_store EXISTS, COUNT(*)=0
+  one_d56_vector_store NOT-EXISTS/不可查: PSQLException
+== 探针结束（零写入） ==

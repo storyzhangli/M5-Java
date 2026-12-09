@@ -1,0 +1,244 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< org.ai.m4.qw:D56_MIOLMS >-----------------------
+[INFO] Building D56_MIOLMS 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D56_MIOLMS ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D56_MIOLMS ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 27 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D56_MIOLMS ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D56_MIOLMS ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D56_MIOLMS ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/test/java/com/zl/d56/mcp/McpLocalSubprocessIntegrationTest.java: E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\src\test\java\com\zl\d56\mcp\McpLocalSubprocessIntegrationTest.java uses or overrides a deprecated API.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/test/java/com/zl/d56/mcp/McpLocalSubprocessIntegrationTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D56_MIOLMS ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d56.mcp.McpConfigNamespaceGuardTest
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.138 s <<< FAILURE! -- in com.zl.d56.mcp.McpConfigNamespaceGuardTest
+[ERROR] com.zl.d56.mcp.McpConfigNamespaceGuardTest.keysAndDefaultsMatchCode -- Time elapsed: 0.020 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: ע��ǰ׺���λ�ֽ���Ǽ�ֵ����������ͬ ==> expected: <app.mcp> but was: <>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d56.mcp.McpConfigNamespaceGuardTest.keysAndDefaultsMatchCode(McpConfigNamespaceGuardTest.java:160)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.zl.d56.mcp.McpJsonMapperEntryGuardTest
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.097 s <<< FAILURE! -- in com.zl.d56.mcp.McpJsonMapperEntryGuardTest
+[ERROR] com.zl.d56.mcp.McpJsonMapperEntryGuardTest.legacyJsonPackageNeverAppears -- Time elapsed: 0.023 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: ����Ч�澯��ȫ��Դ���� jackson2 ��û���ֹ���˵��ɨ�豾��û�̵����� ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zl.d56.mcp.McpJsonMapperEntryGuardTest.legacyJsonPackageNeverAppears(McpJsonMapperEntryGuardTest.java:93)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.zl.d56.mcp.McpLocalSubprocessIntegrationTest
+11:05:20.320 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+11:05:20.406 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+11:05:22.378 [pool-2-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+[d56-transcript] parentPid=29436 childPid=720 twoDistinctOsProcesses=true protocolVersion=2024-11-05 serverInfo=d56-local-server@1.0.0 isError=false
+[d56-transcript] tools/call(one_line_runtime_status,{"scope":"app"}) -> {"tool":"one_line_runtime_status","scope":"app","readOnly":true,"sideEffectFree":true,"transport":"stdio","generatedAt":"2026-12-09T03:05:22.503784400Z","runtime":{"pid":720,"javaVersion":"21.0.7","jvmName":"Java HotSpot(TM) 64-Bit Server VM","osName":"Windows 11","uptimeMs":620}}
+11:05:22.620 [pool-2-thread-1] ERROR io.modelcontextprotocol.spec.McpClientSession -- Error handling request: JSONRPCError[code=-32602, message=Unknown tool: invalid_tool_name, data=Tool not found: no_such_tool_xyz]
+11:05:22.781 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.073 s -- in com.zl.d56.mcp.McpLocalSubprocessIntegrationTest
+[INFO] Running com.zl.d56.mcp.McpServerShutdownTest
+11:05:22.796 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+11:05:22.869 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+11:05:24.116 [pool-11-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+11:05:24.885 [pool-11-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=29136
+11:05:24.893 [pool-11-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=29136 tool=one_line_runtime_status args=0 timeoutMs=20000
+11:05:24.937 [pool-9-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+11:05:25.121 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+11:05:25.121 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+11:05:25.121 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+11:05:25.123 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+11:05:25.130 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+11:05:25.197 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@1b2fbbb1[Not completed, task = reactor.core.scheduler.SchedulerTask@625962bc] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@793138bd[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@1b2fbbb1[Not completed, task = reactor.core.scheduler.SchedulerTask@625962bc] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@793138bd[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+11:05:25.228 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+11:05:25.251 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+11:05:27.124 [pool-12-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+11:05:27.331 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.566 s -- in com.zl.d56.mcp.McpServerShutdownTest
+[INFO] Running com.zl.d56.mcp.McpToolCallResultTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in com.zl.d56.mcp.McpToolCallResultTest
+[INFO] Running com.zl.d56.mcp.McpToolDefinitionTest
+11:05:27.440 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[d56-mcp] server started transport=stdio tools=1 pid=29436
+[d56-mcp] server closed gracefully
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.zl.d56.mcp.McpToolDefinitionTest
+[INFO] Running com.zl.d56.mcp.McpToolSideEffectGuardTest
+11:05:27.780 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+11:05:27.830 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+11:05:28.970 [pool-19-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+11:05:29.695 [pool-19-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=16608
+11:05:29.700 [pool-19-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=16608 tool=one_line_runtime_status args=0 timeoutMs=20000
+11:05:29.744 [pool-17-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+11:05:30.168 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+11:05:30.408 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+11:05:30.452 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+11:05:31.499 [pool-22-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+11:05:32.233 [pool-22-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=4208
+11:05:32.239 [pool-22-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=4208 tool=one_line_runtime_status args=0 timeoutMs=20000
+11:05:32.282 [pool-20-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+11:05:32.467 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.981 s -- in com.zl.d56.mcp.McpToolSideEffectGuardTest
+[INFO] Running com.zl.d56.mcp.McpTransportExposureGuardTest
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.449 s <<< FAILURE! -- in com.zl.d56.mcp.McpTransportExposureGuardTest
+[ERROR] com.zl.d56.mcp.McpTransportExposureGuardTest.noListeningPrimitiveInSource -- Time elapsed: 0.033 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+���� mcp Դ����ּ���/servlet/���߳�ԭ�Υ DoD-4 ��˿�:
+McpLocalServerMain.java:70 // ��ס���̣߳����� new Thread�������˿ڡ�������ʱ����
+McpToolSideEffectGuardTest.java:145 "ObjectOutputStream", "ServerSocket", "HttpServlet", "JdbcTemplate", "SqlSession",
+McpTransportExposureGuardTest.java:42 /** ���̣߳��������߳��� {@code LockSupport.park()} ���𣬽����� new Thread�� */
+McpTransportExposureGuardTest.java:73 @DisplayName("T-F ���� mcp Դ�������ԭ�� / �� servlet �� / ���� new Thread") ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zl.d56.mcp.McpTransportExposureGuardTest.noListeningPrimitiveInSource(McpTransportExposureGuardTest.java:94)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.zl.d56.mcp.TestClassNamingGuardTest
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.046 s <<< FAILURE! -- in com.zl.d56.mcp.TestClassNamingGuardTest
+[ERROR] com.zl.d56.mcp.TestClassNamingGuardTest.noForeignGenerationTestTreeLeaksIn -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: TestClassNamingGuardTest.java Я�� d55 ���������������������� ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at com.zl.d56.mcp.TestClassNamingGuardTest.noForeignGenerationTestTreeLeaksIn(TestClassNamingGuardTest.java:143)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   McpConfigNamespaceGuardTest.keysAndDefaultsMatchCode:160 ע��ǰ׺���λ�ֽ���Ǽ�ֵ����������ͬ ==> expected: <app.mcp> but was: <>
+[ERROR]   McpJsonMapperEntryGuardTest.legacyJsonPackageNeverAppears:93 ����Ч�澯��ȫ��Դ���� jackson2 ��û���ֹ���˵��ɨ�豾��û�̵����� ==> expected: <true> but was: <false>
+[ERROR]   McpTransportExposureGuardTest.noListeningPrimitiveInSource:94 ���� mcp Դ����ּ���/servlet/���߳�ԭ�Υ DoD-4 ��˿�:
+McpLocalServerMain.java:70 // ��ס���̣߳����� new Thread�������˿ڡ�������ʱ����
+McpToolSideEffectGuardTest.java:145 "ObjectOutputStream", "ServerSocket", "HttpServlet", "JdbcTemplate", "SqlSession",
+McpTransportExposureGuardTest.java:42 /** ���̣߳��������߳��� {@code LockSupport.park()} ���𣬽����� new Thread�� */
+McpTransportExposureGuardTest.java:73 @DisplayName("T-F ���� mcp Դ�������ԭ�� / �� servlet �� / ���� new Thread") ==> expected: <true> but was: <false>
+[ERROR]   TestClassNamingGuardTest.noForeignGenerationTestTreeLeaksIn:143 TestClassNamingGuardTest.java Я�� d55 ���������������������� ==> expected: <false> but was: <true>
+[INFO] 
+[ERROR] Tests run: 38, Failures: 4, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.582 s
+[INFO] Finished at: 2026-12-09T11:05:33+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D56_MIOLMS: There are test failures.
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

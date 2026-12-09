@@ -49,6 +49,38 @@ mybatis-plus:
 # D01 应用自定义开关（与 spring.ai.* 官方前缀分离）
 # --------------------------------------------------------------------------
 app:
+  # ==================================================================
+  # D56 本地 MCP 最小链路（MCP Java SDK 直连，Stdio 传输，零网络端口）。
+  #
+  # 命名空间纪律（任务书 §7 键位分界 / KP85）：
+  # - 本段挂在既有顶级 app: 之下，与 app.ai、app.pgvector 同层，是本代唯一新增命名空间；
+  # - 任务书 §7 示例给的是"新起顶级 app: + 其下 mcp:"两段写法，而本仓顶级 app: 必须保持唯一，
+  #   故实际落盘把示例降级为既有 app: 的子键插入。若另起一个顶级 app:，YAML 重复键会使
+  #   整个 app 命名空间被后一段覆盖——正是下方 L293-301 事故注释记载的崩法（只增子键、不改父键行）；
+  # - 禁占用 starter 专用命名空间（spring 前缀下的 ai.mcp 分支）：那套键归 Spring AI MCP starter 自动装配，本代未引 starter
+  #   （离线仓 14 个 MCP 装配层构件 0/14），写了既不生效，又制造"已配 MCP"的假象。
+  #
+  # 键位语义（本代自研键，非 starter 键位，不可与官方 starter 侧 server 系键互换）：
+  mcp:
+    # 三重阻塞开关之一：默认关。测试与演示显式打开；主应用启动不因此段改变行为。
+    enabled: ${D56_MCP_ENABLED:false}
+    # 本代仅允许 stdio；取其它值由 McpLocalConfigurationValidator 启动即 fail-fast。
+    transport: ${D56_MCP_TRANSPORT:stdio}
+    server:
+      name: ${D56_MCP_SERVER_NAME:d56-local-server}
+      version: ${D56_MCP_SERVER_VERSION:1.0.0}
+      instructions: ${D56_MCP_INSTRUCTIONS:}
+      # 20000ms 沿用官方 1.1 文档 request-timeout 默认值；只约束本代自研键。
+      request-timeout-ms: ${D56_MCP_TIMEOUT_MS:20000}
+      # D150 实测：本开关开/关对未知工具行为无差异（SDK 话术为固定串），故默认 false 且不作行为断言。
+      strict-tool-name-validation: ${D56_MCP_STRICT:false}
+    client:
+      # manual=仅由演示/测试显式起子进程；本代禁自动拉起，避免主应用启动即派生进程。
+      launch: ${D56_MCP_CLIENT_LAUNCH:manual}
+      # 空=回落 ProcessHandle.current() 所在 JVM（见 McpLocalClient#currentJavaExecutable）。
+      java-executable: ${D56_MCP_JAVA:}
+      command: ${D56_MCP_SERVER_COMMAND:}
+      args: ${D56_MCP_SERVER_ARGS:}
   ai:
     # 运行模式，由环境变量 AI_MODE 控制：mock（默认，离线确定性返回、零外网请求）| deepseek（真实调用）。
     mode: ${AI_MODE:mock}

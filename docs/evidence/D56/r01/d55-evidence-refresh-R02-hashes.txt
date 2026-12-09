@@ -1,0 +1,16 @@
+# D55 前代证据件被跨代回归重刷的留痕（回滚前采集）
+# 采集：2026-12-09 R02　原因：mvn -o -B -f D55\pom.xml -pl D55_MCP_PAVB clean test
+#
+  docs/evidence/D55/r01/audit-samples/d55-fi-arch-thrown.json  work-sha256[0:16]=52CE3D46E81E5CD9  704B
+  docs/evidence/D55/r01/audit-samples/d55-fi-timeout.json  work-sha256[0:16]=63CD9DE154B51F51  706B
+  docs/evidence/D55/r01/audit-samples/index.json  work-sha256[0:16]=B289A9A19B724E8E  210B
+  docs/evidence/D55/r01/audit-samples/tool-call-d55-offline.jsonl  work-sha256[0:16]=7A1F46F9683AEC81  500B
+  docs/evidence/D55/r01/audit-samples/tool-call-d55-timeout.jsonl  work-sha256[0:16]=AB83E6EB69E7BA58  500B
+  docs/evidence/D55/r01/concurrency-approval.json  work-sha256[0:16]=5F3922FBA4793AD9  736B
+  docs/evidence/D55/r01/concurrency-approval.md  work-sha256[0:16]=8B2E66F75A47186D  1012B
+  docs/evidence/D55/r01/e1-demo-chain.jsonl  work-sha256[0:16]=AB961D9247AC3887  9315B
+  docs/evidence/D55/r01/e2-permission.jsonl  work-sha256[0:16]=714995C6B1371759  14403B
+  docs/evidence/D55/r01/e4-approval-chain.jsonl  work-sha256[0:16]=523F6F9F4857C19B  35092B
+  docs/evidence/D55/r01/e5-idempotency.jsonl  work-sha256[0:16]=A8AEA268989D2A34  6155B
+  docs/evidence/D55/r01/kp33-audit-failure-injection.md  work-sha256[0:16]=A247451D869210A1  1687B
+  docs/evidence/D55/r01/verify/c04-schema-equality.json  work-sha256[0:16]=D7DCDF91D1328F21  233B

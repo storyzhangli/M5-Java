@@ -1,0 +1,59 @@
+# D56 surefire 汇总（KP96）
+
+生成时间(本地): 2026-12-09 11:18:13
+命令原文: mvn -o -B -f D56\pom.xml -pl D56_MIOLMS clean test
+日志留痕: docs\evidence\D56\r01\mvn-full-regression.txt
+统计口径: Tests 数取自 surefire 每类行与总计行；两者必须可加，见文末校验。
+
+## 三数（总计行原文）
+
+```
+[INFO] Tests run: 38, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+## 逐类明细
+
+| 测试类 | 分层 | Tests | Fail | Err | Skip | 耗时 |
+|---|---|---:|---:|---:|---:|---|
+| com.zl.d56.mcp.McpConfigNamespaceGuardTest | L3 | 4 | 0 | 0 | 0 | 0.129 s |
+| com.zl.d56.mcp.McpJsonMapperEntryGuardTest | L3 | 4 | 0 | 0 | 0 | 0.405 s |
+| com.zl.d56.mcp.McpLocalSubprocessIntegrationTest | L2 | 6 | 0 | 0 | 0 | 2.502 s |
+| com.zl.d56.mcp.McpServerShutdownTest | L2 | 2 | 0 | 0 | 0 | 4.122 s |
+| com.zl.d56.mcp.McpToolCallResultTest | L1 | 5 | 0 | 0 | 0 | 0.077 s |
+| com.zl.d56.mcp.McpToolDefinitionTest | L1 | 4 | 0 | 0 | 0 | 0.086 s |
+| com.zl.d56.mcp.McpToolSideEffectGuardTest | L2 | 4 | 0 | 0 | 0 | 5.272 s |
+| com.zl.d56.mcp.McpTransportExposureGuardTest | L3 | 5 | 0 | 0 | 0 | 0.471 s |
+| com.zl.d56.mcp.TestClassNamingGuardTest | L3 | 4 | 0 | 0 | 0 | 0.082 s |
+
+## 可加性校验
+
+逐类 Tests 合计 = 38 ；总计行 Tests = 38 ；两者相等 = 
+True
+
+## 分层口径
+
+- L1 单元：同 JVM 内直接调用，不起子进程、不连库。
+- L2 集成：真实 java 子进程（两 OS 进程）+ 真连 MySQL / PostgreSQL。
+- L3 守卫：源码/配置静态断言 + 一次 SDK 接口面反射复核。
+- test java 共 10 件 = 9 个测试类 + 1 个支撑类 GuardSourceScanner.java（非用例，不计入 Tests run）。
+
+## 重跑序列（证明绿是稳定态，不是挑出来的一次）
+
+| 轮次 | 留痕件 | 结果 | 关键事实 |
+|---|---|---|---|
+| r1 | mvn-mcp-r1.txt | Tests 16 / F 1 / E 5 | L1 全绿；L2 因 stdout 被 logback 污染，initialize 12 s 超时 |
+| r2 | mvn-mcp-r2.txt | 编译失败 | ConsoleAppender.Target 符号不存在（logback 1.5.34 无此枚举） |
+| r3 | mvn-mcp-r3.txt | Tests 21 / F 2 | 真链路已通；剩两条断言方向需按实测纠偏（D161 / D162） |
+| r4 | mvn-mcp-r4.txt | Tests 21 / F 0 | L1 + L2 全绿 |
+| r6 | mvn-mcp-r6.txt | Tests 38 / F 4 | 新增 4 个 L3 守卫；4 处失败全是守卫自身尺问题，非实现缺陷 |
+| r8 | mvn-mcp-r8.txt | Tests 34 / F 1 | 修尺后仅剩剥离尺自测 off-by-one |
+| r9 | mvn-mcp-r9-final.txt | Tests 34 / F 0 | 假绿风险：暴露守卫只剩 1 用例（按行号切除时误删 4 个 @Test） |
+| r10 | mvn-mcp-r10-final.txt | Tests 38 / F 0 | 重建 4 个用例后全绿，用例数回到与 r6 一致的 38 |
+| 终 | mvn-full-regression.txt | Tests 38 / F 0 / E 0 / S 0 | clean test 全量，BUILD SUCCESS |
+
+## r9 的教训（保留在证据件里，不事后抹平）
+
+r9 已做到 34 枚全绿，但用例数从 38 掉到 34 的原因是**用例被误删**，不是被修复。
+若只看"全绿 + BUILD SUCCESS"就出报告，本代会把 4 个未执行的守卫判据当成已通过。
+因此本件同时保留 r6=38 与 r9=34：用例总数本身必须是被核对的量，不能是推断量。

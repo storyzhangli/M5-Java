@@ -30,7 +30,7 @@
         <dependency>
             <groupId>com.openai</groupId>
             <artifactId>openai-java</artifactId>
-            <version>${opanai.java.verison}</version>
+            <version>${openai.java.version}</version>
             <scope>compile</scope>
         </dependency>
         <!--阿里百炼 Embedding SKD =============================== -->
@@ -92,6 +92,29 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+        <!--
+            D56 H79/D147/D159：本地 MCP Server 最小实现——MCP Java SDK 直连（Stdio 传输，零网络端口）。
+            刻意不带 <version>，版本由父 pom dependencyManagement 的 mcp-sdk.version=0.18.3 统一治理；
+            只引 mcp-core + mcp-json-jackson2 两件：前者是协议/Server/Client 内核，
+            后者经 META-INF/services 注册 McpJsonMapper 与 JsonSchemaValidator 的 Jackson 实现
+            （注意其内 json.jackson 与 json.jackson2 双轨包并存，ServiceLoader 只认 jackson2 —— D148，
+              故本代一律走 McpJsonDefaults 唯一入口，禁直接 new 具体实现类）；
+            不引入 spring-ai-starter-mcp-* / spring-ai-mcp：本代早期曾以「离线仓 0/14、resolve exit=1」为由禁引，
+                该断言已被 R02 联网实测推翻（两件 starter 与 spring-ai-mcp 均可得，且由 spring-ai-bom 管理）。
+                现仍不引入，理由改列：① server-common 的 8 个 AutoConfiguration 全部 matchIfMissing=true
+                （javap -v 实测），引入即夺走装配面，违反本代键位分界承诺；② 依赖闭包扩容——
+                dependency:list 尺实测唯一 GAV 由 256 增至 265（净新增 9 件），见根 pom 同段注释；
+                ③ 本轮零版本漂移证据（build-classpath 尺 257 条 / 27927 字符）将不再成立。
+            禁新增 jakarta.servlet-api（Stdio 路线不需要，且本地无 6.1.0 —— D154）。
+        -->
+        <dependency>
+            <groupId>io.modelcontextprotocol.sdk</groupId>
+            <artifactId>mcp-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.modelcontextprotocol.sdk</groupId>
+            <artifactId>mcp-json-jackson2</artifactId>
         </dependency>
 
         <!--
@@ -195,7 +218,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+                    <argLine>-javaagent:${org.mockito:mockito-core:jar} -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8</argLine>
                     <systemPropertyVariables>
                         <spring.profiles.active>test</spring.profiles.active>
                     </systemPropertyVariables>
