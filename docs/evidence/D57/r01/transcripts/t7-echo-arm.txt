@@ -1,0 +1,5 @@
+[C→S] {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"d57-l2-raw-client","version":"0.0.1"},"protocolVersion":"2024-11-05"}}
+[S→C] {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":true}},"serverInfo":{"name":"d57-l2-echo","version":"0.0.1"}}}
+[C→S] {"jsonrpc":"2.0","method":"notifications/initialized"}
+[C→S] {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"echo_probe","arguments":{}}}
+[S→C] {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"echo:{}"}],"isError":false}}

@@ -1,0 +1,131 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.ai.m5.qw:D57_MCP_Tool_EEQ >--------------------
+[INFO] Building D57_MCP_Tool_EEQ 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ D57_MCP_Tool_EEQ ---
+[INFO] Deleting E:\AI\project\AI-Learning-one\M5-Java\D57\D57_MCP_Tool_EEQ\target
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D57_MCP_Tool_EEQ ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D57_MCP_Tool_EEQ ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 27 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D57_MCP_Tool_EEQ ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 401 source files with javac [debug parameters release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[WARNING] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/logging/CachedBodyAccessLogFilter.java:[67,55] org.springframework.web.util.ContentCachingRequestWrapper �е� ContentCachingRequestWrapper(jakarta.servlet.http.HttpServletRequest) �ѹ�ʱ, �ұ��Ϊ��ɾ��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/conversation/ConversationMemory.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/conversation/ConversationMemory.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D57_MCP_Tool_EEQ ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D57_MCP_Tool_EEQ ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/test/java/com/zl/d57/mcp/DeviceToolInProcessRoundTripTest.java: E:\AI\project\AI-Learning-one\M5-Java\D57\D57_MCP_Tool_EEQ\src\test\java\com\zl\d57\mcp\DeviceToolInProcessRoundTripTest.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/test/java/com/zl/d57/mcp/DeviceToolInProcessRoundTripTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D57_MCP_Tool_EEQ ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d57.mcp.DeviceToolAuthContextTest
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+16:09:54.750 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":46,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:54.833 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":1,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:54.897 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":27,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:54.926 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":1,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:54.952 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":2,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:54.982 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":2,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:55.024 [main] INFO com.zl.d57.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+16:09:55.027 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-44136fa355b3","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"44136fa355b3","argKeys":[],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":24,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:55.052 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"DISABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":0,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:09:55.080 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-cd7160a9d738","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"dbc93a1bbdef","argKeys":["deviceScopes","role","userId","tenantId","deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["tenantId","deviceScopes","role","userId"],"retryCount":null}
+16:09:55.094 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-auth-b6","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"dbc93a1bbdef","argKeys":["deviceSerial","userId","tenantId","role","deviceScopes"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["tenantId","deviceScopes","role","userId"],"retryCount":null}
+16:09:55.115 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-74f0c402eb8c","callerTenant":"D57E2E","effectiveScopeDigest":"8fed98a4877e","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":2,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[ERROR] Tests run: 10, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 2.759 s <<< FAILURE! -- in com.zl.d57.mcp.DeviceToolAuthContextTest
+[ERROR] com.zl.d57.mcp.DeviceToolAuthContextTest.b2OutOfScopeSerialDeniedNotEmpty -- Time elapsed: 2.356 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":"DENIED","code":"4030","message":"�豸���ڵ��÷��ɼ���"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zl.d57.mcp.DeviceToolAuthContextTest.b2OutOfScopeSerialDeniedNotEmpty(DeviceToolAuthContextTest.java:68)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d57.mcp.DeviceToolAuthContextTest.happyPathReturnsConversationProfile -- Time elapsed: 0.062 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"origin":"CONVERSATION_PROFILE","sourceType":"USER_STATED","deviceSerial":"DEV-A1","deviceModel":"MX-3000","faultCode":null,"occurrenceInfo":null,"observedSymptoms":["�쳣��"]} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zl.d57.mcp.DeviceToolAuthContextTest.happyPathReturnsConversationProfile(DeviceToolAuthContextTest.java:154)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d57.mcp.DeviceToolAuthContextTest.c2EmptyPayloadShape -- Time elapsed: 0.025 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"origin":"CONVERSATION_PROFILE","resultCount":0,"matched":false,"note":"�Ự���޸��豸��ϢͶӰ���ս����ʧ�ܣ�D5��"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zl.d57.mcp.DeviceToolAuthContextTest.c2EmptyPayloadShape(DeviceToolAuthContextTest.java:185)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d57.mcp.DeviceToolAuthContextTest.b5DisabledBehaviorIdenticalToExistingChain -- Time elapsed: 0.025 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"origin":"CONVERSATION_PROFILE","resultCount":0,"matched":false,"note":"�Ự���޸��豸��ϢͶӰ���ս����ʧ�ܣ�D5��"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zl.d57.mcp.DeviceToolAuthContextTest.b5DisabledBehaviorIdenticalToExistingChain(DeviceToolAuthContextTest.java:110)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.zl.d57.mcp.DeviceToolContractTest
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.121 s <<< FAILURE! -- in com.zl.d57.mcp.DeviceToolContractTest
+[ERROR] com.zl.d57.mcp.DeviceToolContractTest.schemaTextNeverCarriesIdentityFieldNames -- Time elapsed: 0.017 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: �����ֶγ����� MCP ����Լ�ı�����4.5 �߽�Υ����: tenantId ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at com.zl.d57.mcp.DeviceToolContractTest.schemaTextNeverCarriesIdentityFieldNames(DeviceToolContractTest.java:84)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d57.mcp.DeviceToolContractTest.descriptionIsVerbatimFromSchemaFile -- Time elapsed: 0.029 s <<< FAILURE!

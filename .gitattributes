@@ -120,3 +120,8 @@ D56/D56_MIOLMS/src/test/resources/d56-table-fixtures/** -text
 # 故点名自身 -text。同类件 .gitignore 实测 CR=45（本就 CRLF），无纯 LF 断言指向，不处置。
 # 另：D55 同类面现算 23 件、D56 余 22 件，属前代冻结面与未指面对象，本代不扩面处置。
 .gitattributes -text
+D57/pom.xml -text
+D57/D57_MCP_Tool_EEQ/pom.xml -text
+D57/D57_MCP_Tool_EEQ/src/main/resources/application.yml -text
+D57/D57_MCP_Tool_EEQ/src/main/resources/logback-spring.xml -text
+D57/D57_MCP_Tool_EEQ/src/main/resources/tools/** -text

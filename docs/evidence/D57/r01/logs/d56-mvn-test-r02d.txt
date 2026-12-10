@@ -1,0 +1,231 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< org.ai.m4.qw:D56_MIOLMS >-----------------------
+[INFO] Building D56_MIOLMS 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ D56_MIOLMS ---
+[INFO] Deleting E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\target
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D56_MIOLMS ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D56_MIOLMS ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 27 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D56_MIOLMS ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 399 source files with javac [debug parameters release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[WARNING] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/main/java/com/zl/d56/logging/CachedBodyAccessLogFilter.java:[67,55] org.springframework.web.util.ContentCachingRequestWrapper �е� ContentCachingRequestWrapper(jakarta.servlet.http.HttpServletRequest) �ѹ�ʱ, �ұ��Ϊ��ɾ��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/main/java/com/zl/d56/conversation/ConversationMemory.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/main/java/com/zl/d56/conversation/ConversationMemory.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D56_MIOLMS ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D56_MIOLMS ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/test/java/com/zl/d56/mcp/McpLocalSubprocessIntegrationTest.java: E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\src\test\java\com\zl\d56\mcp\McpLocalSubprocessIntegrationTest.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/test/java/com/zl/d56/mcp/McpLocalSubprocessIntegrationTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D56_MIOLMS ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d56.mcp.McpConfigNamespaceGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.162 s -- in com.zl.d56.mcp.McpConfigNamespaceGuardTest
+[INFO] Running com.zl.d56.mcp.McpJsonMapperEntryGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.535 s -- in com.zl.d56.mcp.McpJsonMapperEntryGuardTest
+[INFO] Running com.zl.d56.mcp.McpLocalSubprocessIntegrationTest
+18:05:03.047 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:03.170 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:05:05.627 [pool-2-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+[d56-transcript] parentPid=17884 childPid=29588 twoDistinctOsProcesses=true protocolVersion=2024-11-05 serverInfo=d56-local-server@1.0.0 isError=false
+[d56-transcript] tools/call(one_line_runtime_status,{"scope":"app"}) -> {"tool":"one_line_runtime_status","scope":"app","readOnly":true,"sideEffectFree":true,"transport":"stdio","generatedAt":"2026-12-10T10:05:05.789255Z","runtime":{"pid":29588,"javaVersion":"21.0.7","jvmName":"Java HotSpot(TM) 64-Bit Server VM","osName":"Windows 11","uptimeMs":820}}
+18:05:05.932 [pool-2-thread-1] ERROR io.modelcontextprotocol.spec.McpClientSession -- Error handling request: JSONRPCError[code=-32602, message=Unknown tool: invalid_tool_name, data=Tool not found: no_such_tool_xyz]
+18:05:06.113 [parallel-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.478 s -- in com.zl.d56.mcp.McpLocalSubprocessIntegrationTest
+[INFO] Running com.zl.d56.mcp.McpServerShutdownTest
+18:05:07.972 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:08.075 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:05:09.546 [pool-11-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+18:05:10.485 [pool-11-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=14980
+18:05:10.496 [pool-11-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=14980 tool=one_line_runtime_status args=0 timeoutMs=20000
+18:05:10.549 [pool-9-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+18:05:10.758 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+18:05:10.759 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:10.759 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+18:05:10.762 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+18:05:10.765 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:10.831 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@2e0a83f[Not completed, task = reactor.core.scheduler.SchedulerTask@5a25bcde] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@3e8f7922[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@2e0a83f[Not completed, task = reactor.core.scheduler.SchedulerTask@5a25bcde] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@3e8f7922[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+18:05:10.866 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+18:05:10.889 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:05:13.129 [pool-12-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+18:05:13.355 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+18:05:13.461 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.172 s -- in com.zl.d56.mcp.McpServerShutdownTest
+[INFO] Running com.zl.d56.mcp.McpSubprocessLeakReclaimTest
+18:05:15.000 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:15.054 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:05:17.155 [pool-15-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+18:05:17.927 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:18.003 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:05:20.252 [pool-18-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 8.590 s <<< FAILURE! -- in com.zl.d56.mcp.McpSubprocessLeakReclaimTest
+[ERROR] com.zl.d56.mcp.McpSubprocessLeakReclaimTest.closeAndReclaimOnNormalPathLeavesZeroStrays -- Time elapsed: 3.698 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: initialize ������Ӧǡ�������Ự�ӽ��̣�+1��������ļ���ʷ�¶������޻�����̸���� ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at com.zl.d56.mcp.McpSubprocessLeakReclaimTest.closeAndReclaimOnNormalPathLeavesZeroStrays(McpSubprocessLeakReclaimTest.java:57)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d56.mcp.McpSubprocessLeakReclaimTest.orphanWithoutProtocolCloseIsForceReclaimed -- Time elapsed: 3.152 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: �ӽ���Ӧ�Ѵ�WMI �����ɼ��� ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at com.zl.d56.mcp.McpSubprocessLeakReclaimTest.orphanWithoutProtocolCloseIsForceReclaimed(McpSubprocessLeakReclaimTest.java:71)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.zl.d56.mcp.McpToolCallResultTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in com.zl.d56.mcp.McpToolCallResultTest
+[INFO] Running com.zl.d56.mcp.McpToolDefinitionTest
+[d56-mcp] server started transport=stdio tools=1 pid=17884
+[d56-mcp] server closed gracefully
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.096 s -- in com.zl.d56.mcp.McpToolDefinitionTest
+[INFO] Running com.zl.d56.mcp.McpToolSideEffectGuardTest
+18:05:23.312 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:23.400 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:05:24.688 [pool-25-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+18:05:25.538 [pool-25-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=30852
+18:05:25.545 [pool-25-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=30852 tool=one_line_runtime_status args=0 timeoutMs=20000
+18:05:25.602 [pool-23-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+18:05:26.112 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+18:05:26.396 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:05:26.477 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:05:27.717 [pool-28-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+18:05:28.632 [pool-28-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=27292
+18:05:28.642 [pool-28-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=27292 tool=one_line_runtime_status args=0 timeoutMs=20000
+18:05:28.692 [pool-26-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+18:05:28.911 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.964 s -- in com.zl.d56.mcp.McpToolSideEffectGuardTest
+[INFO] Running com.zl.d56.mcp.McpTransportExposureGuardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.473 s -- in com.zl.d56.mcp.McpTransportExposureGuardTest
+[INFO] Running com.zl.d56.mcp.TestClassNamingGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.zl.d56.mcp.TestClassNamingGuardTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   McpSubprocessLeakReclaimTest.closeAndReclaimOnNormalPathLeavesZeroStrays:57 initialize ������Ӧǡ�������Ự�ӽ��̣�+1��������ļ���ʷ�¶������޻�����̸���� ==> expected: <1> but was: <0>
+[ERROR]   McpSubprocessLeakReclaimTest.orphanWithoutProtocolCloseIsForceReclaimed:71 �ӽ���Ӧ�Ѵ�WMI �����ɼ��� ==> expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 42, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:17 min
+[INFO] Finished at: 2026-12-10T18:05:30+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D56_MIOLMS: There are test failures.
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

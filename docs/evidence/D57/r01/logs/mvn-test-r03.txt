@@ -1,0 +1,144 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.ai.m5.qw:D57_MCP_Tool_EEQ >--------------------
+[INFO] Building D57_MCP_Tool_EEQ 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ D57_MCP_Tool_EEQ ---
+[INFO] Deleting E:\AI\project\AI-Learning-one\M5-Java\D57\D57_MCP_Tool_EEQ\target
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D57_MCP_Tool_EEQ ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D57_MCP_Tool_EEQ ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 27 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D57_MCP_Tool_EEQ ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 401 source files with javac [debug parameters release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[WARNING] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/logging/CachedBodyAccessLogFilter.java:[67,55] org.springframework.web.util.ContentCachingRequestWrapper �е� ContentCachingRequestWrapper(jakarta.servlet.http.HttpServletRequest) �ѹ�ʱ, �ұ��Ϊ��ɾ��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/conversation/ConversationMemory.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/conversation/ConversationMemory.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D57_MCP_Tool_EEQ ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D57_MCP_Tool_EEQ ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/test/java/com/zl/d57/mcp/DeviceToolInProcessRoundTripTest.java: E:\AI\project\AI-Learning-one\M5-Java\D57\D57_MCP_Tool_EEQ\src\test\java\com\zl\d57\mcp\DeviceToolInProcessRoundTripTest.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D57/D57_MCP_Tool_EEQ/src/test/java/com/zl/d57/mcp/DeviceToolInProcessRoundTripTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D57_MCP_Tool_EEQ ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d57.mcp.DeviceToolAuthContextTest
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+16:20:18.567 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":40,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.624 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.673 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":22,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.710 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":1,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.733 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":1,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.755 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":1,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.791 [main] INFO com.zl.d57.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+16:20:18.794 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-44136fa355b3","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"44136fa355b3","argKeys":[],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":19,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.818 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-b5-trace","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"DISABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:18.843 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-157097037122","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"dbc93a1bbdef","argKeys":["deviceScopes","deviceSerial","tenantId","userId","role"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["tenantId","deviceScopes","role","userId"],"retryCount":null}
+16:20:18.856 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-auth-b6","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"dbc93a1bbdef","argKeys":["deviceSerial","userId","tenantId","role","deviceScopes"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["tenantId","deviceScopes","role","userId"],"retryCount":null}
+16:20:18.875 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-74f0c402eb8c","callerTenant":"D57E2E","effectiveScopeDigest":"8fed98a4877e","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":1,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.365 s -- in com.zl.d57.mcp.DeviceToolAuthContextTest
+[INFO] Running com.zl.d57.mcp.DeviceToolContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.115 s -- in com.zl.d57.mcp.DeviceToolContractTest
+[INFO] Running com.zl.d57.mcp.DeviceToolDelegationPurityTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.554 s -- in com.zl.d57.mcp.DeviceToolDelegationPurityTest
+[INFO] Running com.zl.d57.mcp.DeviceToolInProcessRoundTripTest
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+16:20:19.861 [pool-2-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+16:20:19.930 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":2,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d57-mcp] server closed gracefully
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+16:20:19.991 [pool-7-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+[d57-mcp] server closed gracefully
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+16:20:20.017 [pool-9-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+[d57-mcp] server closed gracefully
+[d57-mcp] server started transport=stdio tools=1 pid=14452
+16:20:20.040 [pool-11-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+[d57-mcp] server closed gracefully
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+16:20:20.061 [pool-13-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+16:20:20.063 [boundedElastic-1] INFO com.zl.d57.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+16:20:20.064 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"44136fa355b3","argKeys":[],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":0,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d57-mcp] server closed gracefully
+16:20:20.072 [pool-15-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+16:20:20.094 [pool-17-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+16:20:20.097 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d57-mcp] server closed gracefully
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+16:20:20.116 [pool-19-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d57-l2-raw-client, title=null, version=0.0.1]
+16:20:20.122 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d57-mcp] server closed gracefully
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.562 s -- in com.zl.d57.mcp.DeviceToolInProcessRoundTripTest
+[INFO] Running com.zl.d57.mcp.DeviceToolNegativePathTest
+16:20:20.151 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"BACKEND_FAIL","errorCode":"5000","durationMs":3,"resultBytes":81,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":2,"ignoredIdentityKeys":null,"retryCount":1}
+16:20:20.167 [main] INFO com.zl.d57.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+16:20:20.177 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"40a65e178c0f","argKeys":["deviceSerial"],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":0,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:20.189 [main] INFO com.zl.d57.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+16:20:20.192 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"56e6ec268f2e","argKeys":["foo","deviceSerial"],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":0,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:20.207 [main] INFO com.zl.d57.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+16:20:20.209 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"2c8782de05f9","argKeys":["deviceSerial"],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":1,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:20.224 [main] INFO com.zl.d57.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+16:20:20.226 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"44136fa355b3","argKeys":[],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":0,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:20.240 [main] WARN com.zl.d57.tool.ToolExecutionService -- CHAIN_BUDGET tool=get_device_status ����ǽ���Ѻľ���chainMaxWallMs=29000��
+16:20:20.242 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-neg-timeout","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":[],"outcome":"TIMEOUT","errorCode":"5002","durationMs":0,"resultBytes":38,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:20.256 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-neg-d2","requestId":null,"toolName":"not_in_table","riskLevel":"UNKNOWN","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":null,"argsDigest":"44136fa355b3","argKeys":[],"outcome":"BACKEND_FAIL","errorCode":"5000","durationMs":0,"resultBytes":55,"resultCount":null,"dataOrigin":"UNKNOWN","dataSource":"UNKNOWN","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in com.zl.d57.mcp.DeviceToolNegativePathTest
+[INFO] Running com.zl.d57.mcp.DeviceToolSchemaSingleSourceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.zl.d57.mcp.DeviceToolSchemaSingleSourceTest
+[INFO] Running com.zl.d57.mcp.DeviceToolSideEffectGuardTest
+16:20:20.650 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d57-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-4758a32022c0","callerTenant":"D57E2E","effectiveScopeDigest":"35425995ef35","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+16:20:20.662 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.368 s -- in com.zl.d57.mcp.DeviceToolSideEffectGuardTest
+[INFO] Running com.zl.d57.mcp.DeviceToolTransportExposureGuardTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.752 s -- in com.zl.d57.mcp.DeviceToolTransportExposureGuardTest
+[INFO] Running com.zl.d57.mcp.McpToolRegistryConsistencyTest
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+[d57-mcp] server closed gracefully
+[d57-mcp] server started transport=stdio tools=2 pid=14452
+[d57-mcp] server closed gracefully
+[d57-mcp] server started transport=stdio tools=1 pid=14452
+[d57-mcp] server closed gracefully
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.zl.d57.mcp.McpToolRegistryConsistencyTest
+[INFO] Running com.zl.d57.mcp.TestClassNamingGuardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.zl.d57.mcp.TestClassNamingGuardTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  50.959 s
+[INFO] Finished at: 2026-12-10T16:20:21+08:00
+[INFO] ------------------------------------------------------------------------

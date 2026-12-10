@@ -1,0 +1,7 @@
+[C→S] {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"d57-l2-raw-client","version":"0.0.1"},"protocolVersion":"2024-11-05"}}
+[S→C] {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":true}},"serverInfo":{"name":"d57-local-server","version":"1.0.0"}}}
+[C→S] {"jsonrpc":"2.0","method":"notifications/initialized"}
+[C→S] {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+[S→C] {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"one_line_runtime_status","description":"返回本进程运行时快照（JVM/进程/服务器元信息，或数据库只读探测结果）。纯只读：不建表、不写表、不写文件、不发外部 HTTP、不改缓存。","inputSchema":{"type":"object","properties":{"scope":{"type":"string","enum":["app","db"],"description":"快照范围：app=进程与JVM运行时；db=数据源只读探测（未注入探测参数时返回 unavailable 并说明原因）"},"verbose":{"type":"boolean","description":"是否附带附加字段（进程参数名、classpath 条目数等非敏感派生量）"}},"required":["scope"],"additionalProperties":false}}]}}
+[C→S] {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_device_status","arguments":{"deviceSerial":"DEV-A1"}}}
+[S→C] {"jsonrpc":"2.0","id":3,"error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: get_device_status"}}

@@ -95,8 +95,8 @@ D144 复核：D55 真实 logback 件位于 `D55\D55_MCP_PAVB\src\main\resources\
 | `evidence/D56/r01/surefire-summary.txt` | 3185 | 59 | LF | 无 | 是 | 98 |
 | `evidence/D56/r01/db-reconcile-before.txt` | 1108 | 24 | LF | 无 | 是 | 77 |
 | `evidence/D56/r01/db-reconcile-after.txt` | 1107 | 24 | LF | 无 | 是 | 77 |
-| `proj_docs/D56-本地MCP最小链路实现与运行配置.md` | 13751 | 294 | LF | 无 | 是 | 99 |
-| `proj_docs/D56-MCP本地运行与五场景实践指南.md` | 10393 | 249 | LF | 无 | 是 | 130 |
+| `proj_docs/D56/D56-本地MCP最小链路实现与运行配置.md`（D57-R02 A-60 归位） | 13751 | 294 | LF | 无 | 是 | 99 |
+| `proj_docs/D56/D56-MCP本地运行与五场景实践指南.md`（D57-R02 A-60 归位） | 10393 | 249 | LF | 无 | 是 | 130 |
 | 本件 | — | — | LF | 无 | 是 | — |
 
 代码件（8 main + 10 test，全部纯 LF 无 BOM，受 `.gitattributes` L68 `*.java text eol=lf` 覆盖）：
@@ -295,7 +295,7 @@ resolve exit=1 → 以 starter 实现本需求在本仓不可得（不是"没试
 | 增 | `com/zl/d56/mcp/` main 8 件 | 任务书 T2/T3 | 需求① |
 | 增 | `src/test/java/com/zl/d56/mcp/` 10 件 | 任务书 T5 | 需求② |
 | 增 | `docs/evidence/D56/r01/**` 22 件 + `iteration_records/` | 任务书 §11 | 需求③ |
-| 增 | `docs/proj_docs/D56-*.md` 2 件 | 任务书 §11 | 需求③ |
+| 增 | `docs/proj_docs/D56/D56-*.md` 2 件（D57-R02 A-60 归位入子目录） | 任务书 §11 | 需求③ |
 | 增 | `docs/temp_docs/D56/**`（探针件、原始帧、classpath） | 留痕 | 既有惯例 |
 | 删 | `src/main/resources/logback-mcp-stdio.xml`（**本轮自建**，实测无效） | 自产件回收 | D165 |
 | 删 | `D56/D56_MIOLMS/docs/temp_docs/D56/d56-run-cp.txt`（路径错位产生的重复件） | 自产件回收 | 相对路径解析错位 |

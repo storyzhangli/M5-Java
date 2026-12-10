@@ -81,6 +81,18 @@ app:
       java-executable: ${D57_MCP_JAVA:}
       command: ${D57_MCP_SERVER_COMMAND:}
       args: ${D57_MCP_SERVER_ARGS:}
+    # D57「暴露设备查询 MCP Tool」键位（任务书 §7.2；键-码一致性由守卫逐条互证）：
+    # 本代最小暴露——默认关闭时 MCP 只注册 1 件工具（one_line_runtime_status），行为与 D56 完全一致；
+    # 开启需经 McpLocalServer#start 四参重载显式传入已装配的委派件（D183 装配外移；
+    # 三/四参开启态缺委派件一律拒启，不做静默降级）。
+    # env 双键等值形态（任务书 G-6 逐字）：D57_MCP_DEVICE_TOOL_* 与 D57_MCP_* 任一注入均生效
+    # （Spring relaxed 绑定不支持连字符 env 名，故显式嵌套列双形态；主形态为短键）。
+    device-tool:
+      enabled: ${D57_MCP_DEVICE_TOOL_ENABLED:${D57_MCP_DEVICE_ENABLED:false}}
+      # 演示用带外绑定通道②（§3.3）；生产形态走装配时绑定通道①（McpPrincipalBinding.of），留空即不生效。
+      bind-user-id: ${D57_MCP_DEVICE_TOOL_BIND_USER_ID:${D57_MCP_BIND_USER_ID:}}
+      bind-tenant-id: ${D57_MCP_DEVICE_TOOL_BIND_TENANT_ID:${D57_MCP_BIND_TENANT_ID:}}
+      bind-session-id: ${D57_MCP_DEVICE_TOOL_BIND_SESSION_ID:${D57_MCP_BIND_SESSION_ID:}}
   ai:
     # 运行模式，由环境变量 AI_MODE 控制：mock（默认，离线确定性返回、零外网请求）| deepseek（真实调用）。
     mode: ${AI_MODE:mock}
@@ -235,6 +247,7 @@ app:
     # 三重默认关闭：enabled 缺省 false（无 matchIfMissing，缺席=Bean 全套不装配=零差异，H1）；
     # strategy=remote 还须 remote.enabled=true（RERANK_REMOTE_ENABLED 显式注入）才算授权远程臂；
     # api-key 仅环境变量 DASHSCOPE_API_KEY（H9 零硬编码零日志零提交）。参数口径冻结于
+    # docs/evidence/D56/probe/rerank-protocol.json（H5 禁事后调整；D57 零 rerank 触点，沿承前代冻结值）。
     rag:
       rerank:
         enabled: ${RERANK_ENABLED:false}
@@ -383,6 +396,7 @@ app:
   # H2 硬契约：默认关闭（无 matchIfMissing）；关闭时 hybrid 全套 Bean 不装配、零行为差异。
   # H1 硬契约：本段为 application.yml 唯一追加改动，不触碰任何既有行；
   # 倒排只读加载 PG d57_vector_store（零 DDL 零写入），规范指纹不等即 CORPUS_DRIFT fail-fast。
+  # 参数与 docs/evidence/D56/hybrid/probe/hybrid-params.json 冻结值一一对应（H6 禁事后调参；D57 沿承）。
   # ------------------------------------------------------------------
   hybrid:
     enabled: ${HYBRID_ENABLED:false}
@@ -401,6 +415,7 @@ app:
   #     检索/会话/raw 端点与引入前逐字节一致（C05 证明）。
   # 取证矩阵经环境变量 ACCESS_ENABLED=true 启动注入（不落盘、不入 Git 修改）。
   # H9：本节零密钥；Bearer 凭据只存 MySQL one_auth_principal（SHA-256 哈希， H12 命名令），
+  #     明文仅在 docs/temp_docs/D56/auth/fixture-tokens.json 夹具（禁提交；D57 零夹具 DML，A-62 全内存）。
   # ------------------------------------------------------------------
   access:
     enabled: ${ACCESS_ENABLED:false}
@@ -421,6 +436,7 @@ app:
   # 审计面：随 app.access.enabled 门禁（AdminAuditService 同条件装配），
   #     无独立开关——disabled 开发态零审计写入（H1 零差异）。
   #     N=第 N 次调用抛一次 SIMULATED_PG_CONNECTION_LOST）。
+  # 参数冻结：docs/evidence/D56/probe/sync-params.json（fail-* 0=禁用，D57 零触点沿承）。
   # ------------------------------------------------------------------
   vector-index:
     # E2 取证形态：分批入库中途失败需小批次；默认 100=代码原默认，主 profile 零行为变化

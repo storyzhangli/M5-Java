@@ -1,0 +1,15 @@
+surefire 收工锚=run6（logs/mvn-test-r06.txt，A-65 yml 四行回补后全量复跑 BUILD SUCCESS）
+
+DeviceToolAuthContextTest                  @Test=10 surefire=10 EQ
+DeviceToolContractTest                     @Test= 6 surefire= 6 EQ
+DeviceToolDelegationPurityTest             @Test= 7 surefire= 7 EQ
+DeviceToolInProcessRoundTripTest           @Test= 8 surefire= 8 EQ
+DeviceToolNegativePathTest                 @Test= 8 surefire= 8 EQ
+DeviceToolSchemaSingleSourceTest           @Test= 5 surefire= 5 EQ
+DeviceToolSideEffectGuardTest              @Test= 4 surefire= 4 EQ
+DeviceToolTransportExposureGuardTest       @Test= 7 surefire= 7 EQ
+McpToolRegistryConsistencyTest             @Test= 6 surefire= 6 EQ
+TestClassNamingGuardTest                   @Test= 5 surefire= 5 EQ
+
+TOTAL @Test=66 surefire=66 F=0 E=0 S=0
+66/66 全绿（run5=yml 双键返工锚，run6=收工终锚）

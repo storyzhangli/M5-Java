@@ -15,7 +15,12 @@ import java.io.OutputStream;
 import java.time.Duration;
 
 /**
- * MCP Server 装配（路线 Y：SDK 直连 + Stdio 传输 + 单工具，零网络端口）。
+ * MCP Server 装配（路线 Y：SDK 直连 + Stdio 传输，零网络端口）。
+ *
+ * <p><b>代际修订（D57「暴露设备查询 MCP Tool」）</b>：D56 冻结的"单工具"在 D57 变为
+ * "一主一委"——{@code one_line_runtime_status}（自造只读）恒在，{@code get_device_status}
+ * 按 {@code app.mcp.device-tool.enabled}（默认 false）条件装配。默认关闭态下 tools 恰 1 件、
+ * 逐帧行为与 D56 恒等（KP106）；装配点仍唯一（本类），运行时判据仍取 {@code listTools()}。</p>
  *
  * <p><b>三种构造形态与本代取舍</b>：SDK 的 {@code McpServer.sync(...)} 有三个重载，分别吃
  * {@code McpServerTransportProvider}（本代唯一使用）、{@code McpStreamableServerTransportProvider}、
@@ -49,13 +54,52 @@ public final class McpLocalServer implements AutoCloseable {
     }
 
     /**
-     * 装配并启动 Stdio 形态的同步 MCP Server。
+     * 装配并启动 Stdio 形态的同步 MCP Server（D56 既有签名，行为恒等——device-tool 默认关）。
+     *
+     * <p><b>D57 接线纪律（§8.1：装配点唯一）</b>：本方法与五参重载共用同一段装配主体——
+     * "注册了几只工具"必须始终只由一处装配代码回答，开两个平行装配体会让运行时判据
+     * （{@code listTools()}）与代码判据分家。本入口没有治理面实例（纯 main 子进程/演示链路），
+     * 若此时 device-tool 开关已打开必须 fail-fast——静默只注册 1 件就是
+     * "配置显示已开启、实际未暴露"的假象（§7.2 约束①的镜像面）。</p>
      *
      * @param in  协议入站流；传 {@code null} 表示用 {@code System.in}（真实进程形态）
      * @param out 协议出站流；传 {@code null} 表示用 {@code System.out}
      */
     public static McpLocalServer start(McpLocalProperties props, InputStream in, OutputStream out) {
+        if (props.getDeviceTool().isEnabled()) {
+            throw new IllegalStateException(
+                    "app.mcp.device-tool.enabled=true 但本入口无委派件实例；"
+                            + "设备工具需宿主经四参 start 显式装配（任务书 §8.1）");
+        }
+        return start(props, in, out, (DeviceStatusMcpTool) null);
+    }
+
+    /**
+     * D57 新增装配重载：同一条装配链上按 {@code app.mcp.device-tool.enabled} 决定第二只工具。
+     *
+     * <p>开关关闭（默认）时新形参允许为 null 且<b>不装配</b>设备工具——tools 仍恰 1 件，
+     * 与 D56 行为恒等（KP106）；开关打开时 {@code deviceTool} 必给（null 即拒启），
+     * 其内部绑定的 {@code binding} 可为 null（演示无绑定形态，由既有 fail-closed 自然产出
+     * 拒绝，本代不在门面侧另写拒绝分支——DoD-1）。</p>
+     *
+     * <p><b>装配责任外移的定案（D183）</b>：本入口收<b>已装配的委派件实例</b>而非
+     * {@code ToolExecutionService}——若在本类内 {@code new DeviceStatusTool(history, extractor, ...)}，
+     * mcp 包代码区就会出现 ChatHistoryService/DeviceInformationExtractor 类型引用，
+     * 与任务书 G-2 尺（10 件代码区 0 命中数据访问类型）直接冲突。数据访问类型的组装点
+     * 因此移出 mcp 包（测试夹具 / 未来 Spring 装配位），委派决策仍零复制、判定仍在治理面。</p>
+     *
+     * <p><b>身份来源纪律</b>：身份唯一入口是委派件装配时绑定的 {@link McpPrincipalBinding}
+     * （§3.3 通道①）；本包任何位置不得调用请求属性型上下文入口（F-17/G-3），
+     * 不得采信 {@code arguments} 内的任何身份字段（剥离纪律在治理面 :391-397，零复制）。</p>
+     */
+    public static McpLocalServer start(McpLocalProperties props, InputStream in, OutputStream out,
+                                       DeviceStatusMcpTool deviceTool) {
         props.validate();
+        if (props.getDeviceTool().isEnabled() && deviceTool == null) {
+            throw new IllegalStateException(
+                    "app.mcp.device-tool.enabled=true 需要已装配的 DeviceStatusMcpTool"
+                            + "（委派既有治理面，禁降级直连）");
+        }
 
         // KP86：JSON 映射唯一入口。mcp-json-jackson2 内 json.jackson 与 json.jackson2 双轨包并存，
         // 而 META-INF/services 只注册 jackson2 —— 直接 new 旧包实现类属"能编译但走未注册路径"（D148）。
@@ -70,14 +114,21 @@ public final class McpLocalServer implements AutoCloseable {
                 new McpServerFeatures.SyncToolSpecification(tool.toolDefinition(),
                         (exchange, arguments) -> tool.handle(arguments));
 
-        McpSyncServer built = McpServer.sync(transport)
+        // D57 第二只工具：门面委派件（开关关=不装配，行为与 D56 逐帧恒等；§4.2 装配形态）。
+        McpServerFeatures.SyncToolSpecification deviceSpec = null;
+        if (props.getDeviceTool().isEnabled()) {
+            deviceSpec = new McpServerFeatures.SyncToolSpecification(deviceTool.toolDefinition(),
+                    (exchange, arguments) -> deviceTool.handle(arguments));
+        }
+
+        var builder = McpServer.sync(transport)
                 .serverInfo(props.getServer().getName(), props.getServer().getVersion())
                 .capabilities(McpSchema.ServerCapabilities.builder().tools(true).build())
                 .requestTimeout(Duration.ofMillis(props.getServer().getRequestTimeoutMs()))
                 // D150：本开关对未知工具行为无差异，取配置值仅为贯通键位，不参与任何行为断言。
                 .strictToolNameValidation(props.getServer().isStrictToolNameValidation())
-                .jsonMapper(mapper)
-                .tools(spec)
+                .jsonMapper(mapper);
+        McpSyncServer built = (deviceSpec == null ? builder.tools(spec) : builder.tools(spec, deviceSpec))
                 .build();
 
         // instructions 允许显式留空；非空才调用，避免把空串写进协议字段造成"有说明但为空"的歧义。

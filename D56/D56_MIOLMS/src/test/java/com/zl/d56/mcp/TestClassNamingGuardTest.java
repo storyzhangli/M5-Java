@@ -135,10 +135,12 @@ class TestClassNamingGuardTest {
         }
         // 口径分列（禁把"文件数"与"测试类数"混用）：
         // 9 个测试类 = 五场景 5 + L3 守卫 3 + 命名守卫 1；支撑类 1 = 共享剥离尺。
-        assertEquals(9, testClasses.size(), "本代 mcp 测试类应恰为 9 件，实际: " + testClasses);
+        // D57-R02/A-61（D172 修）：新增验证类 McpSubprocessLeakReclaimTest → 9→10 / 10→11。
+        assertEquals(10, testClasses.size(), "本代 mcp 测试类应恰为 10 件，实际: " + testClasses);
         assertEquals(List.of("GuardSourceScanner.java"), supportClasses,
                 "支撑类应仅 1 件（共享尺），多出的非 Test 件须说明用途");
-        assertEquals(10, all.size(), "包内 .java 总数 = 9 测试类 + 1 支撑类");
+        assertEquals(11, all.size(), "包内 .java 总数 = 10 测试类 + 1 支撑类");
+        assertTrue(all.contains("McpSubprocessLeakReclaimTest.java"), "D172 修复臂应在册: " + all);
         assertTrue(all.contains("McpTransportExposureGuardTest.java"), "T-F 守卫件应在册: " + all);
         assertTrue(all.contains("McpConfigNamespaceGuardTest.java"), "KP85 守卫件应在册: " + all);
         assertTrue(all.contains("McpJsonMapperEntryGuardTest.java"), "KP86 守卫件应在册: " + all);

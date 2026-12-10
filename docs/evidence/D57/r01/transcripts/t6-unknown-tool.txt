@@ -1,0 +1,5 @@
+[C→S] {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"d57-l2-raw-client","version":"0.0.1"},"protocolVersion":"2024-11-05"}}
+[S→C] {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":true}},"serverInfo":{"name":"d57-local-server","version":"1.0.0"}}}
+[C→S] {"jsonrpc":"2.0","method":"notifications/initialized"}
+[C→S] {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"not_a_real_tool","arguments":{}}}
+[S→C] {"jsonrpc":"2.0","id":2,"error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: not_a_real_tool"}}

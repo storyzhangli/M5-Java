@@ -1,0 +1,236 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< org.ai.m4.qw:D56_MIOLMS >-----------------------
+[INFO] Building D56_MIOLMS 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ D56_MIOLMS ---
+[INFO] Deleting E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\target
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D56_MIOLMS ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D56_MIOLMS ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 27 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D56_MIOLMS ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 399 source files with javac [debug parameters release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[WARNING] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/main/java/com/zl/d56/logging/CachedBodyAccessLogFilter.java:[67,55] org.springframework.web.util.ContentCachingRequestWrapper �е� ContentCachingRequestWrapper(jakarta.servlet.http.HttpServletRequest) �ѹ�ʱ, �ұ��Ϊ��ɾ��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/main/java/com/zl/d56/conversation/ConversationMemory.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/main/java/com/zl/d56/conversation/ConversationMemory.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D56_MIOLMS ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D56_MIOLMS ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/test/java/com/zl/d56/mcp/McpLocalSubprocessIntegrationTest.java: E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\src\test\java\com\zl\d56\mcp\McpLocalSubprocessIntegrationTest.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D56/D56_MIOLMS/src/test/java/com/zl/d56/mcp/McpLocalSubprocessIntegrationTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D56_MIOLMS ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d56.mcp.McpConfigNamespaceGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.174 s -- in com.zl.d56.mcp.McpConfigNamespaceGuardTest
+[INFO] Running com.zl.d56.mcp.McpJsonMapperEntryGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.576 s -- in com.zl.d56.mcp.McpJsonMapperEntryGuardTest
+[INFO] Running com.zl.d56.mcp.McpLocalSubprocessIntegrationTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.094 s <<< FAILURE! -- in com.zl.d56.mcp.McpLocalSubprocessIntegrationTest
+[ERROR] com.zl.d56.mcp.McpLocalSubprocessIntegrationTest -- Time elapsed: 0.094 s <<< ERROR!
+java.io.IOException: Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at com.zl.d56.mcp.McpLocalClient.scanStrayPids(McpLocalClient.java:97)
+	at com.zl.d56.mcp.McpLocalClient.reclaimStrays(McpLocalClient.java:72)
+	at com.zl.d56.mcp.McpLocalSubprocessIntegrationTest.startRealSubprocess(McpLocalSubprocessIntegrationTest.java:60)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: java.io.IOException: Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+		at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+		at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+		at com.zl.d56.mcp.McpLocalClient.scanStrayPids(McpLocalClient.java:97)
+		at com.zl.d56.mcp.McpLocalClient.reclaimStrays(McpLocalClient.java:72)
+		at com.zl.d56.mcp.McpLocalSubprocessIntegrationTest.stopSubprocess(McpLocalSubprocessIntegrationTest.java:71)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1116)
+		... 1 more
+	Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+		at java.base/java.lang.ProcessImpl.create(Native Method)
+		at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+		at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+		at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+		... 8 more
+Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessImpl.create(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 6 more
+
+[INFO] Running com.zl.d56.mcp.McpServerShutdownTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.071 s <<< FAILURE! -- in com.zl.d56.mcp.McpServerShutdownTest
+[ERROR] com.zl.d56.mcp.McpServerShutdownTest -- Time elapsed: 0.071 s <<< ERROR!
+java.io.IOException: Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at com.zl.d56.mcp.McpLocalClient.scanStrayPids(McpLocalClient.java:97)
+	at com.zl.d56.mcp.McpLocalClient.reclaimStrays(McpLocalClient.java:72)
+	at com.zl.d56.mcp.McpServerShutdownTest.sweepStaleChildrenBeforeClass(McpServerShutdownTest.java:44)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: java.io.IOException: Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+		at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+		at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+		at com.zl.d56.mcp.McpLocalClient.scanStrayPids(McpLocalClient.java:97)
+		at com.zl.d56.mcp.McpLocalClient.reclaimStrays(McpLocalClient.java:72)
+		at com.zl.d56.mcp.McpServerShutdownTest.sweepOrphansAfterClass(McpServerShutdownTest.java:49)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1116)
+		... 1 more
+	Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+		at java.base/java.lang.ProcessImpl.create(Native Method)
+		at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+		at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+		at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+		... 8 more
+Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessImpl.create(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 6 more
+
+[INFO] Running com.zl.d56.mcp.McpSubprocessLeakReclaimTest
+18:03:11.397 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:03:11.533 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:03:14.175 [pool-2-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+[ERROR] Tests run: 4, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 3.251 s <<< FAILURE! -- in com.zl.d56.mcp.McpSubprocessLeakReclaimTest
+[ERROR] com.zl.d56.mcp.McpSubprocessLeakReclaimTest.closeAndReclaimOnNormalPathLeavesZeroStrays -- Time elapsed: 0.041 s <<< ERROR!
+java.io.IOException: Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at com.zl.d56.mcp.McpLocalClient.scanStrayPids(McpLocalClient.java:97)
+	at com.zl.d56.mcp.McpSubprocessLeakReclaimTest.countStrays(McpSubprocessLeakReclaimTest.java:45)
+	at com.zl.d56.mcp.McpSubprocessLeakReclaimTest.closeAndReclaimOnNormalPathLeavesZeroStrays(McpSubprocessLeakReclaimTest.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessImpl.create(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 7 more
+
+[ERROR] com.zl.d56.mcp.McpSubprocessLeakReclaimTest.orphanWithoutProtocolCloseIsForceReclaimed -- Time elapsed: 3.168 s <<< ERROR!
+java.io.IOException: Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at com.zl.d56.mcp.McpLocalClient.scanStrayPids(McpLocalClient.java:97)
+	at com.zl.d56.mcp.McpSubprocessLeakReclaimTest.countStrays(McpSubprocessLeakReclaimTest.java:45)
+	at com.zl.d56.mcp.McpSubprocessLeakReclaimTest.orphanWithoutProtocolCloseIsForceReclaimed(McpSubprocessLeakReclaimTest.java:71)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessImpl.create(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 7 more
+
+[ERROR] com.zl.d56.mcp.McpSubprocessLeakReclaimTest.reclaimIsIdempotentWhenNothingMatches -- Time elapsed: 0.032 s <<< ERROR!
+java.io.IOException: Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at com.zl.d56.mcp.McpLocalClient.scanStrayPids(McpLocalClient.java:97)
+	at com.zl.d56.mcp.McpLocalClient.reclaimStrays(McpLocalClient.java:72)
+	at com.zl.d56.mcp.McpSubprocessLeakReclaimTest.reclaimIsIdempotentWhenNothingMatches(McpSubprocessLeakReclaimTest.java:83)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessImpl.create(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 7 more
+
+[INFO] Running com.zl.d56.mcp.McpToolCallResultTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.107 s -- in com.zl.d56.mcp.McpToolCallResultTest
+[INFO] Running com.zl.d56.mcp.McpToolDefinitionTest
+[d56-mcp] server started transport=stdio tools=1 pid=21876
+[d56-mcp] server closed gracefully
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.123 s -- in com.zl.d56.mcp.McpToolDefinitionTest
+[INFO] Running com.zl.d56.mcp.McpToolSideEffectGuardTest
+18:03:14.877 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:03:14.996 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:03:16.531 [pool-13-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+18:03:17.447 [pool-13-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=27508
+18:03:17.456 [pool-13-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=27508 tool=one_line_runtime_status args=0 timeoutMs=20000
+18:03:17.504 [pool-11-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+18:03:18.151 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+18:03:18.498 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+18:03:18.609 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+18:03:19.947 [pool-16-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] channel guard bound, detached appenders=[console]
+18:03:20.757 [pool-16-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] server started transport=stdio tools=1 pid=28708
+18:03:20.765 [pool-16-thread-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- STDERR Message received: [d56-mcp] main thread holding; pid=28708 tool=one_line_runtime_status args=0 timeoutMs=20000
+18:03:20.816 [pool-14-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d56-local-server, title=null, version=1.0.0] and Instructions null
+18:03:21.020 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.528 s -- in com.zl.d56.mcp.McpToolSideEffectGuardTest
+[INFO] Running com.zl.d56.mcp.McpTransportExposureGuardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.490 s -- in com.zl.d56.mcp.McpTransportExposureGuardTest
+[INFO] Running com.zl.d56.mcp.TestClassNamingGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.zl.d56.mcp.TestClassNamingGuardTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   McpLocalSubprocessIntegrationTest.startRealSubprocess:60 ? IO Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+[ERROR]   McpServerShutdownTest.sweepStaleChildrenBeforeClass:44 ? IO Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+[ERROR]   McpSubprocessLeakReclaimTest.closeAndReclaimOnNormalPathLeavesZeroStrays:53->countStrays:45 ? IO Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+[ERROR]   McpSubprocessLeakReclaimTest.orphanWithoutProtocolCloseIsForceReclaimed:71->countStrays:45 ? IO Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+[ERROR]   McpSubprocessLeakReclaimTest.reclaimIsIdempotentWhenNothingMatches:83 ? IO Cannot run program "powershell.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+[INFO] 
+[ERROR] Tests run: 36, Failures: 0, Errors: 5, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  58.591 s
+[INFO] Finished at: 2026-12-10T18:03:22+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D56_MIOLMS: 
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-one\M5-Java\D56\D56_MIOLMS\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

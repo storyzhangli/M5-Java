@@ -1,0 +1,5 @@
+[C→S] {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"d57-l2-raw-client","version":"0.0.1"},"protocolVersion":"2024-11-05"}}
+[S→C] {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":true}},"serverInfo":{"name":"d57-local-server","version":"1.0.0"}}}
+[C→S] {"jsonrpc":"2.0","method":"notifications/initialized"}
+[C→S] {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_device_status","arguments":{"deviceSerial":"DEV-A1"}}}
+[S→C] {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"origin\":\"CONVERSATION_PROFILE\",\"sourceType\":\"USER_STATED\",\"deviceSerial\":\"DEV-A1\",\"deviceModel\":\"MX-3000\",\"faultCode\":null,\"occurrenceInfo\":null,\"observedSymptoms\":[\"异常振动\"]}"}],"isError":false}}

@@ -34,6 +34,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class McpServerShutdownTest {
 
+    /**
+     * D57-R02/A-61（D172 修）：本类两个 T-E 臂在 @Timeout 中断路径下会跳过尾段收尾，
+     * 故类级前后各挂一次 OS 兜底——跑前清上轮孤儿，跑后清本类残留。
+     * T-E/T-E2 的断言语义零改动（方案 C 留代，见 McpLocalClient 代际注）。
+     */
+    @org.junit.jupiter.api.BeforeAll
+    static void sweepStaleChildrenBeforeClass() throws Exception {
+        McpLocalClient.reclaimStrays(java.time.Duration.ofSeconds(1));
+    }
+
+    @org.junit.jupiter.api.AfterAll
+    static void sweepOrphansAfterClass() throws Exception {
+        java.util.List<Long> strays = McpLocalClient.reclaimStrays(java.time.Duration.ofSeconds(3));
+        // 类级兜底若仍见残留，说明强杀也失败（权限/OS 异常）——此时才让测试树炸出证据。
+        org.junit.jupiter.api.Assertions.assertEquals(java.util.List.of(), strays,
+                "D172 兜底后仍存活的残留 pid（应为空表）");
+    }
+
     @Test
     @DisplayName("T-E 优雅关闭返回真、客户端转未初始化、子进程在 OS 层面确实退出")
     @Timeout(value = 90, unit = TimeUnit.SECONDS)

@@ -41,6 +41,9 @@ public class McpLocalProperties {
 
     private final Client client = new Client();
 
+    /** {@code app.mcp.device-tool.*}——D57 新增（代际归属：任务书 §7.2，默认关闭=最小暴露）。 */
+    private final DeviceTool deviceTool = new DeviceTool();
+
     /** {@code app.mcp.server.*}。 */
     public static class Server {
         private String name = McpLocalSpec.SERVER_NAME;
@@ -134,6 +137,53 @@ public class McpLocalProperties {
     }
 
     /**
+     * {@code app.mcp.device-tool.*}（D57 本代键位，任务书 §7.2 四条设计约束）：
+     * ①{@code enabled} 默认 false → 默认态 tools 仍 1 件（KP106 行为恒等）；
+     * ②{@code bind-*} 三键属通道②<b>演示用</b>带外绑定（§3.3），留空即不生效，
+     *   生产形态走装配时绑定（通道①，{@code McpPrincipalBinding.of}）；
+     * 三键不进入委派件构造，仅作演示通道的身份解析入参（键-码一致性由守卫互证）。
+     */
+    public static class DeviceTool {
+        /** 设备工具注册开关：默认关。开启需要装配方提供治理面实例（McpLocalServer#startWithDeviceTool）。 */
+        private boolean enabled = false;
+        private String bindUserId = "";
+        private String bindTenantId = "";
+        private String bindSessionId = "";
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+
+        public String getBindUserId() {
+            return bindUserId;
+        }
+
+        public void setBindUserId(String bindUserId) {
+            this.bindUserId = bindUserId;
+        }
+
+        public String getBindTenantId() {
+            return bindTenantId;
+        }
+
+        public void setBindTenantId(String bindTenantId) {
+            this.bindTenantId = bindTenantId;
+        }
+
+        public String getBindSessionId() {
+            return bindSessionId;
+        }
+
+        public void setBindSessionId(String bindSessionId) {
+            this.bindSessionId = bindSessionId;
+        }
+    }
+
+    /**
      * 启动期校验（fail-fast）。transport 白名单是唯一硬门禁，其它键取到非法值不炸启动。
      *
      * <p>刻意<b>不校验</b> {@code client.command} 是否存在：manual 模式下该值仅在演示时用到，
@@ -177,6 +227,15 @@ public class McpLocalProperties {
                 resolve("d57.mcp.client.command", "D57_MCP_SERVER_COMMAND", ""));
         p.getClient().setArgs(
                 resolve("d57.mcp.client.args", "D57_MCP_SERVER_ARGS", ""));
+        // D57 §7.2 四键：沿用既有 resolve 三元回落，禁新写解析器（键-码一致性守卫纳入）。
+        p.getDeviceTool().setEnabled(Boolean.parseBoolean(
+                resolve("d57.mcp.device-tool.enabled", "D57_MCP_DEVICE_ENABLED", "false")));
+        p.getDeviceTool().setBindUserId(
+                resolve("d57.mcp.device-tool.bind-user-id", "D57_MCP_BIND_USER_ID", ""));
+        p.getDeviceTool().setBindTenantId(
+                resolve("d57.mcp.device-tool.bind-tenant-id", "D57_MCP_BIND_TENANT_ID", ""));
+        p.getDeviceTool().setBindSessionId(
+                resolve("d57.mcp.device-tool.bind-session-id", "D57_MCP_BIND_SESSION_ID", ""));
         p.validate();
         return p;
     }
@@ -230,5 +289,9 @@ public class McpLocalProperties {
 
     public Client getClient() {
         return client;
+    }
+
+    public DeviceTool getDeviceTool() {
+        return deviceTool;
     }
 }

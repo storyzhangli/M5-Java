@@ -54,16 +54,21 @@ class McpLocalSubprocessIntegrationTest {
     private static final AtomicLong CHILD_PID = new AtomicLong(-1L);
 
     @BeforeAll
-    static void startRealSubprocess() {
+    static void startRealSubprocess() throws Exception {
+        // D57-R02/A-61（D172 修）：起本轮前先清上轮孤儿（mvn 中断轮次的残留在此收口，
+        // 正常轮次扫描即零命中，行为恒等）。
+        McpLocalClient.reclaimStrays(java.time.Duration.ofSeconds(1));
         client = McpLocalClient.launch(List.of(), CHILD_STDERR::add);
         initResult = client.initialize();
     }
 
     @AfterAll
-    static void stopSubprocess() {
+    static void stopSubprocess() throws Exception {
         if (client != null) {
             client.closeGracefully();
         }
+        // D57-R02/A-61：兜底扫残留——@AfterAll 只覆盖"本类跑完"的路径；宽限 3s 后强杀。
+        McpLocalClient.reclaimStrays(java.time.Duration.ofSeconds(3));
     }
 
     @Test
