@@ -97,11 +97,42 @@ public final class McpLocalServer implements AutoCloseable {
      */
     public static McpLocalServer start(McpLocalProperties props, InputStream in, OutputStream out,
                                        DeviceStatusMcpTool deviceTool) {
+        return start(props, in, out, deviceTool, null, null);
+    }
+
+    /**
+     * D58 六参装配重载（「MCP 资源/Prompt 与工具边界」§7.2；既有四参改为委托，签名与行为零变化）。
+     *
+     * <p>资源/Prompt 面沿用 D183 装配外移纪律：开关开启而委派件缺席即拒启（禁静默降级为
+     * "声明能力但清单为空"的假暴露）；两开关任一为真而总开关 {@code app.mcp.enabled=false}
+     * 同样拒启——禁"子开关开、总开关关"静默组合（§7.2 拒启规则 3，对齐 yml L65 三重阻塞语义）。
+     * 关闭态<b>不调用</b> {@code resources(...)}/{@code prompts(...)} 注册臂且 capabilities
+     * 不声明该面（"传空集合是否仍声明能力"属 SDK 未实测语义，用不调用规避——§7.2 定案）。</p>
+     */
+    public static McpLocalServer start(McpLocalProperties props, InputStream in, OutputStream out,
+                                       DeviceStatusMcpTool deviceTool,
+                                       FaultManualResourceProvider resourceProvider,
+                                       EquipmentPromptProvider promptProvider) {
         props.validate();
         if (props.getDeviceTool().isEnabled() && deviceTool == null) {
             throw new IllegalStateException(
                     "app.mcp.device-tool.enabled=true 需要已装配的 DeviceStatusMcpTool"
                             + "（委派既有治理面，禁降级直连）");
+        }
+        if (props.getResource().isEnabled() && resourceProvider == null) {
+            throw new IllegalStateException(
+                    "app.mcp.resource.enabled=true 需要已装配的 FaultManualResourceProvider"
+                            + "（委派既有语料链，禁降级直读文件）");
+        }
+        if (props.getPrompt().isEnabled() && promptProvider == null) {
+            throw new IllegalStateException(
+                    "app.mcp.prompt.enabled=true 需要已装配的 EquipmentPromptProvider"
+                            + "（委派既有模板服务，禁降级自造渲染）");
+        }
+        if ((props.getResource().isEnabled() || props.getPrompt().isEnabled()) && !props.isEnabled()) {
+            throw new IllegalStateException(
+                    "app.mcp.resource/prompt.enabled=true 但总开关 app.mcp.enabled=false"
+                            + "（三重阻塞语义：子开关开而总开关关属静默组合，拒启，§7.2-3）");
         }
 
         // KP86：JSON 映射唯一入口。mcp-json-jackson2 内 json.jackson 与 json.jackson2 双轨包并存，
@@ -124,15 +155,36 @@ public final class McpLocalServer implements AutoCloseable {
                     (exchange, arguments) -> deviceTool.handle(arguments));
         }
 
+        // C6 能力声明拼装：关闭态与 D57 终态逐帧恒等（§5.5 五项恒等的能力面对象）。
+        McpSchema.ServerCapabilities.Builder cb = McpSchema.ServerCapabilities.builder().tools(true);
+        if (props.getResource().isEnabled()) {
+            cb = cb.resources(false, false);   // listChanged, subscribe——均 false（C6 冻结）
+        }
+        if (props.getPrompt().isEnabled()) {
+            cb = cb.prompts(false);            // listChanged=false（C6 冻结）
+        }
+
         var builder = McpServer.sync(transport)
                 .serverInfo(props.getServer().getName(), props.getServer().getVersion())
-                .capabilities(McpSchema.ServerCapabilities.builder().tools(true).build())
+                .capabilities(cb.build())
                 .requestTimeout(Duration.ofMillis(props.getServer().getRequestTimeoutMs()))
                 // D150：本开关对未知工具行为无差异，取配置值仅为贯通键位，不参与任何行为断言。
                 .strictToolNameValidation(props.getServer().isStrictToolNameValidation())
                 .jsonMapper(mapper);
-        McpSyncServer built = (deviceSpec == null ? builder.tools(spec) : builder.tools(spec, deviceSpec))
-                .build();
+        var withTools = (deviceSpec == null ? builder.tools(spec) : builder.tools(spec, deviceSpec));
+        // §7.2 定案：关闭态**不调用** resources/prompts 臂（"传空集合是否仍声明能力"属
+        // SDK 未实测语义，禁入关闭态路径——§5.5 与 D57 逐帧恒等由此保证）。
+        McpSyncServer built;
+        if (props.getResource().isEnabled() && props.getPrompt().isEnabled()) {
+            built = withTools.resources(resourceSpecs(resourceProvider))
+                    .prompts(promptSpecs(promptProvider)).build();
+        } else if (props.getResource().isEnabled()) {
+            built = withTools.resources(resourceSpecs(resourceProvider)).build();
+        } else if (props.getPrompt().isEnabled()) {
+            built = withTools.prompts(promptSpecs(promptProvider)).build();
+        } else {
+            built = withTools.build();
+        }
 
         // instructions 允许显式留空；非空才调用，避免把空串写进协议字段造成"有说明但为空"的歧义。
         String instructions = props.getServer().getInstructions();
@@ -141,8 +193,31 @@ public final class McpLocalServer implements AutoCloseable {
         }
         // 诊断一律 stderr：stdout 此刻已被协议占用，println 一行就是一帧脏数据。
         System.err.println("[d58-mcp] server started transport=stdio tools="
-                + built.listTools().size() + " pid=" + ProcessHandle.current().pid());
+                + built.listTools().size()
+                + " resources=" + (props.getResource().isEnabled()
+                        ? resourceProvider.resourceDefinitions().size() : McpLocalSpec.RESOURCE_COUNT_DEFAULT)
+                + " prompts=" + (props.getPrompt().isEnabled()
+                        ? promptProvider.promptDefinitions().size() : McpLocalSpec.PROMPT_COUNT_DEFAULT)
+                + " pid=" + ProcessHandle.current().pid());
         return new McpLocalServer(built);
+    }
+
+    /** 资源臂注册表（开启态专用；逐支绑定 read handler——第二参是 request record，D187）。 */
+    private static java.util.List<McpServerFeatures.SyncResourceSpecification> resourceSpecs(
+            FaultManualResourceProvider provider) {
+        return provider.resourceDefinitions().stream()
+                .map(r -> new McpServerFeatures.SyncResourceSpecification(r,
+                        (exchange, request) -> provider.read(request)))
+                .toList();
+    }
+
+    /** Prompt 臂注册表（开启态专用；同 D187 纪律，第二参是 GetPromptRequest record）。 */
+    private static java.util.List<McpServerFeatures.SyncPromptSpecification> promptSpecs(
+            EquipmentPromptProvider provider) {
+        return provider.promptDefinitions().stream()
+                .map(p -> new McpServerFeatures.SyncPromptSpecification(p,
+                        (exchange, request) -> provider.get(request)))
+                .toList();
     }
 
     /**

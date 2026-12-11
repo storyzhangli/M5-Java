@@ -37,9 +37,14 @@ public class McpLocalConfigurationValidator {
     public void validateAtStartup() {
         properties.validate();
         // 诊断走 stderr：本代 Server 侧信道纪律对 Spring 侧同样适用（同一进程可能兼任 Server）。
+        // D58 三键入诊断行（§6.2-4 值域校验落点在 properties.validate() 共用兜底，本类负责打点；
+        // 与 access.enabled 的组合仅显式呈现、不额外裁决——A-72 已裁"不加严"）。
         System.err.println("[d58-mcp] app.mcp validated: enabled=" + properties.isEnabled()
                 + " transport=" + properties.getTransport()
                 + " server=" + properties.getServer().getName() + ":" + properties.getServer().getVersion()
-                + " client.launch=" + properties.getClient().getLaunch());
+                + " client.launch=" + properties.getClient().getLaunch()
+                + " resource=" + properties.getResource().isEnabled()
+                + "/maxChars=" + properties.getResource().getMaxChars()
+                + " prompt=" + properties.getPrompt().isEnabled());
     }
 }

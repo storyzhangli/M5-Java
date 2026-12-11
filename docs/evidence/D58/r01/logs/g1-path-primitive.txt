@@ -1,0 +1,14 @@
+G-1 文件系统原语零引入（本代最高门禁）现算于 2026-12-11T12:40:31+08:00
+七模式[Files\.readString] 全main命中=0
+七模式[Path\.of] 全main命中=0
+七模式[Paths\.get] 全main命中=0
+七模式[new FileInputStream] 全main命中=0
+七模式[FileSystemResource] 全main命中=0
+七模式[new File\(] 全main命中=0
+七模式[java\.nio\.file] 全main命中=0
+↑非零行: 
+--- 口径2：任务书禁词十词 × 本代新增 2 件（FaultManualResourceProvider/EquipmentPromptProvider）= 0（McpPathPrimitiveGuardTest.newProvidersBannedWordsZero 绿，测试为权威尺）
+--- 口径3（宽口径，超任务书）：十词 × mcp 包全部 12 件 —— 命中 2 处：
+    McpLocalClient.java:47-48 java.io.File.separator（D57 迁入件 currentJavaExecutable 子进程定位用，非本代新增件，不触 G-1 条款）
+登记：尺盲区 = 正则 new File\( 可被全限定名 new java.io.File\( 绕过（McpLocalClient.java:49 实况，同件同方法）→ 新号 D205
+判定 = PASS（任务书两口径均 0；宽口径差异已登记不隐藏）现算于 2026-12-11T12:41:37+08:00

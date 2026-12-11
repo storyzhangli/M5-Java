@@ -1,0 +1,174 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< org.ai.m5.qw:D58_MCP_RPTB >----------------------
+[INFO] Building D58_MCP_RPTB 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D58_MCP_RPTB ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D58_MCP_RPTB ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 27 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D58_MCP_RPTB ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D58_MCP_RPTB ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D58_MCP_RPTB ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D58/D58_MCP_RPTB/src/test/java/com/zl/d58/mcp/DeviceToolInProcessRoundTripTest.java: E:\AI\project\AI-Learning-one\M5-Java\D58\D58_MCP_RPTB\src\test\java\com\zl\d58\mcp\DeviceToolInProcessRoundTripTest.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D58/D58_MCP_RPTB/src/test/java/com/zl/d58/mcp/DeviceToolInProcessRoundTripTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D58_MCP_RPTB ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d58.mcp.DeviceToolInProcessRoundTripTest
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[d58-mcp] server started transport=stdio tools=2 resources=0 prompts=0 pid=30080
+12:29:01.527 [pool-2-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+12:29:01.711 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d58-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-5c5ae4f3113a","callerTenant":"D58E2E","effectiveScopeDigest":"1a5a6dbc6a37","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":41,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d58-mcp] server closed gracefully
+12:29:01.851 [main] INFO com.zl.d58.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[d58-mcp] server started transport=stdio tools=2 resources=0 prompts=0 pid=30080
+12:29:01.893 [pool-7-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+[d58-mcp] server closed gracefully
+[d58-mcp] server started transport=stdio tools=2 resources=0 prompts=0 pid=30080
+12:29:01.934 [pool-9-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+[d58-mcp] server closed gracefully
+[d58-mcp] server started transport=stdio tools=1 resources=0 prompts=0 pid=30080
+12:29:01.974 [pool-11-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+[d58-mcp] server closed gracefully
+[d58-mcp] server started transport=stdio tools=2 resources=0 prompts=0 pid=30080
+12:29:02.006 [pool-13-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+12:29:02.036 [boundedElastic-1] INFO com.zl.d58.tool.ToolExecutionService -- INVALID_ARGS tool=get_device_status violationCount=1������ԭ�Ĳ�����־��argsDigest only��
+12:29:02.038 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d58-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-5c5ae4f3113a","callerTenant":"D58E2E","effectiveScopeDigest":"1a5a6dbc6a37","argsDigest":"44136fa355b3","argKeys":[],"outcome":"INVALID_ARGS","errorCode":"4001","durationMs":27,"resultBytes":90,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d58-mcp] server closed gracefully
+[d58-mcp] server started transport=stdio tools=1 resources=0 prompts=0 pid=30080
+12:29:02.074 [pool-15-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+[d58-mcp] server closed gracefully
+12:29:02.107 [main] INFO com.zl.d58.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+12:29:02.114 [pool-17-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+[d58-mcp] server started transport=stdio tools=2 resources=0 prompts=0 pid=30080
+12:29:02.142 [pool-19-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+12:29:02.147 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":1,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d58-mcp] server closed gracefully
+12:29:02.160 [main] INFO com.zl.d58.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[d58-mcp] server started transport=stdio tools=2 resources=0 prompts=0 pid=30080
+12:29:02.187 [pool-21-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=d58-l2-raw-client, title=null, version=0.0.1]
+12:29:02.203 [boundedElastic-1] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d58-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-5c5ae4f3113a","callerTenant":"D58E2E","effectiveScopeDigest":"1a5a6dbc6a37","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":10,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d58-mcp] server closed gracefully
+12:29:02.218 [main] INFO com.zl.d58.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[ERROR] Tests run: 15, Failures: 1, Errors: 6, Skipped: 0, Time elapsed: 3.456 s <<< FAILURE! -- in com.zl.d58.mcp.DeviceToolInProcessRoundTripTest
+[ERROR] com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t10ReadResourceHappy -- Time elapsed: 0.042 s <<< ERROR!
+java.lang.IllegalStateException: app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+	at com.zl.d58.mcp.McpLocalServer.start(McpLocalServer.java:128)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.startRptLoop(DeviceToolInProcessRoundTripTest.java:371)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t10ReadResourceHappy(DeviceToolInProcessRoundTripTest.java:421)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t15DisabledIdentityAgainstD57 -- Time elapsed: 0.038 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: �����嵥˳���� ==> expected: <[one_line_runtime_status, get_device_status]> but was: <[one_line_runtime_status]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t15DisabledIdentityAgainstD57(DeviceToolInProcessRoundTripTest.java:581)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t14PromptNegativeEnvelope -- Time elapsed: 0.012 s <<< ERROR!
+java.lang.IllegalStateException: app.mcp.resource.enabled=true ��Ҫ��װ��� FaultManualResourceProvider��ί�ɼ�����������������ֱ���ļ���
+	at com.zl.d58.mcp.McpLocalServer.start(McpLocalServer.java:123)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.startRptLoop(DeviceToolInProcessRoundTripTest.java:371)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t14PromptNegativeEnvelope(DeviceToolInProcessRoundTripTest.java:530)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t11ReadUnknownUri -- Time elapsed: 0.010 s <<< ERROR!
+java.lang.IllegalStateException: app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+	at com.zl.d58.mcp.McpLocalServer.start(McpLocalServer.java:128)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.startRptLoop(DeviceToolInProcessRoundTripTest.java:371)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t11ReadUnknownUri(DeviceToolInProcessRoundTripTest.java:456)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t12TraversalTrio -- Time elapsed: 0.008 s <<< ERROR!
+java.lang.IllegalStateException: app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+	at com.zl.d58.mcp.McpLocalServer.start(McpLocalServer.java:128)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.startRptLoop(DeviceToolInProcessRoundTripTest.java:371)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t12TraversalTrio(DeviceToolInProcessRoundTripTest.java:475)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t13PromptsListAndGet -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.IllegalStateException: app.mcp.resource.enabled=true ��Ҫ��װ��� FaultManualResourceProvider��ί�ɼ�����������������ֱ���ļ���
+	at com.zl.d58.mcp.McpLocalServer.start(McpLocalServer.java:123)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.startRptLoop(DeviceToolInProcessRoundTripTest.java:371)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t13PromptsListAndGet(DeviceToolInProcessRoundTripTest.java:495)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t9ResourcesListEnabled -- Time elapsed: 0.011 s <<< ERROR!
+java.lang.IllegalStateException: app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+	at com.zl.d58.mcp.McpLocalServer.start(McpLocalServer.java:128)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.startRptLoop(DeviceToolInProcessRoundTripTest.java:371)
+	at com.zl.d58.mcp.DeviceToolInProcessRoundTripTest.t9ResourcesListEnabled(DeviceToolInProcessRoundTripTest.java:396)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   DeviceToolInProcessRoundTripTest.t15DisabledIdentityAgainstD57:581 �����嵥˳���� ==> expected: <[one_line_runtime_status, get_device_status]> but was: <[one_line_runtime_status]>
+[ERROR] Errors: 
+[ERROR]   DeviceToolInProcessRoundTripTest.t10ReadResourceHappy:421->startRptLoop:371 ? IllegalState app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+[ERROR]   DeviceToolInProcessRoundTripTest.t11ReadUnknownUri:456->startRptLoop:371 ? IllegalState app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+[ERROR]   DeviceToolInProcessRoundTripTest.t12TraversalTrio:475->startRptLoop:371 ? IllegalState app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+[ERROR]   DeviceToolInProcessRoundTripTest.t13PromptsListAndGet:495->startRptLoop:371 ? IllegalState app.mcp.resource.enabled=true ��Ҫ��װ��� FaultManualResourceProvider��ί�ɼ�����������������ֱ���ļ���
+[ERROR]   DeviceToolInProcessRoundTripTest.t14PromptNegativeEnvelope:530->startRptLoop:371 ? IllegalState app.mcp.resource.enabled=true ��Ҫ��װ��� FaultManualResourceProvider��ί�ɼ�����������������ֱ���ļ���
+[ERROR]   DeviceToolInProcessRoundTripTest.t9ResourcesListEnabled:396->startRptLoop:371 ? IllegalState app.mcp.prompt.enabled=true ��Ҫ��װ��� EquipmentPromptProvider��ί�ɼ���ģ����񣬽�����������Ⱦ��
+[INFO] 
+[ERROR] Tests run: 15, Failures: 1, Errors: 6, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.971 s
+[INFO] Finished at: 2026-12-11T12:29:02+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D58_MCP_RPTB: There are test failures.
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-one\M5-Java\D58\D58_MCP_RPTB\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

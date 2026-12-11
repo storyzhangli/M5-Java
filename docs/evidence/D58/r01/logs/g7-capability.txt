@@ -1,0 +1,4 @@
+G-7 能力声明与注册集一致 现算于 2026-12-11T12:40:31+08:00（取证=帧文件，非独立运行臂）
+开启态 t9：capabilities.resources 声明=True；清单 3 支=1 处 uri 出现（含请求回显，正式断言在测试内）
+未声明态 t11/t8：resources/read 未注册 URI 错误码 -32002 出现=4 帧
+判定 = PASS（McpExposureCapabilityTest 7 例 + 帧互证；测试层为权威断言）

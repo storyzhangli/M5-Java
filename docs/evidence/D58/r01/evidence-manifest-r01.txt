@@ -1,0 +1,50 @@
+D58 R01 证据树终账  现算于 2026-12-11T12:50:59+08:00
+==
+docs\evidence\D58\r01\contract\mcp-resource-prompt-contract.md  10479 B
+docs\evidence\D58\r01\d58-baseline-open-r01.md  3073 B
+docs\evidence\D58\r01\d58-quality-report-r01.md  3946 B
+docs\evidence\D58\r01\iteration_records\D58_state_R01.md  11186 B
+docs\evidence\D58\r01\logs\db-final-probe-r01.txt  2194 B
+docs\evidence\D58\r01\logs\final-metrics-r01.txt  1351 B
+docs\evidence\D58\r01\logs\g1-path-primitive.txt  1133 B
+docs\evidence\D58\r01\logs\g2-purity.txt  99 B
+docs\evidence\D58\r01\logs\g3-single-source.txt  409 B
+docs\evidence\D58\r01\logs\g4-namespace.txt  184 B
+docs\evidence\D58\r01\logs\g5-env-keys.txt  503 B
+docs\evidence\D58\r01\logs\g6-stdout-clean.txt  287 B
+docs\evidence\D58\r01\logs\g7-capability.txt  419 B
+docs\evidence\D58\r01\logs\mvn-l2-r01.txt  18856 B
+docs\evidence\D58\r01\logs\mvn-l2-r02.txt  19660 B
+docs\evidence\D58\r01\logs\mvn-l2-r03.txt  19646 B
+docs\evidence\D58\r01\logs\mvn-l2-r04.txt  13522 B
+docs\evidence\D58\r01\logs\mvn-test-r01.txt  24858 B
+docs\evidence\D58\r01\logs\mvn-test-r02.txt  25158 B
+docs\evidence\D58\r01\logs\mvn-test-r03.txt  31241 B
+docs\evidence\D58\r01\logs\mvn-test-r04-final.txt  35414 B
+docs\evidence\D58\r01\logs\pg-count-r01.txt  91 B
+docs\evidence\D58\r01\logs\sdk-signatures-javap-raw.txt  20114 B
+docs\evidence\D58\r01\logs\sdk-signatures.md  2557 B
+docs\evidence\D58\r01\logs\surefire-summary-r01.txt  1927 B
+docs\evidence\D58\r01\protocol\negotiation.json  480 B
+docs\evidence\D58\r01\run-config.md  2340 B
+docs\evidence\D58\r01\transcripts\probe-t13-prompts-list-get-probe.txt  1119 B
+docs\evidence\D58\r01\transcripts\probe-t14-prompt-negative-probe.txt  685 B
+docs\evidence\D58\r01\transcripts\t1-handshake-list.txt  2009 B
+docs\evidence\D58\r01\transcripts\t10-read-resource-happy.txt  2150 B
+docs\evidence\D58\r01\transcripts\t11-read-resource-unknown.txt  744 B
+docs\evidence\D58\r01\transcripts\t12-read-resource-traversal.txt  1222 B
+docs\evidence\D58\r01\transcripts\t13-prompts-list-get.txt  1600 B
+docs\evidence\D58\r01\transcripts\t14-prompt-negative.txt  1306 B
+docs\evidence\D58\r01\transcripts\t15-disabled-identity.txt  2693 B
+docs\evidence\D58\r01\transcripts\t16-subprocess-smoke-stdout.txt  1083 B
+docs\evidence\D58\r01\transcripts\t2-happy-path.txt  867 B
+docs\evidence\D58\r01\transcripts\t3-invalid-args.txt  738 B
+docs\evidence\D58\r01\transcripts\t4-empty.txt  809 B
+docs\evidence\D58\r01\transcripts\t5-denied.txt  775 B
+docs\evidence\D58\r01\transcripts\t6-unknown-tool.txt  679 B
+docs\evidence\D58\r01\transcripts\t7-echo-arm.txt  632 B
+docs\evidence\D58\r01\transcripts\t8-disabled.txt  1491 B
+docs\evidence\D58\r01\transcripts\t9-resources-list-enabled.txt  1644 B
+==
+TOTAL_FILES=45（清单不含本件；含本件=46）
+porcelain 终账 11 行（6M+5??）= d58-porcelain-final.txt（temp_docs）；logs 两新件与 temp_docs 为 git-ignore 路径，交付以磁盘为准

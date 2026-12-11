@@ -1,0 +1,26 @@
+MYSQL_PASSWORD len=6  PG_VECTOR_PASSWORD len=13
+===== MySQL ai_db =====
+SERVER=9.7.0-commercial
+  ai_db BASE TABLES                  54
+  PROMPT/KNOWLEDGE/DOCUMENT/DEVICE   d40_document_sync,d41_document_sync,d42_document_sync,d43_document_sync,d44_document_sync,document_chunk_index,document_vector_index,knowledge_document,knowledge_document_content,knowledge_document_page,one_document_chunk_index,one_document_vector_index,prompt_template,prompt_template_version,two_ve...
+  TABLES WITH tenant_id COL          20
+  prompt_template ROWS               26
+  prompt_template scene:status       code_review:ENABLED=1,customer_service:ENABLED=17,device_customer_service:ENABLED=1,equipment_customer_service:ENABLED=1,equipment_technical_engineer:ENABLED=1,information_extraction:ENABLED=1,programming:ENABLED=1,summarization:ENABLED=1,technical_engineer:ENABLED=1,technical_explanation:ENABLED=1
+  prompt_template COLUMNS            id:bigint,template_id:varchar,name:varchar,scene:varchar,description:varchar,content:text,variables:json,version:int,status:varchar,deleted:tinyint,created_at:datetime,updated_at:datetime
+  chat_session ROWS                  2604
+  chat_message ROWS                  5168
+  one_auth_principal ROWS            8
+  principal user_ids                 d54e2eAdmin,d54e2eDis,d54e2eExp,d54e2eUser,d55e2eAdmin,d55e2eDis,d55e2eExp,d55e2eUser
+  one_ticket_approval_audit ROWS     26
+  EXISTS? d58_admin_audit            0
+  EXISTS? d58_document_sync          0
+  EXISTS? one_knowledge_document     0
+  EXISTS? knowledge_document         1
+===== PostgreSQL spring_ai =====
+SERVER=18.7 (Debian 18.7-1.pgdg12+2)
+  public BASE TABLES                 43
+  VECTOR/EMBED/DOC TABLES            d32_it_vector_store,d30_vector_test,d30_vector_store,d31_it_vector_store,vector_store,d30_pgvector_test,d30_vector_smoke_test,d31_vector_store,d31_pgvector_test,d32_vector_store,d33_vector_store,d34_vector_store,d35_vector_store,d36_vector_store,d37_vector_store,d38_vector_store,one_d38_vector_store...
+  EXISTS? d58_vector_store           1
+  EXISTS? one_d58_vector_store       0
+  EXISTS? d57_vector_store           1
+  EXISTS? spring_ai_document         0

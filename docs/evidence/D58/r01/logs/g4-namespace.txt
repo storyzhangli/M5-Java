@@ -1,0 +1,3 @@
+G-4 命名空间零占用 现算于 2026-12-11T12:40:31+08:00
+yml spring.ai.mcp 整行命中=0
+pom 中 io.modelcontextprotocol/spring-ai-starter-mcp 依赖变更=（空=零 diff）

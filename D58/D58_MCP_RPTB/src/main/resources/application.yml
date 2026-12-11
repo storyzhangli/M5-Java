@@ -93,6 +93,16 @@ app:
       bind-user-id: ${D58_MCP_DEVICE_TOOL_BIND_USER_ID:${D58_MCP_BIND_USER_ID:}}
       bind-tenant-id: ${D58_MCP_DEVICE_TOOL_BIND_TENANT_ID:${D58_MCP_BIND_TENANT_ID:}}
       bind-session-id: ${D58_MCP_DEVICE_TOOL_BIND_SESSION_ID:${D58_MCP_BIND_SESSION_ID:}}
+    # 「MCP 资源/Prompt 与工具边界」键位（任务书 §6.2；开关关闭态与 D57 逐帧恒等，§5.5）：
+    # 默认关闭——本代不扩大任何暴露面；开启须经 McpLocalServer 六参重载显式传入已装配的
+    # 委派件（承 D183 装配外移），缺件一律拒启，不做静默降级。
+    # env 双形态等值（长键文档态 / 短键主形态，Spring relaxed 绑定不支持连字符 env 名）。
+    resource:
+      enabled: ${D58_MCP_RESOURCE_ENABLED:${D58_MCP_RES_ENABLED:false}}
+      # 正文总长上限，与 FaultManualSearchTool.RESULT_BYTES_CAP 同值同源，越界即 fail-fast。
+      max-chars: ${D58_MCP_RESOURCE_MAX_CHARS:${D58_MCP_RES_MAX_CHARS:6000}}
+    prompt:
+      enabled: ${D58_MCP_PROMPT_ENABLED:${D58_MCP_PRMT_ENABLED:false}}
   ai:
     # 运行模式，由环境变量 AI_MODE 控制：mock（默认，离线确定性返回、零外网请求）| deepseek（真实调用）。
     mode: ${AI_MODE:mock}
@@ -153,7 +163,8 @@ app:
       max-sources: ${AI_KNOWLEDGE_MAX_SOURCES:3}
       # 种子语料 classpath 位置
       corpus-location: knowledge/equipment-fault-corpus.json
-      # T2 工具数据路（d58-protocol.json 冻结键，H1 仅追加）：corpus | rag_vector_store。
+      # T2 工具数据路（冻结键见 docs/evidence/D58/r01/protocol/negotiation.json，A-67 分层处置：
+      # 本代 initialize 帧实测落盘件；原 d58-protocol.json 为悬空指路）。H1 仅追加：corpus | rag_vector_store。
       # R03-03：封闭值域——未知取值启动 fail-fast（KnowledgeProperties.validate，禁静默降级 corpus 冒充）。
       # corpus=离线确定性辅助链（仅测试/离线配置）；正式 RAG 验收配置必须显式
       #D58_TOOL_KB_SOURCE=rag_vector_store 且 ACCESS_ENABLED=true（01 §配置矩阵，任务书 R03 §6.3）。
@@ -246,8 +257,7 @@ app:
     # ================= 新增：可插拔 rerank 精排实验分支（任务书 H2/P2） =================
     # 三重默认关闭：enabled 缺省 false（无 matchIfMissing，缺席=Bean 全套不装配=零差异，H1）；
     # strategy=remote 还须 remote.enabled=true（RERANK_REMOTE_ENABLED 显式注入）才算授权远程臂；
-    # api-key 仅环境变量 DASHSCOPE_API_KEY（H9 零硬编码零日志零提交）。参数口径冻结于
-    # docs/evidence/D56/probe/rerank-protocol.json（H5 禁事后调整；零 rerank 触点，沿承前代冻结值）。
+    # api-key 仅环境变量 DASHSCOPE_API_KEY（H9 零硬编码零日志零提交）。rerank 参数口径：沿承前代冻结值，其原始件 D56 期真值已不可重建（F-37 实测命中 0），登记于本代状态件偏差册（D184/A-67）。
     rag:
       rerank:
         enabled: ${RERANK_ENABLED:false}
@@ -295,7 +305,7 @@ app:
   # 三态语义：环境变量未设或 false=DISABLED 显式回断（禁静默空）；true=启用（须用户授权）。
   # 装配 Bean 存在性≠启用（ToolRegistry T3 Bean 恒常装配，开关唯一裁决在执行体）。
   # 追加 T4/T5 同型三态。新键名按 H12 命名令不带代际号（TOOL_T4_ENABLED/TOOL_T5_ENABLED），
-  # 与既有D58_TOOL_T3_ENABLED 的风格差异属规则切换期必然结果，登记于 d58-protocol.json（D13），
+  # 与既有D58_TOOL_T3_ENABLED 的风格差异属规则切换期必然结果，登记于本代状态件偏差册（D184/A-67，D13 原始件悬空指路已裁），
   # 禁为求统一回改既有键。R2 族（T3+T4+T5）同轮合计子上限 ≤3（D9/D14，两闸预算口径）。
   # ------------------------------------------------------------------
   tool:

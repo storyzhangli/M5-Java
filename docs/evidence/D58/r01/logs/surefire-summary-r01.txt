@@ -1,0 +1,25 @@
+surefire 终账（终锚=mvn-test-r04-final：Tests run: 133, Failures: 0, Errors: 0, Skipped: 0 / BUILD SUCCESS）现算于 2026-12-11T12:41:37+08:00
+命令：mvn -o -B -f 'D58\pom.xml' -pl D58_MCP_RPTB clean test（JAVA_HOME=JDK21，MAVEN_OPTS=-Dfile.encoding=UTF-8）
+20 类逐行（3 支撑件 @Test=0 不入 surefire 属预期）：
+DeviceToolAuthContextTest              run=10 fail=0 err=0 skip=0
+DeviceToolContractTest                 run= 6 fail=0 err=0 skip=0
+DeviceToolDelegationPurityTest         run= 7 fail=0 err=0 skip=0
+DeviceToolInProcessRoundTripTest       run=15 fail=0 err=0 skip=0
+DeviceToolNegativePathTest             run= 8 fail=0 err=0 skip=0
+DeviceToolSchemaSingleSourceTest       run= 5 fail=0 err=0 skip=0
+DeviceToolSideEffectGuardTest          run= 4 fail=0 err=0 skip=0
+DeviceToolTransportExposureGuardTest   run= 7 fail=0 err=0 skip=0
+McpExposureCapabilityTest              run= 7 fail=0 err=0 skip=0
+McpPathPrimitiveGuardTest              run= 5 fail=0 err=0 skip=0
+McpPromptContractTest                  run= 6 fail=0 err=0 skip=0
+McpPromptRenderTest                    run= 7 fail=0 err=0 skip=0
+McpPromptRoleTest                      run= 3 fail=0 err=0 skip=0
+McpResourceAccessScopeTest             run= 6 fail=0 err=0 skip=0
+McpResourceContractTest                run= 6 fail=0 err=0 skip=0
+McpResourceIdValidationTest            run=10 fail=0 err=0 skip=0
+McpResourcePermissionTest              run= 6 fail=0 err=0 skip=0
+McpSpecSingleSourceTest                run= 4 fail=0 err=0 skip=0
+McpToolRegistryConsistencyTest         run= 6 fail=0 err=0 skip=0
+TestClassNamingGuardTest               run= 5 fail=0 err=0 skip=0
+TOTAL run=133 fail=0 err=0 skip=0
+尺 M5 @Test 出现次数求和口径 = 136（含 javadoc/断言字符串内出现；§9.4 口径=出现次数求和；surefire 执行口径=133，差值 136-133=3 为注释文本出现，登记口径注记）

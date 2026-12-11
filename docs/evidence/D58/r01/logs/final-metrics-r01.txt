@@ -1,0 +1,24 @@
+M1_main_java = 403
+M2_controller = 21
+M3_resources = 28
+M4_test_files = 23
+M5_at_test_total = 136
+M6_mcp_files = 12; bytes = 106591
+M6_list = DeviceStatusMcpTool.java:11472 EquipmentPromptProvider.java:6702 FaultManualResourceProvider.java:11644 McpLocalClient.java:8310 McpLocalConfigurationValidator.java:2761 McpLocalProperties.java:16079 McpLocalServer.java:15315 McpLocalServerMain.java:4302 McpLocalSpec.java:7898 McpPrincipalBinding.java:3534 McpStdioChannelGuard.java:4777 OneLineRuntimeStatusTool.java:13797
+M7[D58/pom.xml] BYTES=10187 LF=180 SHA12=F4FD75D305F7
+M7[D58/D58_MCP_RPTB/pom.xml] BYTES=10792 LF=229 SHA12=5FA8E6EB4323
+M7[D58/D58_MCP_RPTB/src/main/resources/application.yml] BYTES=29376 LF=463 SHA12=540A2AB28255
+M7[D58/D58_MCP_RPTB/src/main/resources/logback-spring.xml] BYTES=2190 LF=46 SHA12=7139D1987B62
+M7[.gitattributes] BYTES=10731 LF=132 SHA12=957345BB0BD8
+M8_spring_ai_mcp_lines = 0
+M9[Files\.readString] = 0/0
+M9[Path\.of] = 0/0
+M9[Paths\.get] = 0/0
+M9[new FileInputStream] = 0/0
+M9[FileSystemResource] = 0/0
+M9[new File\(] = 0/0
+M9[java\.nio\.file] = 0/0
+M9_ClassPathResource = 4件: KnowledgeCorpus.java,InMemoryPromptTemplateRepository.java,PromptSeedInitializer.java,ToolDefinitionFactory.java
+M9_getResourceAsStream = 1件: DeviceStatusMcpTool.java
+D_watermark_max_docs = 994
+SUREFIRE_SUM = 0

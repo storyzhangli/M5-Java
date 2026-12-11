@@ -1,0 +1,7 @@
+G-3 封闭清单单源 现算于 2026-12-11T12:40:31+08:00
+[d58://fault-manual/] Spec外文件=0 
+[DOC-CNC-COOLING-001] Spec外文件=2 FaultManualSearchTool.java,SparePartTool.java
+[DOC-WELD-THERMAL-002] Spec外文件=0 
+[DOC-ROBOT-SAFETY-003] Spec外文件=0 
+[technical_engineer"] Spec外文件=2 DeviceChatService.java,PromptScenes.java
+[device_customer_service"] Spec外文件=1 PromptScenes.java

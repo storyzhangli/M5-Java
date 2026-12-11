@@ -1,0 +1,5 @@
+[C→S] {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"d58-l2-raw-client","version":"0.0.1"},"protocolVersion":"2024-11-05","capabilities":{}}}
+[S→C] {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"prompts":{"listChanged":false},"tools":{"listChanged":true}},"serverInfo":{"name":"d58-local-server","version":"1.0.0"}}}
+[C→S] {"jsonrpc":"2.0","method":"notifications/initialized"}
+[C→S] {"jsonrpc":"2.0","id":2,"method":"prompts/get","params":{"name":"no_such_prompt"}}
+[S→C] {"jsonrpc":"2.0","id":2,"error":{"code":-32602,"message":"Invalid prompt name","data":"Prompt not found: no_such_prompt"}}

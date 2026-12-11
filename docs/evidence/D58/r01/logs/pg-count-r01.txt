@@ -1,0 +1,2 @@
+d58_vector_store ROWS = 0
+d57_vector_store ROWS = 0  (���գ���Ķ���ŵ)

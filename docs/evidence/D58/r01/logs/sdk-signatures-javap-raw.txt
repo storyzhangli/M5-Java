@@ -1,0 +1,255 @@
+javap -public 原始输出  rerun=2026-12-11T12:38:09+08:00  jar=D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar  执行=D58 R01 P7
+
+===== io.modelcontextprotocol.spec.McpSchema$ReadResourceRequest =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$ReadResourceRequest extends java.lang.Record implements io.modelcontextprotocol.spec.McpSchema$Request {
+  public io.modelcontextprotocol.spec.McpSchema$ReadResourceRequest(java.lang.String);
+  public io.modelcontextprotocol.spec.McpSchema$ReadResourceRequest(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String uri();
+  public java.util.Map<java.lang.String, java.lang.Object> meta();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$ReadResourceResult =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$ReadResourceResult extends java.lang.Record implements io.modelcontextprotocol.spec.McpSchema$Result {
+  public io.modelcontextprotocol.spec.McpSchema$ReadResourceResult(java.util.List<io.modelcontextprotocol.spec.McpSchema$ResourceContents>);
+  public io.modelcontextprotocol.spec.McpSchema$ReadResourceResult(java.util.List<io.modelcontextprotocol.spec.McpSchema$ResourceContents>, java.util.Map<java.lang.String, java.lang.Object>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.List<io.modelcontextprotocol.spec.McpSchema$ResourceContents> contents();
+  public java.util.Map<java.lang.String, java.lang.Object> meta();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$TextResourceContents =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$TextResourceContents extends java.lang.Record implements io.modelcontextprotocol.spec.McpSchema$ResourceContents {
+  public io.modelcontextprotocol.spec.McpSchema$TextResourceContents(java.lang.String, java.lang.String, java.lang.String);
+  public io.modelcontextprotocol.spec.McpSchema$TextResourceContents(java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.Object>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String uri();
+  public java.lang.String mimeType();
+  public java.lang.String text();
+  public java.util.Map<java.lang.String, java.lang.Object> meta();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$GetPromptRequest =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$GetPromptRequest extends java.lang.Record implements io.modelcontextprotocol.spec.McpSchema$Request {
+  public io.modelcontextprotocol.spec.McpSchema$GetPromptRequest(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>);
+  public io.modelcontextprotocol.spec.McpSchema$GetPromptRequest(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, java.util.Map<java.lang.String, java.lang.Object>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public java.util.Map<java.lang.String, java.lang.Object> arguments();
+  public java.util.Map<java.lang.String, java.lang.Object> meta();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$Prompt =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$Prompt extends java.lang.Record implements io.modelcontextprotocol.spec.McpSchema$Identifier {
+  public io.modelcontextprotocol.spec.McpSchema$Prompt(java.lang.String, java.lang.String, java.util.List<io.modelcontextprotocol.spec.McpSchema$PromptArgument>);
+  public io.modelcontextprotocol.spec.McpSchema$Prompt(java.lang.String, java.lang.String, java.lang.String, java.util.List<io.modelcontextprotocol.spec.McpSchema$PromptArgument>);
+  public io.modelcontextprotocol.spec.McpSchema$Prompt(java.lang.String, java.lang.String, java.lang.String, java.util.List<io.modelcontextprotocol.spec.McpSchema$PromptArgument>, java.util.Map<java.lang.String, java.lang.Object>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public java.lang.String title();
+  public java.lang.String description();
+  public java.util.List<io.modelcontextprotocol.spec.McpSchema$PromptArgument> arguments();
+  public java.util.Map<java.lang.String, java.lang.Object> meta();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$PromptArgument =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$PromptArgument extends java.lang.Record implements io.modelcontextprotocol.spec.McpSchema$Identifier {
+  public io.modelcontextprotocol.spec.McpSchema$PromptArgument(java.lang.String, java.lang.String, java.lang.Boolean);
+  public io.modelcontextprotocol.spec.McpSchema$PromptArgument(java.lang.String, java.lang.String, java.lang.String, java.lang.Boolean);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public java.lang.String title();
+  public java.lang.String description();
+  public java.lang.Boolean required();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$GetPromptResult =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$GetPromptResult extends java.lang.Record implements io.modelcontextprotocol.spec.McpSchema$Result {
+  public io.modelcontextprotocol.spec.McpSchema$GetPromptResult(java.lang.String, java.util.List<io.modelcontextprotocol.spec.McpSchema$PromptMessage>);
+  public io.modelcontextprotocol.spec.McpSchema$GetPromptResult(java.lang.String, java.util.List<io.modelcontextprotocol.spec.McpSchema$PromptMessage>, java.util.Map<java.lang.String, java.lang.Object>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String description();
+  public java.util.List<io.modelcontextprotocol.spec.McpSchema$PromptMessage> messages();
+  public java.util.Map<java.lang.String, java.lang.Object> meta();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$PromptMessage =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$PromptMessage extends java.lang.Record {
+  public io.modelcontextprotocol.spec.McpSchema$PromptMessage(io.modelcontextprotocol.spec.McpSchema$Role, io.modelcontextprotocol.spec.McpSchema$Content);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public io.modelcontextprotocol.spec.McpSchema$Role role();
+  public io.modelcontextprotocol.spec.McpSchema$Content content();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$Role =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$Role extends java.lang.Enum<io.modelcontextprotocol.spec.McpSchema$Role> {
+  public static final io.modelcontextprotocol.spec.McpSchema$Role USER;
+  public static final io.modelcontextprotocol.spec.McpSchema$Role ASSISTANT;
+  public static io.modelcontextprotocol.spec.McpSchema$Role[] values();
+  public static io.modelcontextprotocol.spec.McpSchema$Role valueOf(java.lang.String);
+}
+
+===== io.modelcontextprotocol.server.McpServerFeatures$SyncResourceSpecification =====
+Compiled from "McpServerFeatures.java"
+public final class io.modelcontextprotocol.server.McpServerFeatures$SyncResourceSpecification extends java.lang.Record {
+  public io.modelcontextprotocol.server.McpServerFeatures$SyncResourceSpecification(io.modelcontextprotocol.spec.McpSchema$Resource, java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$ReadResourceRequest, io.modelcontextprotocol.spec.McpSchema$ReadResourceResult>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public io.modelcontextprotocol.spec.McpSchema$Resource resource();
+  public java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$ReadResourceRequest, io.modelcontextprotocol.spec.McpSchema$ReadResourceResult> readHandler();
+}
+
+===== io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification =====
+Compiled from "McpServerFeatures.java"
+public final class io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification extends java.lang.Record {
+  public io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification(io.modelcontextprotocol.spec.McpSchema$Prompt, java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$GetPromptRequest, io.modelcontextprotocol.spec.McpSchema$GetPromptResult>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public io.modelcontextprotocol.spec.McpSchema$Prompt prompt();
+  public java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$GetPromptRequest, io.modelcontextprotocol.spec.McpSchema$GetPromptResult> promptHandler();
+}
+
+===== io.modelcontextprotocol.server.McpServerFeatures$ResourceTemplate =====
+����: �Ҳ�����: io.modelcontextprotocol.server.McpServerFeatures$ResourceTemplate
+
+===== io.modelcontextprotocol.server.McpSyncServer =====
+Compiled from "McpSyncServer.java"
+public class io.modelcontextprotocol.server.McpSyncServer {
+  public io.modelcontextprotocol.server.McpSyncServer(io.modelcontextprotocol.server.McpAsyncServer);
+  public io.modelcontextprotocol.server.McpSyncServer(io.modelcontextprotocol.server.McpAsyncServer, boolean);
+  public void addTool(io.modelcontextprotocol.server.McpServerFeatures$SyncToolSpecification);
+  public java.util.List<io.modelcontextprotocol.spec.McpSchema$Tool> listTools();
+  public void removeTool(java.lang.String);
+  public void addResource(io.modelcontextprotocol.server.McpServerFeatures$SyncResourceSpecification);
+  public java.util.List<io.modelcontextprotocol.spec.McpSchema$Resource> listResources();
+  public void removeResource(java.lang.String);
+  public void addResourceTemplate(io.modelcontextprotocol.server.McpServerFeatures$SyncResourceTemplateSpecification);
+  public java.util.List<io.modelcontextprotocol.spec.McpSchema$ResourceTemplate> listResourceTemplates();
+  public void removeResourceTemplate(java.lang.String);
+  public void addPrompt(io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification);
+  public java.util.List<io.modelcontextprotocol.spec.McpSchema$Prompt> listPrompts();
+  public void removePrompt(java.lang.String);
+  public void notifyToolsListChanged();
+  public io.modelcontextprotocol.spec.McpSchema$ServerCapabilities getServerCapabilities();
+  public io.modelcontextprotocol.spec.McpSchema$Implementation getServerInfo();
+  public void notifyResourcesListChanged();
+  public void notifyResourcesUpdated(io.modelcontextprotocol.spec.McpSchema$ResourcesUpdatedNotification);
+  public void notifyPromptsListChanged();
+  public void loggingNotification(io.modelcontextprotocol.spec.McpSchema$LoggingMessageNotification);
+  public void closeGracefully();
+  public void close();
+  public io.modelcontextprotocol.server.McpAsyncServer getAsyncServer();
+}
+
+===== io.modelcontextprotocol.spec.McpError =====
+Compiled from "McpError.java"
+public class io.modelcontextprotocol.spec.McpError extends java.lang.RuntimeException {
+  public static final java.util.function.Function<java.lang.String, io.modelcontextprotocol.spec.McpError> RESOURCE_NOT_FOUND;
+  public io.modelcontextprotocol.spec.McpError(io.modelcontextprotocol.spec.McpSchema$JSONRPCResponse$JSONRPCError);
+  public io.modelcontextprotocol.spec.McpError(java.lang.Object);
+  public io.modelcontextprotocol.spec.McpSchema$JSONRPCResponse$JSONRPCError getJsonRpcError();
+  public java.lang.String toString();
+  public static io.modelcontextprotocol.spec.McpError$Builder builder(int);
+  public static java.lang.Throwable findRootCause(java.lang.Throwable);
+  public static java.lang.String aggregateExceptionMessages(java.lang.Throwable);
+}
+
+===== io.modelcontextprotocol.server.McpServerExtensions =====
+����: �Ҳ�����: io.modelcontextprotocol.server.McpServerExtensions
+
+--- 补充重跑 12:45:32 ---
+
+===== io.modelcontextprotocol.spec.McpSchema$ErrorCodes =====
+Compiled from "McpSchema.java"
+public final class io.modelcontextprotocol.spec.McpSchema$ErrorCodes {
+  public static final int PARSE_ERROR;
+  public static final int INVALID_REQUEST;
+  public static final int METHOD_NOT_FOUND;
+  public static final int INVALID_PARAMS;
+  public static final int INTERNAL_ERROR;
+  public static final int RESOURCE_NOT_FOUND;
+  public io.modelcontextprotocol.spec.McpSchema$ErrorCodes();
+}
+
+===== io.modelcontextprotocol.spec.McpSchema$JSONRPCError =====
+����: �Ҳ�����: io.modelcontextprotocol.spec.McpSchema$JSONRPCError
+
+===== io.modelcontextprotocol.spec.McpError$Builder =====
+Compiled from "McpError.java"
+public class io.modelcontextprotocol.spec.McpError$Builder {
+  public io.modelcontextprotocol.spec.McpError$Builder message(java.lang.String);
+  public io.modelcontextprotocol.spec.McpError$Builder data(java.lang.Object);
+  public io.modelcontextprotocol.spec.McpError build();
+}
+
+===== io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification =====
+Compiled from "McpServerFeatures.java"
+public final class io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification extends java.lang.Record {
+  public io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification(io.modelcontextprotocol.spec.McpSchema$Prompt, java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$GetPromptRequest, io.modelcontextprotocol.spec.McpSchema$GetPromptResult>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public io.modelcontextprotocol.spec.McpSchema$Prompt prompt();
+  public java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$GetPromptRequest, io.modelcontextprotocol.spec.McpSchema$GetPromptResult> promptHandler();
+}
+
+===== io.modelcontextprotocol.server.McpServer$SyncSpecification =====
+Compiled from "McpServer.java"
+public abstract class io.modelcontextprotocol.server.McpServer$SyncSpecification<S extends io.modelcontextprotocol.server.McpServer$SyncSpecification<S>> {
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification();
+  public abstract io.modelcontextprotocol.server.McpSyncServer build();
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> uriTemplateManagerFactory(io.modelcontextprotocol.util.McpUriTemplateManagerFactory);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> requestTimeout(java.time.Duration);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> serverInfo(io.modelcontextprotocol.spec.McpSchema$Implementation);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> serverInfo(java.lang.String, java.lang.String);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> instructions(java.lang.String);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> strictToolNameValidation(boolean);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> capabilities(io.modelcontextprotocol.spec.McpSchema$ServerCapabilities);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> tool(io.modelcontextprotocol.spec.McpSchema$Tool, java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, java.util.Map<java.lang.String, java.lang.Object>, io.modelcontextprotocol.spec.McpSchema$CallToolResult>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> toolCall(io.modelcontextprotocol.spec.McpSchema$Tool, java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$CallToolRequest, io.modelcontextprotocol.spec.McpSchema$CallToolResult>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> tools(java.util.List<io.modelcontextprotocol.server.McpServerFeatures$SyncToolSpecification>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> tools(io.modelcontextprotocol.server.McpServerFeatures$SyncToolSpecification...);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> resources(java.util.Map<java.lang.String, io.modelcontextprotocol.server.McpServerFeatures$SyncResourceSpecification>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> resources(java.util.List<io.modelcontextprotocol.server.McpServerFeatures$SyncResourceSpecification>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> resources(io.modelcontextprotocol.server.McpServerFeatures$SyncResourceSpecification...);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> resourceTemplates(java.util.List<io.modelcontextprotocol.server.McpServerFeatures$SyncResourceTemplateSpecification>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> resourceTemplates(io.modelcontextprotocol.server.McpServerFeatures$SyncResourceTemplateSpecification...);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> prompts(java.util.Map<java.lang.String, io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> prompts(java.util.List<io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> prompts(io.modelcontextprotocol.server.McpServerFeatures$SyncPromptSpecification...);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> completions(java.util.List<io.modelcontextprotocol.server.McpServerFeatures$SyncCompletionSpecification>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> completions(io.modelcontextprotocol.server.McpServerFeatures$SyncCompletionSpecification...);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> rootsChangeHandler(java.util.function.BiConsumer<io.modelcontextprotocol.server.McpSyncServerExchange, java.util.List<io.modelcontextprotocol.spec.McpSchema$Root>>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> rootsChangeHandlers(java.util.List<java.util.function.BiConsumer<io.modelcontextprotocol.server.McpSyncServerExchange, java.util.List<io.modelcontextprotocol.spec.McpSchema$Root>>>);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> rootsChangeHandlers(java.util.function.BiConsumer<io.modelcontextprotocol.server.McpSyncServerExchange, java.util.List<io.modelcontextprotocol.spec.McpSchema$Root>>...);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> jsonMapper(io.modelcontextprotocol.json.McpJsonMapper);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> jsonSchemaValidator(io.modelcontextprotocol.json.schema.JsonSchemaValidator);
+  public io.modelcontextprotocol.server.McpServer$SyncSpecification<S> immediateExecution(boolean);
+}

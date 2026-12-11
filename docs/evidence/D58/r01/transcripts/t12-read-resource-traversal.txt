@@ -1,0 +1,9 @@
+[C→S] {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"d58-l2-raw-client","version":"0.0.1"},"protocolVersion":"2024-11-05","capabilities":{}}}
+[S→C] {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"resources":{"subscribe":false,"listChanged":false},"tools":{"listChanged":true}},"serverInfo":{"name":"d58-local-server","version":"1.0.0"}}}
+[C→S] {"jsonrpc":"2.0","method":"notifications/initialized"}
+[C→S] {"jsonrpc":"2.0","id":2,"method":"resources/read","params":{"uri":"d58://equipment-manual/../application.yml"}}
+[S→C] {"jsonrpc":"2.0","id":2,"error":{"code":-32002,"message":"Resource not found","data":{"uri":"d58://equipment-manual/../application.yml"}}}
+[C→S] {"jsonrpc":"2.0","id":3,"method":"resources/read","params":{"uri":"file:///C:/Windows/win.ini"}}
+[S→C] {"jsonrpc":"2.0","id":3,"error":{"code":-32002,"message":"Resource not found","data":{"uri":"file:///C:/Windows/win.ini"}}}
+[C→S] {"jsonrpc":"2.0","id":4,"method":"resources/read","params":{"uri":"classpath:application.yml"}}
+[S→C] {"jsonrpc":"2.0","id":4,"error":{"code":-32002,"message":"Resource not found","data":{"uri":"classpath:application.yml"}}}

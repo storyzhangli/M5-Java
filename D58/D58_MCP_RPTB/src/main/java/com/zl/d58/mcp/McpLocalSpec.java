@@ -87,6 +87,59 @@ public final class McpLocalSpec {
     /** 未知工具名场景的 SDK 固定话术（D150：实测恒为此值，不回填入参名）。 */
     public static final String SDK_UNKNOWN_TOOL_MESSAGE = "Unknown tool: invalid_tool_name";
 
+    // ===== 「MCP 资源/Prompt 与工具边界」封闭清单（任务书 §5 H80/H81/H83；守卫 G-3 唯一落点）=====
+
+    /**
+     * H80 冻结：资源 URI 前缀。scheme {@code d58:} + authority {@code equipment-manual}，
+     * 后接且仅接三支 documentId 原文；命中判定=前缀+documentId 的<b>精确串相等</b>
+     * （禁 trim/toLowerCase/normalize——规范化即攻击面，任务书 §5.1(b)）。
+     */
+    public static final String RESOURCE_URI_PREFIX = "d58://equipment-manual/";
+
+    /**
+     * H80 冻结：只读资源白名单（恰等于 {@code FaultManualSearchTool.DOCUMENT_ID_ENUM}，
+     * 单测交叉互证；三支逐字来源=语料实测，零自造标识）。
+     * 集合仅用于命中判定；{@code resources/list} 输出顺序=本集合的字典序（确定性，契约件注明）。
+     */
+    public static final java.util.Set<String> RESOURCE_DOCUMENT_IDS = java.util.Set.of(
+            "DOC-CNC-COOLING-001", "DOC-SERVO-TROUBLE-002", "DOC-WORKORDER-SPEC-003");
+
+    /** H80 冻结：三支资源 name 逐字=documentId 原文（H80 表 name 列）。 */
+    public static final java.util.Set<String> RESOURCE_NAMES = RESOURCE_DOCUMENT_IDS;
+
+    /** H80 冻结：资源 mimeType 唯一取值（正文为八字段 JSON 数组，见 H82）。 */
+    public static final String RESOURCE_MIME_TYPE = "application/json";
+
+    /**
+     * H81 冻结：Prompt 白名单（两支，与 templateId/scene 三处同源，C3 裁决逐字取 templateId；
+     * 顺序口径同 {@link #RESOURCE_DOCUMENT_IDS}）。
+     */
+    public static final java.util.Set<String> PROMPT_NAMES = java.util.Set.of(
+            "technical_engineer", "device_customer_service");
+
+    /**
+     * H83 冻结：资源未命中的固定错误串。<b>不回显被请求 URI</b>（防路径探测反馈，
+     * 对齐 {@code PromptTemplateService#render} "失败不回显输入全文"的既有纪律）；
+     * 携带码由 SDK 静态工厂 {@code McpError.RESOURCE_NOT_FOUND} 决定（实测 -32002）。
+     */
+    public static final String RESOURCE_NOT_FOUND_MESSAGE = "Resource not found";
+
+    /**
+     * H83 扩展（本代新立，随实测在契约件定稿）：未知 Prompt name 的固定错误串。
+     * SDK 0.18.3 <b>无 PROMPT_NOT_FOUND 常量</b>（D188），实现取
+     * {@code ErrorCodes.INVALID_PARAMS}（JSON-RPC 标准"参数值不可解析"语义）——
+     * 线路实际码待 t14 实测冻结，禁预填（A-70 裁决口径）。
+     */
+    public static final String PROMPT_NOT_FOUND_MESSAGE = "Prompt not found";
+
+    /**
+     * KP117 两口径之"默认关闭态常量"：默认态资源数/Prompt 数均为 0
+     * （开关关闭不调用 {@code resources(...)}/{@code prompts(...)} 注册臂）。
+     * 运行期开启态实测值（3/2）断言在测试侧写明，禁与本常量混用。
+     */
+    public static final int RESOURCE_COUNT_DEFAULT = 0;
+    public static final int PROMPT_COUNT_DEFAULT = 0;
+
     private McpLocalSpec() {
         throw new AssertionError("常量类禁实例化");
     }

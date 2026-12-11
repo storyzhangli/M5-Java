@@ -1,0 +1,5 @@
+[C→S] {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"d58-l2-raw-client","version":"0.0.1"},"protocolVersion":"2024-11-05","capabilities":{}}}
+[S→C] {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"prompts":{"listChanged":false},"tools":{"listChanged":true}},"serverInfo":{"name":"d58-local-server","version":"1.0.0"}}}
+[C→S] {"jsonrpc":"2.0","method":"notifications/initialized"}
+[C→S] {"jsonrpc":"2.0","id":2,"method":"prompts/list","params":{}}
+[S→C] {"jsonrpc":"2.0","id":2,"result":{"prompts":[{"name":"technical_engineer","description":"D18 技术工程师：归纳故障现象、形成工单分类候选与信息缺口，不自动建单派单。","arguments":[{"name":"engineering_scope","description":"本次排查涉及的工程范围","required":false}]},{"name":"device_customer_service","description":"D18 设备客服：受理设备故障、澄清缺失信息、表达不确定性，不伪造知识库引用。","arguments":[{"name":"device_context","description":"用户描述的设备上下文","required":false}]}]}}

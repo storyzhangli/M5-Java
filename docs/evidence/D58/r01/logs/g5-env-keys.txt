@@ -1,0 +1,10 @@
+G-5 env 双形态键-码一致（三新键）现算于 2026-12-11T12:44:57+08:00
+D58_MCP_RESOURCE_ENABLED yml=1 test=1
+D58_MCP_RES_ENABLED yml=1 test=2
+D58_MCP_RESOURCE_MAX_CHARS yml=1 test=1
+D58_MCP_RES_MAX_CHARS yml=1 test=2
+D58_MCP_PROMPT_ENABLED yml=1 test=1
+D58_MCP_PRMT_ENABLED yml=1 test=2
+Properties 驼峰字段命中=9
+fromSystemProperties 定义=2 测试短键/独立臂引用=5
+判定 = PASS（长/短双形态三键 yml 逐字；Properties 驼峰互证；短键独立臂在位）

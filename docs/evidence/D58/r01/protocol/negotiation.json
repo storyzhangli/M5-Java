@@ -1,0 +1,16 @@
+{
+  "source": "D58 t1 initialize 响应帧（DeviceToolInProcessRoundTripTest 握手用例，M1 内存管道回环实测，禁手工编造）",
+  "capturedAt": "2026-12-11T12:34:13+08:00",
+  "frame_sha256": "13100A1EF2117B882F29133BE5EE790D307CF3DB6DAB170055A27E52AB96A73E",
+  "protocolVersion": "2024-11-05",
+  "capabilities": {
+    "logging": {},
+    "tools": {
+      "listChanged": true
+    }
+  },
+  "serverInfo": {
+    "name": "d58-local-server",
+    "version": "1.0.0"
+  }
+}

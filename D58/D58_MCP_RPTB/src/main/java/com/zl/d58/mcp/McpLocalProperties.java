@@ -44,6 +44,12 @@ public class McpLocalProperties {
     /** {@code app.mcp.device-tool.*}—— 新增（代际归属：任务书 §7.2，默认关闭=最小暴露）。 */
     private final DeviceTool deviceTool = new DeviceTool();
 
+    /** {@code app.mcp.resource.*}——D58 新增（任务书 §6.2；默认关闭，开启需已装配委派件）。 */
+    private final Resource resource = new Resource();
+
+    /** {@code app.mcp.prompt.*}——D58 新增（任务书 §6.2；默认关闭，形态同 resource）。 */
+    private final Prompt prompt = new Prompt();
+
     /** {@code app.mcp.server.*}。 */
     public static class Server {
         private String name = McpLocalSpec.SERVER_NAME;
@@ -184,6 +190,55 @@ public class McpLocalProperties {
     }
 
     /**
+     * {@code app.mcp.resource.*}（D58，任务书 §6.2）：只读故障手册资源暴露开关与正文预算。
+     * ①{@code enabled} 默认 false → 默认态不注册任何资源（§5.5 与 D57 逐帧恒等的前提）；
+     * ②{@code maxChars} 与 {@code FaultManualSearchTool.RESULT_BYTES_CAP} 同值同源（6000），
+     *   非越界预算值不静默截断配置而是启动即炸——见 {@link #validate()}；
+     * ③开启态需要装配方经六参 start 提供 {@code FaultManualResourceProvider}（D183 同形态）。
+     */
+    public static class Resource {
+        /** 资源值域下限（任务书 §6.2-4）：小于 1 KB 装不下任一真实文档正文，视为配置错误。 */
+        public static final int MIN_MAX_CHARS = 1024;
+        /** 资源值域上限：与 RESULT_BYTES_CAP 同族预算，且拒绝把整份语料塞进单帧。 */
+        public static final int MAX_MAX_CHARS = 65536;
+
+        private boolean enabled = false;
+        private int maxChars = 6000;
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+
+        public int getMaxChars() {
+            return maxChars;
+        }
+
+        public void setMaxChars(int maxChars) {
+            this.maxChars = maxChars;
+        }
+    }
+
+    /**
+     * {@code app.mcp.prompt.*}（D58，任务书 §6.2）：设备诊断模板 Prompt 暴露开关。
+     * 默认 false；开启需要装配方经六参 start 提供 {@code EquipmentPromptProvider}。
+     */
+    public static class Prompt {
+        private boolean enabled = false;
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+    }
+
+    /**
      * 启动期校验（fail-fast）。transport 白名单是唯一硬门禁，其它键取到非法值不炸启动。
      *
      * <p>刻意<b>不校验</b> {@code client.command} 是否存在：manual 模式下该值仅在演示时用到，
@@ -198,6 +253,14 @@ public class McpLocalProperties {
         if (server.getRequestTimeoutMs() <= 0) {
             throw new IllegalStateException(
                     "app.mcp.server.request-timeout-ms 必须为正数毫秒，实际: " + server.getRequestTimeoutMs());
+        }
+        // D58（任务书 §6.2-4）：max-chars 值域校验不看 enabled——"配置写错"与"功能没开"是两件事
+        // （与本类 transport 纪律同构，见 validate javadoc）。两条装载路径（Spring/子进程）共用本方法，
+        // 故值域在此统一兜底；Validator 侧负责启动诊断打点（任务书原文指向 Validator，落点差异登记 D201）。
+        if (resource.getMaxChars() < Resource.MIN_MAX_CHARS || resource.getMaxChars() > Resource.MAX_MAX_CHARS) {
+            throw new IllegalStateException("app.mcp.resource.max-chars 必须在 ["
+                    + Resource.MIN_MAX_CHARS + ", " + Resource.MAX_MAX_CHARS + "] 区间（下限=单文档正文预算，"
+                    + "上限=与 RESULT_BYTES_CAP 同族的单帧预算），实际: " + resource.getMaxChars());
         }
     }
 
@@ -236,6 +299,14 @@ public class McpLocalProperties {
                 resolve("d58.mcp.device-tool.bind-tenant-id", "D58_MCP_BIND_TENANT_ID", ""));
         p.getDeviceTool().setBindSessionId(
                 resolve("d58.mcp.device-tool.bind-session-id", "D58_MCP_BIND_SESSION_ID", ""));
+        // D58 三键（任务书 §6.2；G-5 键-码互证）：yml 长/短双 env 形态由 Spring 占位符承担，
+        // 本三级回落沿用 device-tool 先例取短键 env 名（D57 run5 教训：长短两形态都要有测试臂）。
+        p.getResource().setEnabled(Boolean.parseBoolean(
+                resolve("d58.mcp.resource.enabled", "D58_MCP_RES_ENABLED", "false")));
+        p.getResource().setMaxChars(Integer.parseInt(
+                resolve("d58.mcp.resource.max-chars", "D58_MCP_RES_MAX_CHARS", "6000")));
+        p.getPrompt().setEnabled(Boolean.parseBoolean(
+                resolve("d58.mcp.prompt.enabled", "D58_MCP_PRMT_ENABLED", "false")));
         p.validate();
         return p;
     }
@@ -293,5 +364,13 @@ public class McpLocalProperties {
 
     public DeviceTool getDeviceTool() {
         return deviceTool;
+    }
+
+    public Resource getResource() {
+        return resource;
+    }
+
+    public Prompt getPrompt() {
+        return prompt;
     }
 }

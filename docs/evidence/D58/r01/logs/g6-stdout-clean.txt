@@ -1,0 +1,4 @@
+G-6 stdout 洁净度尺（剥 [C→S]/[S→C] 方向前缀后逐行 ConvertFrom-Json 且 jsonrpc 键存在）  现算于 2026-12-11T12:40:07+08:00
+正式 transcript 件数=15（t1..t15；probe- 前缀 2 件不参与）
+合法帧行=91  非法行=0
+判定 = PASS（非帧行 0 条）
