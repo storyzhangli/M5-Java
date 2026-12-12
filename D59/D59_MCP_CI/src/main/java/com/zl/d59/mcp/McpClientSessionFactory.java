@@ -65,6 +65,28 @@ public final class McpClientSessionFactory {
         return openManaged(stdErrorHandler).session();
     }
 
+    /** 键位快照（D59-R2：{@code McpDialogBridgeHolder} 构桥需要同一 props——禁第二份配置读点）。 */
+    public McpLocalProperties properties() {
+        return props;
+    }
+
+    /**
+     * args 键切分（D234 消费面，包可见供单测直测）：空白分词、逐 token 透传；
+     * null/空白 → 空列表（R01 行为恒等臂）。
+     */
+    static java.util.List<String> splitArgs(String raw) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (raw == null || raw.isBlank()) {
+            return out;
+        }
+        for (String token : raw.trim().split("\\s+")) {
+            if (!token.isBlank()) {
+                out.add(token);
+            }
+        }
+        return out;
+    }
+
     /**
      * 显式接线出口（演示/用例专用）：无论键位开关，consumer 一律接上——用于 C6 用例把
      * "接线能力"与"键位门"分离验证（键位面 false 时的零监听面反证走 {@link #open(Consumer)}
@@ -82,8 +104,14 @@ public final class McpClientSessionFactory {
         String javaExe = (c.getJavaExecutable() == null || c.getJavaExecutable().isBlank())
                 ? McpLocalClient.currentJavaExecutable()
                 : c.getJavaExecutable();
+        // D234（R2 兑现键位）：app.mcp.client.args 在 R01 是"声明未消费"的悬空键——
+        // 生产装配形态（device-tool.enabled=true 的子进程需带外 bind 键）没有注入通道，
+        // 键-码一致性在此闭合。空串=空列表=R01 行为逐参恒等。
+        // 值域纪律：本键只透传 token，不做二次解析/改写（argv 组装唯一实现点仍在
+        // McpLocalClient.serverParameters，禁令③不破）。
+        java.util.List<String> extraArgs = splitArgs(c.getArgs());
         ServerParameters params = McpLocalClient.serverParameters(javaExe,
-                McpLocalClient.currentClasspath(), List.of());
+                McpLocalClient.currentClasspath(), extraArgs);
         StdioClientTransport transport = new StdioClientTransport(params, mapper);
         if (stdErrorHandler != null) {
             transport.setStdErrorHandler(stdErrorHandler);

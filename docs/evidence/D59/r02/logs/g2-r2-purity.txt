@@ -1,0 +1,3 @@
+G-2r2: mcp 包 R2 新件(Holder/Router)+改件新增行 数据访问禁词；config 包装配件豁免（D183 正解=Spring 装配位唯一落点）
+hits=0；装配件引用 AuthPrincipalRepository=设计内（config 域不在尺内，另行申报）
+G-2r2: PASS

@@ -1,0 +1,16 @@
+G-0r2 porcelain=14 offList=0
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/access/AuthPrincipalRepository.java
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpClientSessionFactory.java
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpDialogToolBridge.java
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpLocalServerMain.java
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/service/RemoteAiChatService.java
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/config/McpServerProductionAssembly.java
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpDialogBridgeHolder.java
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpToolTurnRouter.java
+?? D59/D59_MCP_CI/src/main/resources/logback-mcp-stdio.xml
+?? D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpProductionAssemblyR2Test.java
+?? D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpProductionDialogE2eR2Test.java
+?? D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpProductionRealProcessR2Test.java
+?? D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpToolTurnRouterR2Test.java
+?? docs/evidence/D59/r02/
+G-0r2: PASS

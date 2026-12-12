@@ -88,3 +88,11 @@ scope 必填不空参，快拒慢队看 elapsed。           （D229/S148）
 ├── 不可用：error=2 / explicit API 双形态 + fail-closed 重定形
 └── 列表变化：开关双态 + 集合尺 + 零感知负向
 ```
+
+## 八、R2 增补 · 生产装配形态四异常口径
+
+- 生产装配形态 process 13 例（r14 全绿）：断连=子进程 kill 臂／超时=slow 钩子臂／
+  不可用=拒连臂（SIGKILL 中途断供承 R1 尺，R2 未复跑=NOT RUN 如实）／
+  列表变化=**能力快照差等价口径**（listChanged=true 协商+两次 list 集合对照；动态 addTool 活体臂未做）。
+- 桥不可用恒 BACKEND_FAIL 5000 禁乐观回落（C9）；关闭态桥构造 DISABLED（c1 定案）。
+- 慢启动实证：装配形态 initialize 12.2s（JVM+boot 内嵌）——定标带宽须按生产形上界复核。

@@ -1,0 +1,6 @@
+G-1r2: 域=R2 面（S154 同款）：新主码 3 件全文(config/McpServerProductionAssembly+mcp/Holder+Router)+改件 5 枚 diff 新增行+R2 测试 4 件全文
+TEST-READ-EXEMPT(D232) McpProductionAssemblyR2Test.java
+TEST-READ-EXEMPT(D232) McpProductionAssemblyR2Test.java
+TEST-READ-EXEMPT(D232) McpProductionAssemblyR2Test.java
+hits=0 exemptions=3
+G-1r2: PASS

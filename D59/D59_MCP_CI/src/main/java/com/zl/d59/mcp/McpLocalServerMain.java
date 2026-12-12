@@ -11,11 +11,14 @@ import java.util.concurrent.locks.LockSupport;
 /**
  * MCP Server 的<b>独立进程入口</b>——本代 DoD-1 的执行体（真实两 OS 进程链路的被拉起侧）。
  *
- * <p><b>为什么刻意不启动 Spring 容器</b>：DoD-2 要求零端口、无新 HTTP 端点。
- * 若用 {@code SpringApplication.run} 拉起本进程，会连带启动 Web 容器（8080）与全部数据源，
- * 一个"状态查询用 MCP Server"就变成了"再跑一遍整个应用"——既违零端口，
- * 也让本代工具背上了它并不需要的启动依赖（DB 不可达即起不来）。
- * 本类因此是一个<b>纯 main</b>：只装载 SDK、只注册一个工具、只绑 stdin/stdout。</p>
+ * <p><b>容器形态的分代演进（R01→R2）</b>：R01 本类是<b>纯 main</b>——零 Spring、零端口、
+ * 零 DB 依赖，只装载 SDK、只注册一件工具、只绑 stdin/stdout。R2 需求①引入唯一例外分支：
+ * {@code app.mcp.device-tool.enabled=true} 时经 {@code config.McpServerProductionAssembly}
+ * 拉起<b>最小非 Web 容器</b>（WebApplicationType.NONE 保零端口；logging.config 钉死 stderr
+ * 保信道纯净），取既有容器单例组装真实委派件——<b>关闭态整条例外不存在，R01 行为恒等</b>。
+ * 该例外刻意不放在 mcp 包内完成（D183 装配外移铁律），本类只做"拒绝分档"：
+ * exit(2)=总开关、exit(3)=transport 非法、exit(4)=装配拒绝（无绑定/无可用身份行）、
+ * exit(5)=装配故障（存储/容器不可达）——四档语义互斥，排障可从退出码直接判型。</p>
  *
  * <p><b>三重阻塞开关</b>（§7，本代把"误启动"的门槛显式化）：</p>
  * <ol>
@@ -66,7 +69,36 @@ public final class McpLocalServerMain {
             return;
         }
 
-        McpLocalServer server = McpLocalServer.start(props, null, null);
+        // ===== D59-R2 需求①：device-tool 开启态走生产装配，获得真实委派件 =====
+        // 旧行为（R01）：本入口只有三参 start，device-tool.enabled=true 直接撞
+        // McpLocalServer:72-79 的无实例拒启闸（异常 exit=1，配置性失败与代码性失败不分档）。
+        // 新行为：开态经 config 包生产装配位（D183 预留落点）取容器单例 ToolExecutionService +
+        // one_auth_principal 权威身份 → 构造真实委派件 → 四参 start（执行链复用，零第二通道）。
+        // 关闭态整段旁路，R01 行为逐行恒等（DoD-10）。
+        McpLocalServer server;
+        com.zl.d59.config.McpServerProductionAssembly assembly = null;
+        if (props.getDeviceTool().isEnabled()) {
+            try {
+                assembly = com.zl.d59.config.McpServerProductionAssembly.assemble(props);
+            } catch (com.zl.d59.config.McpServerProductionAssembly.AssemblyRefusal refusal) {
+                System.err.println("[d59-mcp] production assembly refused: " + refusal.getMessage());
+                System.exit(4);
+                return;
+            } catch (RuntimeException | Error storeFailure) {
+                // 存储不可达/容器异常族：fail-fast 退出（禁降级为无委派装配——假通比拒启更坏）。
+                System.err.println("[d59-mcp] production assembly failed: "
+                        + storeFailure.getClass().getName() + ": " + storeFailure.getMessage());
+                System.exit(5);
+                return;
+            }
+            server = McpLocalServer.start(props, null, null, assembly.deviceTool());
+            System.err.println("[d59-mcp] production-assembled pid=" + ProcessHandle.current().pid()
+                    + " bindTrace=" + com.zl.d59.config.McpServerProductionAssembly
+                            .sanitize(assembly.binding().traceId()));
+        } else {
+            server = McpLocalServer.start(props, null, null);
+        }
+        final var productionAssembly = assembly;
         System.err.println("[d59-mcp] main thread holding; pid=" + ProcessHandle.current().pid()
                 + " tool=" + McpLocalSpec.TOOL_NAME
                 + " args=" + (args == null ? 0 : args.length)
@@ -80,5 +112,9 @@ public final class McpLocalServerMain {
         }
         System.err.println("[d59-mcp] main thread interrupted, shutting down");
         server.shutdown();
+        // 关停顺序（装配件 javadoc 互证）：先协议面（server），再容器（DB/Redis 连接池）。
+        if (productionAssembly != null) {
+            productionAssembly.close();
+        }
     }
 }

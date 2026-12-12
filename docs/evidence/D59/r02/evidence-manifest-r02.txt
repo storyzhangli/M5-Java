@@ -1,0 +1,30 @@
+evidence-manifest-r02.txt
+D59 R2 证据件清单（现算：27 件，含本 manifest）
+
+contract\production-negotiation-r02.json | 2771B
+d59-quality-report-r02.md | 2602B
+evidence-manifest-r02.txt | 1066B
+iteration_records\D59_state_R02.md | 3080B
+logs\d59r2-seed-before-r02.txt | 359B
+logs\g0-r2-workspace.txt | 1063B
+logs\g1-r2-path-primitive.txt | 369B
+logs\g10-r2-process-zero.txt | 89B
+logs\g11-r2-logback-stdio.txt | 145B
+logs\g2-r2-purity.txt | 266B
+logs\g4-r2-namespace.txt | 394B
+logs\g5-r2-key-code.txt | 620B
+logs\g9-r2-immutable.txt | 431B
+logs\mvn-test-r12-process.txt | 91912B
+logs\mvn-test-r13-process.txt | 86947B
+logs\mvn-test-r14-process.txt | 83942B
+logs\mvn-test-r15-e2e.txt | 9753B
+logs\mvn-test-r16-e2e.txt | 12913B
+logs\mvn-test-r17-e2e.txt | 10772B
+logs\mvn-test-r18-full-anchored.txt | 221159B
+logs\mvn-test-r19-full-default.txt | 132818B
+logs\porcelain-final-r02.txt | 1020B
+records\contract-sha-r02.txt | 193B
+records\d59-defect-register-r02.md | 5385B
+records\eol-check-r02.txt | 881B
+records\process-census-r02.txt | 902B
+sequence\e2e-sequence-r02.md | 2615B

@@ -1,0 +1,97 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< org.ai.m5.qw:D59_MCP_CI >-----------------------
+[INFO] Building D59_MCP_CI 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D59_MCP_CI ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D59_MCP_CI ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 28 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D59_MCP_CI ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D59_MCP_CI ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D59_MCP_CI ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpBridgeFailClosedTest.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpBridgeFailClosedTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D59_MCP_CI ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d59.mcp.McpProductionDialogE2eR2Test
+2026-12-12 16:38:11.017 INFO  [mcp-prod] [thread=background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-12 16:38:11.081 INFO  [mcp-prod] [thread=main] o.a.m.surefire.booter.ForkedBooter - Starting ForkedBooter v3.5.6 using Java 21.0.7 with PID 31228 (started by zl in E:\AI\project\AI-Learning-one\M5-Java\D59\D59_MCP_CI)
+2026-12-12 16:38:11.082 INFO  [mcp-prod] [thread=main] o.a.m.surefire.booter.ForkedBooter - The following 1 profile is active: "test"
+2026-12-12 16:38:13.733 INFO  [mcp-prod] [thread=main] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-12 16:38:13.737 INFO  [mcp-prod] [thread=main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-12 16:38:14.047 INFO  [mcp-prod] [thread=main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 288 ms. Found 0 Redis repository interfaces.
+2026-12-12 16:38:16.651 INFO  [mcp-prod] [thread=main] c.zl.d59.knowledge.KnowledgeCorpus - �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+2026-12-12 16:38:16.939 INFO  [mcp-prod] [thread=main] o.s.a.v.pgvector.PgVectorStore - Using the vector table name: d59_vector_store. Is empty: false
+2026-12-12 16:38:16.943 INFO  [mcp-prod] [thread=main] o.s.a.v.pgvector.PgVectorStore - Initializing PGVectorStore schema for table: d59_vector_store in schema: public
+2026-12-12 16:38:16.944 INFO  [mcp-prod] [thread=main] o.s.a.v.pgvector.PgVectorStore - vectorTableValidationsEnabled false
+2026-12-12 16:38:16.950 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - pgvector-pool - Starting...
+2026-12-12 16:38:17.240 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.pool.HikariPool - pgvector-pool - Added connection org.postgresql.jdbc.PgConnection@73b22c54
+2026-12-12 16:38:17.243 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - pgvector-pool - Start completed.
+[d59-mcp] app.mcp validated: enabled=false transport=stdio server=d59-local-server:1.0.0 client.launch=manual resource=false/maxChars=6000 prompt=false client.timeout=90000/90000 spawnWait=30000 toolsChanged=false bridge=true
+2026-12-12 16:38:20.066 INFO  [mcp-prod] [thread=main] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.context.annotation.AnnotationConfigApplicationContext@14fc5d40
+2026-12-12 16:38:20.790 INFO  [mcp-prod] [thread=main] o.a.m.surefire.booter.ForkedBooter - Started ForkedBooter in 10.546 seconds (process running for 11.855)
+2026-12-12 16:38:20.814 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-12 16:38:21.089 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@d6a6608
+2026-12-12 16:38:21.089 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-12 16:38:21.272 INFO  [mcp-prod] [thread=main] c.z.d59.prompt.PromptSeedInitializer - Prompt ���ӳ�ʼ����ɣ����� 0 �������������ݿ��Ѵ��ڣ�8 ����ʧ�� 0 ������Դ=prompt-templates/seed-templates.json
+[d59-mcp-client] stage=launch elapsedMs=27541326 pid=31228 requestTimeoutMs=90000 initTimeoutMs=90000 spawnWaitMs=30000 toolsChanged=false consumerAttached=false state=NOT_INITIALIZED
+2026-12-12 16:38:21.342 INFO  [mcp-prod] [thread=boundedElastic-1] i.m.c.transport.StdioClientTransport - MCP server starting.
+2026-12-12 16:38:21.428 INFO  [mcp-prod] [thread=boundedElastic-1] i.m.c.transport.StdioClientTransport - MCP server started
+2026-12-12 16:38:34.460 INFO  [mcp-prod] [thread=pool-4-thread-1] i.m.client.LifecycleInitializer - Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+[d59-mcp-client] stage=bridge elapsedMs=27554597 pid=31228 outcome=INVALID_ARGS elapsedMs=109
+E2-DUMP outcome=INVALID_ARGS keys=[]
+2026-12-12 16:38:36.228 INFO  [mcp-prod] [thread=main] MODEL_CALL - {"event":"MODEL_CALL","requestId":null,"traceId":null,"provider":"deepseek","model":"deepseek-flash","callMode":"SYNC","startTime":"2026-12-12T08:38:34.603525600Z","endTime":"2026-12-12T08:38:36.227506800Z","durationMs":1624,"outcome":"SUCCESS","errorCode":null,"usageStatus":"AVAILABLE","usageSource":"PROVIDER_METADATA","promptTokens":577,"completionTokens":97,"totalTokens":674,"responseId":"9aab0eae-6484-48e2-a2ce-a45bf3b83772","timeToFirstChunkMs":null}
+[d59-mcp-client] stage=bridge elapsedMs=27556282 pid=31228 outcome=SUCCESS elapsedMs=39
+2026-12-12 16:38:42.449 INFO  [mcp-prod] [thread=main] MODEL_CALL - {"event":"MODEL_CALL","requestId":null,"traceId":null,"provider":"deepseek","model":"deepseek-flash","callMode":"SYNC","startTime":"2026-12-12T08:38:36.269793100Z","endTime":"2026-12-12T08:38:42.449717400Z","durationMs":6179,"outcome":"SUCCESS","errorCode":null,"usageStatus":"AVAILABLE","usageSource":"PROVIDER_METADATA","promptTokens":739,"completionTokens":1121,"totalTokens":1860,"responseId":"ae93341a-ec34-49e3-95ab-312022f0025d","timeToFirstChunkMs":null}
+2026-12-12 16:38:42.449 INFO  [mcp-prod] [thread=main] c.zl.d59.service.RemoteAiChatService - �����ߵ�����ɣ�model=deepseek-flash������ִ�д���=1��answerLength=1288
+E1-DUMP answerLength=1288 head=## һ����ѯ���
+
+���߷��ص���**��ǰ�Ի��Ự���ؽ�����ϢͶӰ**��`origin: CONVERSATION_PROFILE`���������豸̨�˻�ʵʱң�⣺
+
+| �ֶ� | ֵ | ��Դ |
+|---|---|---|
+| �豸��� |
+2026-12-12 16:38:42.603 WARN  [mcp-prod] [thread=parallel-9] i.m.c.transport.StdioClientTransport - Process terminated with code 1
+[d59-mcp-client] stage=close elapsedMs=27562652 pid=31228 state=NOT_INITIALIZED
+2026-12-12 16:38:42.652 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - pgvector-pool - Shutdown initiated...
+2026-12-12 16:38:42.655 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - pgvector-pool - Shutdown completed.
+2026-12-12 16:38:42.656 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-12 16:38:42.664 INFO  [mcp-prod] [thread=main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+REAP-DUMP[e2e-final] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.56 s -- in com.zl.d59.mcp.McpProductionDialogE2eR2Test
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  54.053 s
+[INFO] Finished at: 2026-12-12T16:38:45+08:00
+[INFO] ------------------------------------------------------------------------
+

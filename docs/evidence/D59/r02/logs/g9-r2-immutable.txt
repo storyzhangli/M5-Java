@@ -1,0 +1,6 @@
+G-9r2: 冻结锚现算（SHA256-12 口径，R01 final-metrics-r01.txt 同尺）——yml/gitattributes/前代树零触碰
+porcelain 命中前代=0
+yml bytes=30825 LF=477 SHA256-12=E6A12218AA08（R01 锚 30825B/477LF/E6A12218AA08 须零动）
+.gitattributes bytes=10793 SHA256-12=16E915B3E391（R01 锚 10793B/16E915B3E391；R2 裁决 A-89 追加=0 行，须恒等）
+git diff HEAD 冻结二件命中=0（须 0）
+G-9r2: PASS

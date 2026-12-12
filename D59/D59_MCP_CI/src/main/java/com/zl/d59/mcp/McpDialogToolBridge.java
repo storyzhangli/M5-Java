@@ -137,6 +137,16 @@ public final class McpDialogToolBridge implements AutoCloseable {
         }
     }
 
+    /**
+     * D59-R2：桥侧失败载荷的唯一书写位（七值失败族定形 {@code {"error","code","message"}}，
+     * 与 P2 侧 {@code DeviceStatusMcpTool.handle} 的失败载荷同构——路由器回 BACKEND_FAIL 时
+     * 复用本形，禁在调用方各自手拼第二份 JSON 串，D-13 收敛定式）。
+     */
+    public static String failPayload(String code, String message) {
+        return "{\"error\":\"BACKEND_FAIL\",\"code\":\"" + (code == null ? "5000" : code)
+                + "\",\"message\":\"" + (message == null ? "MCP 桥接失败" : message) + "\"}";
+    }
+
     /** 当前服务端工具名集合（集合尺，禁断序——D203；C1 白名单断言的数据源）。 */
     public Set<String> exposedToolNames() {
         McpSchema.ListToolsResult tools = client.listTools();

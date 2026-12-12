@@ -1,0 +1,18 @@
+G-5r2: client.args（D234 兑现）与 bind 三键（D233 兑现）三向互证
+yml.client.args 行 = True
+props.getArgs/setArgs = True
+props.resolve client.args = True
+factory.splitArgs(c.getArgs()) = True
+R2 测试消费 args 注入 = True
+yml.bind-user-id 行 = True
+props.bindUserId = True
+装配消费 bindUserId = True
+yml.bind-tenant-id 行 = True
+props.bindTenantId = True
+装配消费 bindTenantId = True
+yml.bind-session-id 行 = True
+props.bindSessionId = True
+装配消费 bindSessionId = True
+装配 --args 注入通道(非 defaultProperties，剥注释码面尺) = True
+bad=0
+G-5r2: PASS

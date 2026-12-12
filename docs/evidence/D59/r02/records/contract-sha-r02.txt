@@ -1,0 +1,7 @@
+contract-sha-r02.txt
+
+production-negotiation-r02.json SHA256-12=
+064D6486689F
+e2e-sequence-r02.md SHA256-12=
+762876E3F975
+口径：SHA256 前 12 位大写，与 R01 final-metrics 同尺

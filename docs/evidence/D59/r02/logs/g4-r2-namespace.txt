@@ -1,0 +1,5 @@
+G-4r2: spring.ai.mcp——R2 新面唯一合法消费=装配件禁用声明字符串（run("--spring.ai.mcp.client.enabled=false")），逐处申报
+EXEMPT-STRING McpServerProductionAssembly.java x1（字符串字面：禁用声明/断言尺，S136 同源）
+EXEMPT-STRING McpClientDisabledIdentityTest.java x1（字符串字面：禁用声明/断言尺，S136 同源）
+bad=0
+G-4r2: PASS

@@ -1,0 +1,12 @@
+D59 R2 process-census（现账，收工采）
+
+mvn-test-r12-process.txt| Tests run: 13, Failures: 0, Errors: 8, Skipped: 0 | BUILD FAILURE
+mvn-test-r13-process.txt| Tests run: 13, Failures: 2, Errors: 1, Skipped: 0 | BUILD FAILURE
+mvn-test-r14-process.txt| Tests run: 13, Failures: 0, Errors: 0, Skipped: 0 | BUILD SUCCESS
+mvn-test-r15-e2e.txt| Tests run: 2, Failures: 0, Errors: 2, Skipped: 0 | BUILD FAILURE
+mvn-test-r16-e2e.txt| Tests run: 2, Failures: 1, Errors: 0, Skipped: 0 | BUILD FAILURE
+mvn-test-r17-e2e.txt| Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 | BUILD SUCCESS
+mvn-test-r18-full-anchored.txt| Tests run: 132, Failures: 0, Errors: 0, Skipped: 0 | BUILD SUCCESS
+mvn-test-r19-full-default.txt| Tests run: 132, Failures: 0, Errors: 0, Skipped: 15 | BUILD SUCCESS
+
+mvn 跑批现账=8 件（r12,r13,r14,r15,r16,r17,r18,r19）+ 前段快速单测/compile 转录在册另计

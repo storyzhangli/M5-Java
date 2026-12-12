@@ -110,3 +110,23 @@ D59 MCP Client 集成
 ├── 协议面：2024-11-05 / listChanged / -32602 定稿 / EOF 不自退（已知债）
 └── 证据面：96 例 + 帧 6 件 + negotiation 10 键 + 守卫 14 件 + boot 双臂
 ```
+
+---
+
+## 十一、R2 增补 · 生产装配与对话链路（2026-12-12）
+
+- **生产 Server 装配**：`config/McpServerProductionAssembly`（A-82 落 config 包避 D183）以
+  `ObjectProvider<ToolExecutionService>` 取真执行体委派注入 `McpLocalServerMain` 四参通道；
+  ServerMain exit 四档（2=开关关/3=transport 非法/4=AssemblyRefusal/5=装配故障）。
+  **钉项通道定案（D235）**：`SpringApplicationBuilder.properties()` 落 defaultProperties 被 yml
+  `${ACCESS_ENABLED:false}` 压制 → 必须 `.run("--app.access.enabled=true", …)` commandLineArgs。
+- **对话链路**：`mcp/McpToolTurnRouter`（@ConditionalOnProperty dialog-bridge-enabled）挂
+  `RemoteAiChatService`（8 参构造）四规则：非桥目标委托 execute／桥不可用 BACKEND_FAIL 5000 禁回落／
+  非法 JSON 委托治理／宿主 ctx 受控键不进桥。懒建常驻=`McpDialogBridgeHolder`。
+- **真实 E2E（r17 2/2）**：真模型触发→Client→生产 Server→既有权限治理→回模型→最终回答
+  （E1 1288 字符）；负臂 E2=closed schema 带身份键整包 INVALID_ARGS 4001（任务书⑤最严形态）。
+- **身份宿主绑定（D233）**：bind-user/tenant/session 三键由装配面读 yml 入宿主 ctx，模型参数零身份面。
+- **测试终账（双口径）**：r18 双 gate **132/132 全绿**；r19 默认口径 117+15skip。守卫 8/8 PASS
+  （SHA 锚尺反推=SHA256-12，冻结二件与 HEAD blob 零动）。
+- **证据**：`docs/evidence/D59/r02/` 27 件（contract json SHA256-12 在册、sequence graphTD 双轨、
+  defect-register R2 册=D233-D236+S158-S162+A-82-A-89）。

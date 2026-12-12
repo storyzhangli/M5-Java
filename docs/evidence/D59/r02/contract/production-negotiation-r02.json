@@ -1,0 +1,50 @@
+{
+  "artifact": "D59-R2 production-assembly negotiation (r02)",
+  "generated": "2026-12-12T16:40+08:00",
+  "source": "docs/temp_docs/D59/D59R2FrameProbe.java 实跑（transcript: frameprobe-out-r02.txt）+ r14 surefire DUMP 现账",
+  "transport": "stdio（子进程 com.zl.d59.mcp.McpLocalServerMain，生产装配分支）",
+  "spawn_argv": [
+    "-Dfile.encoding=UTF-8",
+    "-Dstdout.encoding=UTF-8",
+    "-Dstderr.encoding=UTF-8",
+    "-Dd59.mcp.enabled=true",
+    "-Dd59.mcp.transport=stdio",
+    "-Dd59.mcp.device-tool.enabled=true",
+    "-Dd59.mcp.device-tool.bind-user-id=d55e2eUser",
+    "-Dd59.mcp.device-tool.bind-tenant-id=D55E2E",
+    "-Dd59.mcp.device-tool.bind-session-id=d59r2e2esess0001"
+  ],
+  "argv_channel": "app.mcp.client.args（D234 本代兑现：McpClientSessionFactory.splitArgs 空白分词逐 token 透传）",
+  "initialize": {
+    "negotiated_protocol_version": "2024-11-05",
+    "server_info": "d59-local-server:1.0.0",
+    "capabilities": { "tools.listChanged": true, "resources": null, "prompts": null, "logging": "present" },
+    "elapsed_ms": 13822,
+    "boot_note": "含最小非 Web 容器启动（Started McpLocalServerMain in 9.724s，r14 stderr 在册）"
+  },
+  "tools_list": {
+    "count": 2,
+    "items": [
+      { "name": "one_line_runtime_status", "schema_properties": ["scope", "verbose"] },
+      { "name": "get_device_status", "schema_properties": ["deviceSerial", "deviceModel"] }
+    ],
+    "delta_vs_r01_identity_form": {
+      "on": ["one_line_runtime_status", "get_device_status"],
+      "off": ["one_line_runtime_status"],
+      "evidence": "r14 C1-DUMP on/off 集合差恰=get_device_status 一件"
+    }
+  },
+  "tools_call": {
+    "tool": "get_device_status",
+    "arguments": { "deviceSerial": "DEV-A1" },
+    "isError": false,
+    "payload_head": "{\"origin\":\"CONVERSATION_PROFILE\",\"sourceType\":\"SESSION_INFERRED\",\"deviceSerial\":\"DEV-A1\",\"deviceModel\":\"MX-3000\",\"faultCode\":null,\"occurrenceInfo\":null,\"observedSymptoms\":[...",
+    "governance": "既有 ToolExecutionService 单例真执行（seed 会话投影 + d55e2eUser scope 授权，零第二通道）"
+  },
+  "identity_channel": {
+    "form": "宿主带外（argv -D bind 三键 → one_auth_principal 权威表装配期解析一次 → McpPrincipalBinding 快照）",
+    "model_arguments_identity": "禁止：closed schema additionalProperties=false，带身份键整包 4001 拒收（r14 P6-DUMP / r17 E2-DUMP 双证）",
+    "refusal_tiers": "exit(2)=enabled 关 / exit(3)=transport 非法 / exit(4)=装配拒绝 / exit(5)=装配故障"
+  },
+  "stdout_purity": "全链零非帧输出（initialize/tools/list/call 三帧皆达；日志钉 logging.config=classpath:logback-mcp-stdio.xml，经 run(--k=v) commandLineArgs 通道）"
+}

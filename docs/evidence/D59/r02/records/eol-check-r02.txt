@@ -1,0 +1,19 @@
+eol-check-r02.txt
+
+D59R2Seed.java| CR=0 LF=66 BOM=False
+D59R2HandshakeProbe.java| CR=0 LF=50 BOM=False
+D59R2FrameProbe.java| CR=0 LF=51 BOM=False
+D59GuardsR2.ps1| CR=0 LF=209 BOM=False
+anchor-recheck.ps1| CR=0 LF=39 BOM=False
+production-negotiation-r02.json| CR=0 LF=50 BOM=False
+e2e-sequence-r02.md| CR=0 LF=41 BOM=False
+logback-mcp-stdio.xml| CR=0 LF=26 BOM=False
+McpServerProductionAssembly.java| CR=0 LF=190 BOM=False
+McpDialogBridgeHolder.java| CR=0 LF=108 BOM=False
+McpToolTurnRouter.java| CR=0 LF=128 BOM=False
+McpProductionAssemblyR2Test.java| CR=0 LF=205 BOM=False
+McpProductionDialogE2eR2Test.java| CR=0 LF=131 BOM=False
+McpProductionRealProcessR2Test.java| CR=0 LF=333 BOM=False
+McpToolTurnRouterR2Test.java| CR=0 LF=218 BOM=False
+
+CR 非零件数=0（temp_docs/evidence/主码新件口径：仓内件须 LF；temp_docs 探针件 CRLF 双轨如实）

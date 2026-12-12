@@ -1,0 +1,5 @@
+G-11r2: bytes=1375 CR=0 LF=26
+target=System.err 命中=2
+FILE appender 命中=0 尺：0
+剥注释后 System.out 零命中=True
+G-11r2: PASS

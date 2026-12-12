@@ -97,6 +97,13 @@ public class RemoteAiChatService implements AiChatService {
      */
     private final ObjectProvider<ToolExecutionService> toolExecutionServiceProvider;
 
+    /**
+     * D59-R2 需求②：MCP 回合路由器（软依赖——{@code app.mcp.client.dialog-bridge-enabled}
+     * 关闭态容器内零本 Bean，工具回合继续走 R01 直调路径，行为恒等；开启态桥目标工具
+     * 经 P2 生产装配子进程执行，执行链仍是同一张 invokers 表）。
+     */
+    private final ObjectProvider<com.zl.d59.mcp.McpToolTurnRouter> toolTurnRouterProvider;
+
     public RemoteAiChatService(
             ChatModel chatModel,
             AiProperties aiProperties,
@@ -104,7 +111,8 @@ public class RemoteAiChatService implements AiChatService {
             ModelResilienceSupport resilienceSupport,
             ModelCallRecorder recorder,
             @Value("${app.ai.thinking.reasoner-model:deepseek-reasoner}") String reasonerModel,
-            ObjectProvider<ToolExecutionService> toolExecutionServiceProvider) {
+            ObjectProvider<ToolExecutionService> toolExecutionServiceProvider,
+            ObjectProvider<com.zl.d59.mcp.McpToolTurnRouter> toolTurnRouterProvider) {
         this.chatModel = chatModel;
         this.aiProperties = aiProperties;
         this.chatModelPort = chatModelPort;
@@ -112,6 +120,7 @@ public class RemoteAiChatService implements AiChatService {
         this.recorder = recorder;
         this.reasonerModel = reasonerModel;
         this.toolExecutionServiceProvider = toolExecutionServiceProvider;
+        this.toolTurnRouterProvider = toolTurnRouterProvider;
     }
 
     @Override
@@ -285,6 +294,9 @@ public class RemoteAiChatService implements AiChatService {
         // 上限唯一来源=执行侧 chainWallBudgetMs()，禁在本类另立数字；≤0=不下传=链级闸不启用（行为恒等）。
         final long chainWall = executionService.chainWallBudgetMs();
         final long chainStart = System.nanoTime();
+        // R2 需求②：路由器取一次（回合内不重复解析 Bean）；null=桥未开启 → R01 直调恒等路径。
+        final com.zl.d59.mcp.McpToolTurnRouter turnRouter =
+                toolTurnRouterProvider == null ? null : toolTurnRouterProvider.getIfAvailable();
         // R03-FIX1b：traceId 仅采信受控 String 值；缺键传 null，禁 String.valueOf 落审计 "null" 字面量
         Object traceIdValue = request.contextValues().get(ToolContextKeys.TOOL_CTX_TRACE_ID);
         String traceId = traceIdValue instanceof String t ? t : null;
@@ -314,11 +326,16 @@ public class RemoteAiChatService implements AiChatService {
                 }
                 boolean r2Family = "R2".equals(
                         com.zl.d59.tool.meta.ToolRiskMetadata.of(call.name()).riskLevel());
-                ToolExecutionService.ToolInvocationResult result = executionService.execute(
-                        call.name(), call.arguments(),
-                        chainContext(request.contextValues(), chainStart, chainWall),
-                        traceId, executedCalls,
-                        r2Family ? r2Calls : perToolCalls.getOrDefault(call.name(), 0));
+                int sameCalls = r2Family ? r2Calls : perToolCalls.getOrDefault(call.name(), 0);
+                java.util.Map<String, Object> turnCtx =
+                        chainContext(request.contextValues(), chainStart, chainWall);
+                // R2 需求②：桥开启态经路由器（桥目标工具走 P2，其余委托既有 execute）；
+                // 关闭态 turnRouter=null → 直连 executionService.execute，与 R01 逐参恒等。
+                ToolExecutionService.ToolInvocationResult result = turnRouter != null
+                        ? turnRouter.route(call.name(), call.arguments(), turnCtx, traceId,
+                                executedCalls, sameCalls)
+                        : executionService.execute(call.name(), call.arguments(), turnCtx,
+                                traceId, executedCalls, sameCalls);
                 executedCalls++;
                 perToolCalls.merge(call.name(), 1, Integer::sum);
                 if (r2Family) {
