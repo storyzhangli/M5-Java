@@ -1,0 +1,2 @@
+D59 收工进程终扫（run11 后）:
+ 口径: S123 WMI 命令行尺（ProcessHandle 恒 false 禁用）；S124 -EncodedCommand 通道 终扫 0 枚 = 本代全部子进程收口（含 D231 惰性补连泄漏臂修复后） 前代同尺先例: D56 r02e / D57 / D58 全 0WMI-FINAL-SWEEP count=0

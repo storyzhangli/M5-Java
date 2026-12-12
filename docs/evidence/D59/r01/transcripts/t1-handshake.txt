@@ -1,0 +1,4 @@
+# L0 pid=2288 case=t1-handshake elapsedMs=3827 src=D59FrameProbe.ps1 (manual client, raw frames from child stdout)
+C->S {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"d59-frame-probe","version":"1.0.0"}}}
+S->C {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":true}},"serverInfo":{"name":"d59-local-server","version":"1.0.0"}}}
+C->S {"jsonrpc":"2.0","method":"notifications/initialized"}

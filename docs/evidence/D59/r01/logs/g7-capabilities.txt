@@ -1,0 +1,3 @@
+G-7: negotiation capabilities.tools.listChanged=True
+argv 含 device-tool.enabled=true=True；开启态 tools/list=2 支（r3.3 实测）
+G-7: PASS

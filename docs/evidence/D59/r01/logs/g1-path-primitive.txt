@@ -1,0 +1,23 @@
+G-1 scan: 域=本代新增面（S154）：新主码件全文+改动件 git diff 新增行；既有行 L32(currentJavaExecutable, D58 期)不属本代面
+（新件全文域如上；主码 hits 须 0——temp 读取臂若触发按 A-80 登记位豁免行呈现）
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L168 File direct = new File("src/main/java/com/zl/d59/mcp");
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L172 File viaParent = new File(new File(".."), "src/main/java/com/zl/d59/mcp");
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L172 File viaParent = new File(new File(".."), "src/main/java/com/zl/d59/mcp");
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L181 File direct = new File("src/test/java/com/zl/d59/mcp");
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L185 File viaParent = new File(new File(".."), "src/test/java/com/zl/d59/mcp");
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L185 File viaParent = new File(new File(".."), "src/test/java/com/zl/d59/mcp");
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L46 Files.readString(f.toPath(), StandardCharsets.UTF_8);
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L139 return String.join("\n", codeOnlyLines(Files.readString(file.toPath())));
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L144 List<String> lines = codeOnlyLines(Files.readString(file.toPath()));
+TEST-READ-EXEMPT(D232) GuardSourceScanner.java:L156 List<String> lines = codeOnlyLines(Files.readString(file.toPath()));
+TEST-READ-EXEMPT(D232) McpBridgeFailClosedTest.java:L31 String code = GuardSourceScanner.codeArea(new File(
+TEST-READ-EXEMPT(D232) McpBridgeFailClosedTest.java:L47 String code = GuardSourceScanner.codeArea(new File(
+TEST-READ-EXEMPT(D232) McpBridgeFailClosedTest.java:L56 List<String> hits = GuardSourceScanner.codeHits(new File(
+TEST-READ-EXEMPT(D232) McpClientDisabledIdentityTest.java:L82 java.io.File yml = new java.io.File(GuardSourceScanner.moduleSrcRoot(),
+TEST-READ-EXEMPT(D232) McpClientDisabledIdentityTest.java:L96 java.io.File tes = new java.io.File(GuardSourceScanner.moduleSrcRoot(),
+TEST-READ-EXEMPT(D232) McpClientDisabledIdentityTest.java:L85 String text = java.nio.file.Files.readString(yml.toPath());
+TEST-READ-EXEMPT(D232) McpClientLifecycleTest.java:L100 assertTrue(java.nio.file.Files.exists(java.nio.file.Path.of(exe)), "应命中当前 JDK: " + exe);
+TEST-READ-EXEMPT(D232) McpClientRoundTripTest.java:L278 java.nio.file.Files.createDirectories(out.getParent());
+TEST-READ-EXEMPT(D232) McpClientRoundTripTest.java:L280 var written = mapper.readTree(java.nio.file.Files.readString(out));
+hits=0 exemptions=19 skippedNonUtf8(main)=/(test)=0
+G-1: PASS

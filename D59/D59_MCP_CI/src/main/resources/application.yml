@@ -52,13 +52,17 @@ app:
   # ==================================================================
   # 本地 MCP 最小链路（MCP Java SDK 直连，Stdio 传输，零网络端口）。
   #
-  # 命名空间纪律（任务书 §7 键位分界 / KP85）：
+  # 命名空间纪律（任务书 §7 键位分界 / KP85 / KP119；注释口径修订=任务书 §7.4-3，D207 证伪件）：
   # - 本段挂在既有顶级 app: 之下，与 app.ai、app.pgvector 同层，是本代唯一新增命名空间；
   # - 任务书 §7 示例给的是"新起顶级 app: + 其下 mcp:"两段写法，而本仓顶级 app: 必须保持唯一，
   #   故实际落盘把示例降级为既有 app: 的子键插入。若另起一个顶级 app:，YAML 重复键会使
   #   整个 app 命名空间被后一段覆盖——正是下方 L293-301 事故注释记载的崩法（只增子键、不改父键行）；
-  # - 禁占用 starter 专用命名空间（spring 前缀下的 ai.mcp 分支）：那套键归 Spring AI MCP starter 自动装配，本代未引 starter
-  #   （离线仓 14 个 MCP 装配层构件 0/14），写了既不生效，又制造"已配 MCP"的假象。
+  # - 双命名空间不可互换（KP119）：starter 自动装配命名空间（spring 段内 ai: 下的 mcp: 分支）与自研
+  #   app.mcp.* 的语义、默认值、校验落点全不同。构件可得性实测：MCP 装配层构件离线仓**可得**
+  #   （旧断言"14 构件不可得"已被 resolve 实测证伪——D207，见 docs\temp_docs\D59\d59-probe3-resolve.txt）；
+  #   本代按模块 pom 在册决策**仍不引入 starter**（D220=A-74 改判备选A：装配面夺取、依赖闭包扩容、
+  #   零漂移证据失效三理由），故本文件不写该分支块，其命名空间全文保持 0 行
+  #   （G-4 尺=A-74 未过形态的断言口径）。
   #
   # 键位语义（本代自研键，非 starter 键位，不可与官方 starter 侧 server 系键互换）：
   mcp:
@@ -81,6 +85,18 @@ app:
       java-executable: ${D59_MCP_JAVA:}
       command: ${D59_MCP_SERVER_COMMAND:}
       args: ${D59_MCP_SERVER_ARGS:}
+      # D59 客户端 5 键（任务书 §7.1；全默认值与既有硬编码行为等价，缺省零新增面）：
+      # 单请求超时。值域 [1000, server.request-timeout-ms)——C3 硬尺 client<server，越界 validate() 拒启；
+      # env 双形态（长键文档态/短键主形态，relaxed binding 不支持连字符 env 名，显式嵌套兜双）。
+      request-timeout-ms: ${D59_MCP_CLIENT_REQUEST_TIMEOUT_MS:${D59_MCP_CLIENT_TIMEOUT_MS:12000}}
+      # 握手超时。值域 [1000, request-timeout-ms]——initialize 慢于单请求上限属配置错误。
+      initialization-timeout-ms: ${D59_MCP_CLIENT_INIT_TIMEOUT_MS:12000}
+      # 子进程就绪等待上限（McpClientDiagnostics#waitForReadiness 消费；C5 拒启形态快速暴露）。
+      spawn-wait-ms: ${D59_MCP_CLIENT_SPAWN_WAIT_MS:5000}
+      # true 才注册 toolsChangeConsumer（C6）；默认关=零新增监听面（A-76 推荐形态）。
+      tools-list-changed-enabled: ${D59_MCP_CLIENT_TOOLS_CHANGED_ENABLED:false}
+      # true 才允许对话侧经 MCP 回环；须 device-tool.enabled=true 同开，否则 validate 拒启（§9.3-3）。
+      dialog-bridge-enabled: ${D59_MCP_CLIENT_BRIDGE_ENABLED:false}
     #「暴露设备查询 MCP Tool」键位（任务书 §7.2；键-码一致性由守卫逐条互证）：
     # 本代最小暴露——默认关闭时 MCP 只注册 1 件工具（one_line_runtime_status），行为与 D56 完全一致；
     # 开启需经 McpLocalServer#start 四参重载显式传入已装配的委派件（D183 装配外移；

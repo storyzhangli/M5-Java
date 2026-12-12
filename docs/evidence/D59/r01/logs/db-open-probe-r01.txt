@@ -1,0 +1,16 @@
+  MySQL VERSION                9.7.0-commercial
+  ai_db BASE TABLE             54
+  device ��������                  0
+  prompt_template COUNT(*)     26
+  prompt_template deleted=0    12
+  prompt_template ENABLED      26
+  scene ȫ��                     code_review,customer_service,device_customer_service,equipment_customer_service,equipment_technical_engineer,information_extraction,programming,summarization,technical_engineer,technical_explanation
+  one_auth_principal ROWS      8
+  principal user/tenant        d54e2eAdmin/D54E2E,d54e2eDis/D54E2E,d54e2eExp/D54E2E,d54e2eUser/D54E2E,d55e2eAdmin/D55E2E,d55e2eDis/D55E2E,d55e2eExp/D55E2E,d55e2eUser/D55E2E
+  knowledge_document ROWS      18
+  PG VERSION                   PostgreSQL 18.7 (Debian 18.7-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+  public ����                    44
+  vector_store ����              d32_it_vector_store,d30_vector_store,d31_it_vector_store,vector_store,d31_vector_store,d32_vector_store,d33_vector_store,d34_vector_store,d35_vector_store,d36_vector_store,d37_vector_store,d38_vector_store,one_d38_vector_store,two_vector_store,d40_vector_store,d39_vector_store,d41_vector_store,d42_vector_store,d43_vector_store,one_d43_vector_store,d44_vector_store,one_d44_vector_store,d45_vector_store,d46_vector_store,d47_vector_store,d48_vector_store,d49_vector_store,d50_vector_store,d51_vector_store,d52_vector_store,d53_vector_store,d54_vector_store,d55_vector_store,d56_vector_store,d57_vector_store,d58_vector_store,d59_vector_store
+  d59_vector_store EXISTS      true
+  one_d59_vector_store EXISTS  false
+  d59_vector_store ROWS        0

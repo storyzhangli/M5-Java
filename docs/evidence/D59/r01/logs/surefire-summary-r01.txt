@@ -1,0 +1,15 @@
+surefire-summary-r01 (run9 FINAL, BUILD SUCCESS):
+com.zl.d59.mcp.McpBridgeFailClosedTest: Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.968 s -- in com.zl.d59.mcp.McpBridgeFailClosedTest
+com.zl.d59.mcp.McpClientConfigMatrixTest: Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.zl.d59.mcp.McpClientConfigMatrixTest
+com.zl.d59.mcp.McpClientDisabledIdentityTest: Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.181 s -- in com.zl.d59.mcp.McpClientDisabledIdentityTest
+com.zl.d59.mcp.McpClientDisconnectTest: Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.04 s -- in com.zl.d59.mcp.McpClientDisconnectTest
+com.zl.d59.mcp.McpClientLifecycleTest: Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.958 s -- in com.zl.d59.mcp.McpClientLifecycleTest
+com.zl.d59.mcp.McpClientRoundTripTest: Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.87 s -- in com.zl.d59.mcp.McpClientRoundTripTest
+com.zl.d59.mcp.McpClientTimeoutTest: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.83 s -- in com.zl.d59.mcp.McpClientTimeoutTest
+com.zl.d59.mcp.McpClientUnavailabilityTest: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.85 s -- in com.zl.d59.mcp.McpClientUnavailabilityTest
+com.zl.d59.mcp.McpDialogBridgeAuthTest: Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.180 s -- in com.zl.d59.mcp.McpDialogBridgeAuthTest
+com.zl.d59.mcp.McpDialogBridgeTest: Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.zl.d59.mcp.McpDialogBridgeTest
+com.zl.d59.mcp.McpToolsListChangeTest: Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.551 s -- in com.zl.d59.mcp.McpToolsListChangeTest
+TOTAL surefire=96 | @Test(method-level 现算)=96
+@Test per class: GuardSourceScanner=0, McpBridgeFailClosedTest=9, McpClientAssemblyFixture=0, McpClientConfigMatrixTest=12, McpClientDisabledIdentityTest=8, McpClientDisconnectTest=6, McpClientLifecycleTest=8, McpClientRoundTripTest=11, McpClientTimeoutTest=7, McpClientUnavailabilityTest=7, McpDialogBridgeAuthTest=10, McpDialogBridgeTest=9, McpTestServerMain=0, McpToolsListChangeTest=9
+两口径差值解释: 0（无 javadoc 内假阳——注解锚定行首缩进+独立行；#3 类 11 含 r3.11 新臂；96=96 恒等）

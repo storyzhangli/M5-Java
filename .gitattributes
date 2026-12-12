@@ -130,3 +130,4 @@ D58/D58_MCP_RPTB/pom.xml -text
 D58/D58_MCP_RPTB/src/main/resources/application.yml -text
 D58/D58_MCP_RPTB/src/main/resources/logback-spring.xml -text
 D58/D58_MCP_RPTB/src/main/resources/tools/** -text
+D59/D59_MCP_CI/src/test/resources/d59-table-fixtures/** -text

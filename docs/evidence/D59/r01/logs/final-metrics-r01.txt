@@ -1,0 +1,54 @@
+.gitattributes｜bytes=10793｜LF=133｜CR=0｜BOM=False｜尾LF=True｜SHA12=16E915B3E391
+D59\D59_MCP_CI\src\main\resources\application.yml｜bytes=30825｜LF=477｜CR=0｜BOM=False｜尾LF=True｜SHA12=E6A12218AA08
+D59\D59_MCP_CI\pom.xml｜bytes=10776｜LF=229｜CR=0｜BOM=False｜尾LF=False｜SHA12=CD6DE0994139
+main\McpClientSessionFactory.java｜bytes=5952｜LF=108｜CR=0｜尾LF=True｜SHA12=002E17321B6C
+main\McpDialogToolBridge.java｜bytes=13453｜LF=247｜CR=0｜尾LF=True｜SHA12=5A07E4D89C69
+main\McpClientDiagnostics.java｜bytes=4735｜LF=101｜CR=0｜尾LF=True｜SHA12=0E744567C2F4
+main\McpToolChangeWatcher.java｜bytes=3313｜LF=78｜CR=0｜尾LF=True｜SHA12=7551F3CDB6F3
+main\McpClientBridgeConfiguration.java｜bytes=1866｜LF=31｜CR=0｜尾LF=True｜SHA12=85E86C9CC5BE
+=== 测试树 ===
+test 件数=27｜@Test 类=11｜fixture/支撑=3
+  application-test.yml｜335B｜LF=7｜CR=0｜SHA12=1D2E782C39CC
+  d59-anomaly-crosspage.pdf｜7787B｜LF=120｜CR=41｜SHA12=50373D14A2F3
+  d59-anomaly-merged.pdf｜13393B｜LF=138｜CR=78｜SHA12=E723AB79FA38
+  d59-anomaly-missing.pdf｜5900B｜LF=105｜CR=32｜SHA12=1D85C128ED09
+  d59-fault-code.pdf｜15563B｜LF=143｜CR=78｜SHA12=98859B2F6DD5
+  d59-image-table.pdf｜11925B｜LF=138｜CR=61｜SHA12=93FD8B4FD9CA
+  d59-no-table.pdf｜11309B｜LF=133｜CR=53｜SHA12=DB247A6815F9
+  d59-param-spec.pdf｜11905B｜LF=145｜CR=65｜SHA12=F7B8B0C4D7D0
+  d59-pipe-continuation.md｜280B｜LF=12｜CR=0｜SHA12=F60B7C93B92D
+  d59-pipe-table.md｜289B｜LF=9｜CR=0｜SHA12=075FB90D6597
+  FIXTURE-SHA256.txt｜870B｜LF=10｜CR=0｜SHA12=BF8BB11B5BC1
+  fixture-truth.json｜11798B｜LF=16｜CR=0｜SHA12=A9516A7AE204
+  front-end-safety.test.js｜3313B｜LF=99｜CR=0｜SHA12=25394491FEFF
+  GuardSourceScanner.java｜7685B｜LF=205｜CR=0｜SHA12=98799C0C3CA7
+  McpBridgeFailClosedTest.java｜14618B｜LF=239｜CR=0｜SHA12=374A1FB167B2
+  McpClientAssemblyFixture.java｜9855B｜LF=191｜CR=0｜SHA12=4238AA566097
+  McpClientConfigMatrixTest.java｜6354B｜LF=131｜CR=0｜SHA12=81B9FF239F4C
+  McpClientDisabledIdentityTest.java｜7780B｜LF=149｜CR=0｜SHA12=B205EC63A7F6
+  McpClientDisconnectTest.java｜5407B｜LF=114｜CR=0｜SHA12=05A62A08B5E3
+  McpClientLifecycleTest.java｜7387B｜LF=141｜CR=0｜SHA12=D991F48345EF
+  McpClientRoundTripTest.java｜15456B｜LF=306｜CR=0｜SHA12=A8123CDEC5B2
+  McpClientTimeoutTest.java｜11727B｜LF=211｜CR=0｜SHA12=BFAF5350D0FA
+  McpClientUnavailabilityTest.java｜13279B｜LF=253｜CR=0｜SHA12=FA39EEDCEC82
+  McpDialogBridgeAuthTest.java｜10308B｜LF=174｜CR=0｜SHA12=EBCFDD3CC0EC
+  McpDialogBridgeTest.java｜7011B｜LF=135｜CR=0｜SHA12=80AFDF946561
+  McpTestServerMain.java｜6229B｜LF=125｜CR=0｜SHA12=0914E55AE743
+  McpToolsListChangeTest.java｜10591B｜LF=210｜CR=0｜SHA12=5A158EDED44E
+=== 本代文档树 ===
+docs\evidence\D59\r01\contract\mcp-client-integration-contract.md｜bytes=10395｜LF=88｜CR=0｜尾LF=False｜SHA12=EEF05EBE15FF
+docs\evidence\D59\r01\iteration_records\D59_state_R01.md｜bytes=7252｜LF=73｜CR=0｜尾LF=True｜SHA12=F65C462798C3
+docs\evidence\D59\r01\d59-quality-report-r01.md｜bytes=3719｜LF=48｜CR=0｜尾LF=True｜SHA12=9F00596525DA
+docs\evidence\D59\r01\sequence\client-call-sequence.md｜bytes=2140｜LF=38｜CR=0｜尾LF=True｜SHA12=DBAFF506CCB2
+docs\proj_docs\D59\D59-Spring AI MCP客户端集成全量信息与操作.md｜bytes=7530｜LF=112｜CR=0｜尾LF=True｜SHA12=E5E73BFF15F0
+docs\proj_docs\D59\D59-MCP客户端超时断连与只读边界实践指南.md｜bytes=7198｜LF=90｜CR=0｜尾LF=True｜SHA12=05F8262F1B7B
+evidence 件数(含本批)=55
+proj_docs 件数=2
+CR 混入件(evidence)=45 : evidence-manifest-r01.txt,run-config.md,boot-dual-arm-r01.txt,D59-boot-r01-bridgeon2.out.log,D59-boot-r01-default.out.log,D59-boot-r01-on3.out.log,d59-leak-census-run10.txt,db-final-probe-r01.txt,g0-workspace.txt,g1-path-primitive.txt,g10-process-zero.txt,g11-naming.txt,g12-eol-governance.txt,g2-purity.txt,g3-single-source.txt,g4-namespace.txt,g5-key-code-test.txt,g6-frame-purity.txt,g7-capabilities.txt,g8-db-values.txt,g9-predecessor-immutable.txt,g9b-generation-residue.txt,mvn-test-r01.txt,mvn-test-r03.txt,mvn-test-r04b.txt,mvn-test-r05.txt,mvn-test-r06-compilefail.txt,mvn-test-r07.txt,mvn-test-r08.txt,mvn-test-r09-final.txt,mvn-test-r10-census-compilefail.txt,mvn-test-r10b-reap.txt,mvn-test-r11-final-full.txt,mvn-test-r11-FINAL.txt,pg-count-r01.txt,process-census-final-r01.txt,process-census-r01.txt,surefire-summary-r01.txt,client-negotiation.json,t0-child-stderr.log,t1-handshake.txt,t2-tools-list.txt,t3-device-call.txt,t4-unknown-tool.txt,t5-oneline-call.txt
+=== 执行轮动态账（现算） ===
+surefire 终账=96/96（run11）｜@Test 现算=96｜类=11｜支撑=3｜fixture 资源=13（PDF7+md2+yml1+json2+js1）
+帧件=6（t1..t5+t0-stderr）｜negotiation=10 键版 run11 刷新
+守卫件=14 全 PASS｜boot 日志=4 件｜mvn 调用=17（13 test+1 cp+3 resolve）｜boot 进程起停=3
+DB 两测同值 26/12/26；PG ROWS=0；WMI 终扫=0；access.log 19615B 未动
+（本件执行轮终值权威；出件期权威=docs\temp_docs\D59\D59-selfcheck-metrics.txt §1-§8）
+EOL 终口径(S157)：md 交付件全 LF(自撰件 run-config.md 已剥 CR)；mvn/boot/transcripts/negotiation 等原始输出件保 CRLF 原样=前代同款(D57 13/13、D58 20/20 CR-hit 先例)；WriteAllLines 生成的 g 件 CRLF 属工具默认行尾非内容污染，同登记

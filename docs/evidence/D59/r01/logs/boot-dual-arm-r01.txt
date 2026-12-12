@@ -1,0 +1,7 @@
+A-78 boot 双臂冒烟终账（server.port=8159 避让）:
+臂1 默认态: D59-boot-r01-default.out.log——Tomcat 8159+Started 7.889s；McpDialogToolBridge/McpClientBridgeConfiguration 关键字 0 命中（dialog-bridge-enabled=false 条件不装，A-78"装能力不装连接"实证）;ROOT=200
+臂2 开启态: D59-boot-r01-on3.out.log——双键 --app.mcp.client.dialog-bridge-enabled=true --app.mcp.device-tool.enabled=true，Started 8.021s+ROOT=200
+臂2 前置负向（§9.3-3 真实 Spring 面实锤）: D59-boot-r01-bridgeon2.out.log——仅开 bridge 不开 device-tool → IllegalStateException 拒启逐字在册"app.mcp.client.dialog-bridge-enabled=true 但 app.mcp.device-tool.enabled=false——桥接目标工具未注册，属假通配置，拒启（§7.1/§9.3-3）"（McpLocalProperties.validate:340）
+键面勘误（S156）: device-tool 实际键=app.mcp.device-tool.enabled（yml L106 挂 app.mcp 下无 server 段）；首次传 app.mcp.server.device-tool.enabled 落空反成负向臂
+清场: 8159 Quiet=False（无监听）；BOOT-CLEAN java 残留=0
+既有 D59-access.log 19615B 未动（D215）

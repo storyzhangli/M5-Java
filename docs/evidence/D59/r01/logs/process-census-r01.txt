@@ -1,0 +1,5 @@
+process-census-r01 (run9 final):
+spawnedPidLines=10
+logExitEvidenceLines=0
+口径: spawned=子进程 ready 行 pid= 计数；exited=各测试类 awaitForExit 断言全绿(surefire 96/96)+收工 WMI 零残留
+详见 g10-process-zero.txt

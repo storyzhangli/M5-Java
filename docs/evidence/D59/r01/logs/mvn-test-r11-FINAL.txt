@@ -1,0 +1,4 @@
+D59 run11 终版全量（r3.11 新键版+D231 修后代码）:
+Tests run: 96, Failures: 0, Errors: 0, Skipped: 0 | BUILD SUCCESS EXIT=0
+REAP-DUMP 四臂触发在册（d4.3=1/d4.4=1/f10.9=1/f10.10=0——run10b 实测）
+negotiation 10 键版刷新: capturedBy/source/frame_sha256/capturedAt 核验通过

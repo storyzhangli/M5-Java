@@ -1,0 +1,3 @@
+# L0 pid=2288 case=t3-device-call elapsedMs=197
+C->S {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_device_status","arguments":{"deviceSerial":"DEV-A1"}}}
+S->C {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"origin\":\"CONVERSATION_PROFILE\",\"sourceType\":\"USER_STATED\",\"deviceSerial\":\"DEV-A1\",\"deviceModel\":\"MX-3000\",\"faultCode\":null,\"occurrenceInfo\":null,\"observedSymptoms\":[\"异常振动\"]}"}],"isError":false}}

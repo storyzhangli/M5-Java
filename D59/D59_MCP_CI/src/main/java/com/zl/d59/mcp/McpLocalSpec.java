@@ -43,6 +43,13 @@ public final class McpLocalSpec {
     public static final String CLIENT_NAME = "d59-local-client";
     public static final String CLIENT_VERSION = "1.0.0";
 
+    /** D59 客户端桥接位：对话侧经 MCP 回环复用的既有工具名（H84 零扩大——名字来自 {@code ToolNames}，此处仅镜像引用）。 */
+    public static final String DIALOG_BRIDGE_TOOL_NAME = "get_device_status";
+    /** D59 客户端超时默认（毫秒）：既有 {@code McpLocalClient.CLIENT_TIMEOUT} 的键位化默认值（12 s < server 20 s，C3）。 */
+    public static final long CLIENT_DEFAULT_TIMEOUT_MS = 12000L;
+    /** D59 子进程就绪等待上限默认（毫秒）：C5 拒启形态快速暴露用。 */
+    public static final long CLIENT_SPAWN_WAIT_MS = 5000L;
+
     /** §7 冻结：request-timeout 默认 20000ms（沿用官方 1.1 stateless 页 request-timeout 默认值）。 */
     public static final long DEFAULT_REQUEST_TIMEOUT_MS = 20000L;
 

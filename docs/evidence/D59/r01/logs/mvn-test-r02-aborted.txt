@@ -1,0 +1,1 @@
+run2 aborted: x5.0 awaitForExit-before-close deadlock (D224-3/S147). No full log. 2 orphan pids 6808/22476 reclaimed via WMI. See defect register.

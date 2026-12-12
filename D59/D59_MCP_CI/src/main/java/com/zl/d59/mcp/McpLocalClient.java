@@ -40,7 +40,14 @@ public final class McpLocalClient {
     private McpLocalClient() {
     }
 
-    /** 当前 JVM 的可执行文件路径（不依赖 PATH，避免命中另一个 java）。 */
+    /**
+     * 当前 JVM 的可执行文件路径（不依赖 PATH，避免命中另一个 java）。
+     *
+     * <p><b>G-1 豁免注记（A-80 推荐落地，承 D205）</b>：本方法含 {@code java.io.File} 全限定用法
+     * （{@code new java.io.File(exe).isFile()}），系子进程 java 定位的<b>必要用途</b>——
+     * 仅做存在性判断，不构造业务路径、不读写文件内容，不触"路径穿越／文件读写"本意。
+     * 守卫尺扩为 {@code new\s+(java\.io\.)?File\(} 后本行为唯一豁免点，其余新件一律禁用。</p>
+     */
     public static String currentJavaExecutable() {
         String home = System.getProperty("java.home", "");
         String exe = System.getProperty("os.name", "").toLowerCase().contains("win")
@@ -67,6 +74,18 @@ public final class McpLocalClient {
      */
     public static ServerParameters serverParameters(String javaExe, String classpath,
                                                    List<String> extraSystemProperties) {
+        return serverParameters(javaExe, classpath, extraSystemProperties, null);
+    }
+
+    /**
+     * D59 主类注入重载（唯一装配体）：{@code mainClass} 为 null 时回落生产入口
+     * {@link McpLocalServerMain}。测试面的"真子进程 + device-tool 开启态"臂
+     * （{@code McpTestServerMain}，D58 NOT RUN 承接项）需要替换被拉起主类，
+     * 而 argv 组装（-D 顺序、编码硬令、enabled 注入位）必须与生产<b>同一实现</b>——
+     * 故扩展本方法而非在测试侧重写一份（DoD-2 判据的构造逻辑单源）。
+     */
+    public static ServerParameters serverParameters(String javaExe, String classpath,
+                                                   List<String> extraSystemProperties, String mainClass) {
         List<String> argv = new ArrayList<>();
         argv.add("-cp");
         argv.add(classpath);
@@ -88,7 +107,8 @@ public final class McpLocalClient {
             }
         }
         // 主类名必须最后：其后的 token 一律视为程序参数。
-        argv.add(McpLocalServerMain.class.getName());
+        argv.add(mainClass == null || mainClass.isBlank()
+                ? McpLocalServerMain.class.getName() : mainClass);
         return ServerParameters.builder(javaExe).args(argv).build();
     }
 
@@ -105,19 +125,30 @@ public final class McpLocalClient {
      */
     public static McpSyncClient launch(List<String> extraSystemProperties,
                                        java.util.function.Consumer<String> stdErrorHandler) {
-        McpJsonMapper mapper = McpJsonDefaults.getMapper();
-        ServerParameters params = serverParameters(currentJavaExecutable(), currentClasspath(),
-                extraSystemProperties);
-        StdioClientTransport transport = new StdioClientTransport(params, mapper);
-        if (stdErrorHandler != null) {
-            transport.setStdErrorHandler(stdErrorHandler);
-        }
-        return McpClient.sync(transport)
-                .requestTimeout(CLIENT_TIMEOUT)
-                .initializationTimeout(CLIENT_TIMEOUT)
-                .clientInfo(new McpSchema.Implementation(McpLocalSpec.CLIENT_NAME, McpLocalSpec.CLIENT_VERSION))
-                .capabilities(McpSchema.ClientCapabilities.builder().build())
-                .build();
+        return launch(extraSystemProperties, stdErrorHandler, null, null, null);
+    }
+
+    /**
+     * D59 全参重载：超时与工具列表变化消费者由入参供给（G-c1/G-c3 缺口闭合的最小改动形态）。
+     *
+     * <p>与 2 参入口共用<b>唯一装配体</b>——参数为 null 时逐项回落既有默认
+     * （{@link #CLIENT_TIMEOUT}／不注册 consumer），故既有行为恒等（DoD-1"4 入口签名零变化"
+     * 由旧形改为委托保证）。{@code toolsChangeConsumer} 传非 null 即注册
+     * {@code SyncSpec#toolsChangeConsumer}（§8.2 实测存在）；键位面默认关
+     * （{@code client.tools-list-changed-enabled=false}），注册与否由调用方决策（A-76 定式：
+     * 开关裁决在 {@link McpClientSessionFactory}，本类只提供能力面）。</p>
+     *
+     * <p>刻意<b>不</b>校验 {@code requestTimeout < server 超时}：跨进程取不到对端配置值，
+     * 该硬尺在 {@link McpLocalProperties#validate()} 键位面兜底（C3/D201 定式——校验落点
+     * 唯一在配置装载处，装配入口重复校验会造成两套裁决）。</p>
+     */
+    public static McpSyncClient launch(List<String> extraSystemProperties,
+                                       java.util.function.Consumer<String> stdErrorHandler,
+                                       Duration requestTimeout,
+                                       Duration initializationTimeout,
+                                       java.util.function.Consumer<java.util.List<McpSchema.Tool>> toolsChangeConsumer) {
+        return newSession(extraSystemProperties, stdErrorHandler,
+                requestTimeout, initializationTimeout, toolsChangeConsumer).client();
     }
 
     /** 便捷入口：无附加属性、不收集 stderr。 */
@@ -133,19 +164,51 @@ public final class McpLocalClient {
      */
     public static Session newSession(List<String> extraSystemProperties,
                                      java.util.function.Consumer<String> stdErrorHandler) {
+        return newSession(extraSystemProperties, stdErrorHandler, null, null, null);
+    }
+
+    /**
+     * D59 全参形态（唯一装配体）：既有 2 参入口委托至此，null 逐项回落既有默认，行为恒等。
+     *
+     * <p>超时入参使 C5/C3 用例可在测试尺度（数百毫秒）复现超时与拒启，而不必挂满 12 s
+     * （A-77 键位面由 {@code app.mcp.client.*} 承担，入参面在此承担——两层各司其职，
+     * {@link McpClientSessionFactory} 负责把键位值翻译成这里的入参）。</p>
+     */
+    public static Session newSession(List<String> extraSystemProperties,
+                                     java.util.function.Consumer<String> stdErrorHandler,
+                                     Duration requestTimeout,
+                                     Duration initializationTimeout,
+                                     java.util.function.Consumer<java.util.List<McpSchema.Tool>> toolsChangeConsumer) {
+        return newSession(extraSystemProperties, stdErrorHandler,
+                requestTimeout, initializationTimeout, toolsChangeConsumer, null);
+    }
+
+    /**
+     * 六参全能力形态（唯一装配体）：主类可注入（测试态 {@code McpTestServerMain} 臂），
+     * null=生产入口。其余参数语义同五参 javadoc。
+     */
+    public static Session newSession(List<String> extraSystemProperties,
+                                     java.util.function.Consumer<String> stdErrorHandler,
+                                     Duration requestTimeout,
+                                     Duration initializationTimeout,
+                                     java.util.function.Consumer<java.util.List<McpSchema.Tool>> toolsChangeConsumer,
+                                     String mainClass) {
         McpJsonMapper mapper = McpJsonDefaults.getMapper();
         ServerParameters params = serverParameters(currentJavaExecutable(), currentClasspath(),
-                extraSystemProperties);
+                extraSystemProperties, mainClass);
         StdioClientTransport transport = new StdioClientTransport(params, mapper);
         if (stdErrorHandler != null) {
             transport.setStdErrorHandler(stdErrorHandler);
         }
-        McpSyncClient client = McpClient.sync(transport)
-                .requestTimeout(CLIENT_TIMEOUT)
-                .initializationTimeout(CLIENT_TIMEOUT)
+        McpClient.SyncSpec spec = McpClient.sync(transport)
+                .requestTimeout(requestTimeout != null ? requestTimeout : CLIENT_TIMEOUT)
+                .initializationTimeout(initializationTimeout != null ? initializationTimeout : CLIENT_TIMEOUT)
                 .clientInfo(new McpSchema.Implementation(McpLocalSpec.CLIENT_NAME, McpLocalSpec.CLIENT_VERSION))
-                .capabilities(McpSchema.ClientCapabilities.builder().build())
-                .build();
+                .capabilities(McpSchema.ClientCapabilities.builder().build());
+        if (toolsChangeConsumer != null) {
+            spec.toolsChangeConsumer(toolsChangeConsumer);
+        }
+        McpSyncClient client = spec.build();
         return new Session(client, transport);
     }
 

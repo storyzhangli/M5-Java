@@ -46,6 +46,12 @@ public class McpLocalConfigurationValidator {
                 + " client.launch=" + properties.getClient().getLaunch()
                 + " resource=" + properties.getResource().isEnabled()
                 + "/maxChars=" + properties.getResource().getMaxChars()
-                + " prompt=" + properties.getPrompt().isEnabled());
+                + " prompt=" + properties.getPrompt().isEnabled()
+                // D59 client 段 5 键入诊断（§6.4 改动面：仅打点，值域裁决在 validate()——D201 定式）：
+                + " client.timeout=" + properties.getClient().getRequestTimeoutMs()
+                + "/" + properties.getClient().getInitializationTimeoutMs()
+                + " spawnWait=" + properties.getClient().getSpawnWaitMs()
+                + " toolsChanged=" + properties.getClient().isToolsListChangedEnabled()
+                + " bridge=" + properties.getClient().isDialogBridgeEnabled());
     }
 }

@@ -1,0 +1,3 @@
+G-6: transcripts 每帧行剥方向前缀后须合法 JSON 且含 jsonrpc=2.0
+frameLines=11 invalid=0
+G-6: PASS

@@ -1,0 +1,3 @@
+# L0 pid=2288 case=t4-unknown-tool elapsedMs=11
+C->S {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"d59_no_such_tool","arguments":{}}}
+S->C {"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: d59_no_such_tool"}}

@@ -1,0 +1,6 @@
+G-3: 工具名字面量仅 McpLocalSpec+ToolNames 两处；invokers.put==6
+LITERAL ["get_device_status"] McpLocalSpec.java x1
+LITERAL ["get_device_status"] ToolNames.java x1
+LITERAL ["get_device_status"] ToolDescriptor.java x1
+invokers.put=6 (expect 6)
+G-3: PASS

@@ -1,0 +1,6 @@
+== McpClientRoundTripTest => LEAKCOUNT=0
+== McpClientDisconnectTest => LEAKCOUNT=2 ; pid=25664 bind= extra= tail=encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dd59.mcp.enabled=true -Dd59.mcp.transport=stdio com.zl.d59.mcp.McpTestServerMain ; pid=7648 bind= extra= tail=encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dd59.mcp.enabled=true -Dd59.mcp.transport=stdio com.zl.d59.mcp.McpTestServerMain
+== McpClientTimeoutTest => LEAKCOUNT=0
+== McpClientUnavailabilityTest => LEAKCOUNT=0
+== McpToolsListChangeTest => LEAKCOUNT=0
+== McpBridgeFailClosedTest => LEAKCOUNT=1 ; pid=5064 bind= extra= tail=encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dd59.mcp.enabled=true -Dd59.mcp.transport=stdio com.zl.d59.mcp.McpTestServerMain

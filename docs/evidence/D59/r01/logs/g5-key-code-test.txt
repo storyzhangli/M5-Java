@@ -1,0 +1,10 @@
+G-5: 五键（任务书 §7.1 实名）yml 行×属性字段×env 键 逐键现查
+KEY request-timeout-ms : yml行=2 props引用=12
+KEY initialization-timeout-ms : yml行=1 props引用=5
+KEY spawn-wait-ms : yml行=1 props引用=5
+KEY tools-list-changed-enabled : yml行=1 props引用=5
+KEY dialog-bridge-enabled : yml行=1 props引用=5
+env 长/短双形态行: 1x长 1x短
+test: McpClientConfigMatrixTest 12 例在册（surefire run11 现账 12/12）
+bad=0
+G-5: PASS

@@ -1,0 +1,5 @@
+G-9b: mcp 包码面 d58 残留 0（剥注释）；承前 javadoc 注记豁免；d59 计数现算
+D58-CMT-NOTE(豁免) McpClientBridgeConfiguration.java x1
+D58-CMT-NOTE(豁免) McpLocalClient.java x1
+d58code=0 d59count=175
+G-9b: PASS

@@ -1,0 +1,3 @@
+# L0 pid=2288 case=t5-oneline-call elapsedMs=2
+C->S {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"d59_one_line_runtime_status","arguments":{"scope":"app"}}}
+S->C {"jsonrpc":"2.0","id":5,"error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: d59_one_line_runtime_status"}}

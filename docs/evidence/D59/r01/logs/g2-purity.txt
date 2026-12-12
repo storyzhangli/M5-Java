@@ -1,0 +1,3 @@
+G-2 purity: 域=本代对话路径五新件 import/SQL 面；D58 既有执行体豁免（设计内持 Mapper）
+hits=0
+G-2: PASS

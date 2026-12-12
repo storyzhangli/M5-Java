@@ -1,0 +1,6 @@
+PG 终值（db-final-probe 摘录）:
+PostgreSQL 18.7 (Debian 18.7-1.pgdg12+2)
+public 表数=44
+d59_vector_store EXISTS=true ROWS=0（禁写承诺兑现）
+one_d59_vector_store EXISTS=false
+36 枚 vector_store 清单含 d59_vector_store——与开工基线同值

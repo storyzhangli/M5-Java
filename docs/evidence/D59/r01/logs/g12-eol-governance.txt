@@ -1,0 +1,6 @@
+G-12: .gitattributes lines=133 (开工基线 132，只增不减≥133)
+bytes=10793 BOM=False
+d59 点名在册=True
+check-attr: D59/D59_MCP_CI/src/test/resources/d59-table-fixtures/a.pdf: text: unset
+docs树 eol=lf 命中=0（须0）
+G-12: PASS

@@ -1,0 +1,685 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< org.ai.m5.qw:D59_MCP_CI >-----------------------
+[INFO] Building D59_MCP_CI 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ D59_MCP_CI ---
+[INFO] Deleting E:\AI\project\AI-Learning-one\M5-Java\D59\D59_MCP_CI\target
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D59_MCP_CI ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D59_MCP_CI ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 27 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D59_MCP_CI ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 408 source files with javac [debug parameters release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[WARNING] /E:/AI/project/AI-Learning-one/M5-Java/D59/D59_MCP_CI/src/main/java/com/zl/d59/logging/CachedBodyAccessLogFilter.java:[67,55] org.springframework.web.util.ContentCachingRequestWrapper �е� ContentCachingRequestWrapper(jakarta.servlet.http.HttpServletRequest) �ѹ�ʱ, �ұ��Ϊ��ɾ��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D59/D59_MCP_CI/src/main/java/com/zl/d59/conversation/ConversationMemory.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D59/D59_MCP_CI/src/main/java/com/zl/d59/conversation/ConversationMemory.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D59_MCP_CI ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D59_MCP_CI ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpBridgeFailClosedTest.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D59/D59_MCP_CI/src/test/java/com/zl/d59/mcp/McpBridgeFailClosedTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D59_MCP_CI ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d59.mcp.McpBridgeFailClosedTest
+13:42:51.441 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:42:51.509 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:42:53.534 [pool-2-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:42:53.694 [parallel-3] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:42:53.712 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:42:53.717 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:42:53.720 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[d59-mcp-client] stage=bridge elapsedMs=17013658 pid=14364 outcome=BACKEND_FAIL exception=java.lang.RuntimeException elapsedMs=6
+F109-DUMP outcome=BACKEND_FAIL code=5000 ex=java.lang.RuntimeException
+13:42:53.727 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:42:53.727 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:42:53.728 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:42:53.779 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@640fbad0[Not completed, task = reactor.core.scheduler.SchedulerTask@62d8e85f] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@640fbad0[Not completed, task = reactor.core.scheduler.SchedulerTask@62d8e85f] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:42:53.828 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@7d9a1e1[Not completed, task = reactor.core.scheduler.SchedulerTask@320df1ba] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@7d9a1e1[Not completed, task = reactor.core.scheduler.SchedulerTask@320df1ba] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:42:53.829 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+F107-DUMP noEnvelope outcome=BACKEND_FAIL code=null
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+13:42:55.137 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:42:55.199 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:42:57.237 [pool-9-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:42:57.353 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:42:57.373 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:42:57.373 [boundedElastic-3] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:42:57.374 [boundedElastic-3] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[d59-mcp-client] stage=bridge elapsedMs=17017312 pid=14364 outcome=BACKEND_FAIL exception=java.lang.RuntimeException elapsedMs=1
+13:42:57.427 [boundedElastic-3] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@49fa20e8[Not completed, task = reactor.core.scheduler.SchedulerTask@20e8eea1] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@49fa20e8[Not completed, task = reactor.core.scheduler.SchedulerTask@20e8eea1] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:42:57.494 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.802 s -- in com.zl.d59.mcp.McpBridgeFailClosedTest
+[INFO] Running com.zl.d59.mcp.McpClientConfigMatrixTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in com.zl.d59.mcp.McpClientConfigMatrixTest
+[INFO] Running com.zl.d59.mcp.McpClientDisabledIdentityTest
+[d59-mcp] server started transport=stdio tools=1 resources=0 prompts=0 pid=14364
+[d59-mcp] server closed gracefully
+[d59-mcp] server started transport=stdio tools=1 resources=0 prompts=0 pid=14364
+[d59-mcp] server closed gracefully
+[d59-mcp] server started transport=stdio tools=1 resources=0 prompts=0 pid=14364
+[d59-mcp] server closed gracefully
+[d59-mcp] server started transport=stdio tools=1 resources=0 prompts=0 pid=14364
+[d59-mcp] server closed gracefully
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.174 s -- in com.zl.d59.mcp.McpClientDisabledIdentityTest
+[INFO] Running com.zl.d59.mcp.McpClientDisconnectTest
+13:42:57.769 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:42:57.823 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:42:59.778 [pool-20-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:42:59.896 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:42:59.920 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:42:59.967 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:01.864 [pool-23-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:01.980 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:02.017 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:02.070 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:03.967 [pool-26-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:04.075 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+D45-DUMP describe-after-close=state=NOT_INITIALIZED
+13:43:04.097 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:04.140 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:06.104 [pool-29-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:06.209 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:06.229 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:06.229 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:43:06.229 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+R2-DUMP exception=java.lang.RuntimeException message=Client failed to initialize calling tool
+13:43:06.232 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:06.278 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@4b69188b[Not completed, task = reactor.core.scheduler.SchedulerTask@1700a0bf] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@4b69188b[Not completed, task = reactor.core.scheduler.SchedulerTask@1700a0bf] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:43:06.325 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:08.608 [pool-32-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:08.718 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:08.825 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+D46-DUMP first=true second=true
+13:43:08.829 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:08.884 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:10.819 [pool-35-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:10.931 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:10.951 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:10.951 [boundedElastic-3] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:43:10.952 [boundedElastic-3] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+D44-DUMP ping-after-close=java.lang.RuntimeException message=Client failed to initialize pinging the server
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.19 s -- in com.zl.d59.mcp.McpClientDisconnectTest
+[INFO] Running com.zl.d59.mcp.McpClientLifecycleTest
+13:43:11.012 [boundedElastic-3] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@4cc5fbaf[Not completed, task = reactor.core.scheduler.SchedulerTask@1be34718] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@4cc5fbaf[Not completed, task = reactor.core.scheduler.SchedulerTask@1be34718] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1951b871[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+13:43:11.071 [parallel-6] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process not started
+13:43:11.179 [parallel-7] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process not started
+13:43:11.286 [parallel-8] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process not started
+13:43:12.900 [parallel-9] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process not started
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.950 s -- in com.zl.d59.mcp.McpClientLifecycleTest
+[INFO] Running com.zl.d59.mcp.McpClientRoundTripTest
+13:43:12.915 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:12.981 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:16.714 [pool-50-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:16.800 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:16.873 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:18.845 [pool-53-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:18.951 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:18.977 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:19.019 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:22.538 [pool-56-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:22.560 [pool-56-thread-1] ERROR io.modelcontextprotocol.spec.McpClientSession -- Error handling request: JSONRPCError[code=-32602, message=Unknown tool: invalid_tool_name, data=Tool not found: create_ticket_draft]
+13:43:22.674 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:22.863 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:22.911 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:26.424 [pool-59-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:26.570 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:26.596 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:26.647 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:28.547 [pool-62-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:28.744 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:28.869 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.99 s -- in com.zl.d59.mcp.McpClientRoundTripTest
+[INFO] Running com.zl.d59.mcp.McpClientTimeoutTest
+13:43:28.905 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:28.956 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:32.481 [pool-65-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:43:40.497 [main] WARN io.modelcontextprotocol.spec.McpClientSession -- Abruptly terminating exchange for request 048ccbdb-2
+X56-DUMP tailMs=4 isError=false content0={"tool":"one_line_runtime_status","scope":"app","readOnly":true,"sideEffectFree":true,"transport":"stdio","generatedAt":"2026-12-12T05:43:40.490899300Z","runtime":{"pid":30364,"javaVersion":"21.0.7","
+13:43:40.610 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:40.630 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:40.684 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:44.160 [pool-68-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+X53-DUMP elapsedMs=4004
+13:43:48.166 [main] WARN io.modelcontextprotocol.spec.McpClientSession -- Abruptly terminating exchange for request f126f959-1
+13:43:48.272 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:48.293 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:48.347 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:51.918 [pool-71-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+X54-DUMP fastMs=80 isError=false content0={"tool":"one_line_runtime_status","scope":"app","readOnly":true,"sideEffectFree":true,"transport":"stdio","generatedAt":"2026-12-12T05:43:51.957925800Z","runtime":{"pid":22928,"javaVersion":"21.0.7","
+13:43:52.105 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:52.128 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:52.181 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+R1A-DUMP exception=java.lang.RuntimeException message=Client failed to initialize by explicit API call
+13:43:52.538 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:52.550 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:52.603 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:43:56.664 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:43:56.718 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:43:56.772 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:00.587 [pool-80-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+R1-DUMP exception=reactor.core.Exceptions$ReactiveException message=java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 4000ms in 'source(MonoDeferContextual)' (and no fallback has been configured)
+13:44:04.597 [main] WARN io.modelcontextprotocol.spec.McpClientSession -- Abruptly terminating exchange for request 86a67028-1
+13:44:04.706 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:44:04.724 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:04.776 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:08.227 [pool-83-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+[d59-mcp-client] stage=bridge elapsedMs=17092175 pid=14364 outcome=BACKEND_FAIL exception=reactor.core.Exceptions$ReactiveException elapsedMs=4008
+13:44:12.237 [main] WARN io.modelcontextprotocol.spec.McpClientSession -- Abruptly terminating exchange for request 354580de-1
+13:44:12.346 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[ERROR] Tests run: 7, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 43.47 s <<< FAILURE! -- in com.zl.d59.mcp.McpClientTimeoutTest
+[ERROR] com.zl.d59.mcp.McpClientTimeoutTest.initializeUnaffectedBySlowHandler -- Time elapsed: 4.162 s <<< ERROR!
+java.lang.RuntimeException: Client failed to initialize by explicit API call
+	at io.modelcontextprotocol.client.LifecycleInitializer.lambda$withInitialization$2(LifecycleInitializer.java:288)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:94)
+	at reactor.core.publisher.SerializedSubscriber.onError(SerializedSubscriber.java:124)
+	at reactor.core.publisher.FluxTimeout$TimeoutMainSubscriber.onError(FluxTimeout.java:220)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onError(FluxMap.java:134)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:106)
+	at reactor.core.publisher.Operators.error(Operators.java:198)
+	at reactor.core.publisher.MonoError.subscribe(MonoError.java:53)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4576)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:103)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onError(FluxPeekFuseable.java:234)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onError(MonoFlatMap.java:180)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onError(MonoFlatMap.java:180)
+	at reactor.core.publisher.FluxHandle$HandleSubscriber.onError(FluxHandle.java:213)
+	at reactor.core.publisher.SerializedSubscriber.onError(SerializedSubscriber.java:124)
+	at reactor.core.publisher.FluxTimeout$TimeoutMainSubscriber.handleTimeout(FluxTimeout.java:296)
+	at reactor.core.publisher.FluxTimeout$TimeoutMainSubscriber.doTimeout(FluxTimeout.java:281)
+	at reactor.core.publisher.FluxTimeout$TimeoutTimeoutSubscriber.onNext(FluxTimeout.java:420)
+	at reactor.core.publisher.FluxOnErrorReturn$ReturnSubscriber.onNext(FluxOnErrorReturn.java:162)
+	at reactor.core.publisher.MonoDelay$MonoDelayRunnable.propagateDelay(MonoDelay.java:270)
+	at reactor.core.publisher.MonoDelay$MonoDelayRunnable.run(MonoDelay.java:285)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		at reactor.core.publisher.Mono.block(Mono.java:1779)
+		at io.modelcontextprotocol.client.McpSyncClient.initialize(McpSyncClient.java:189)
+		at com.zl.d59.mcp.McpClientTimeoutTest.initializeUnaffectedBySlowHandler(McpClientTimeoutTest.java:72)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 4000ms in 'source(MonoDeferContextual)' (and no fallback has been configured)
+	... 13 more
+
+[INFO] Running com.zl.d59.mcp.McpClientUnavailabilityTest
+13:44:12.381 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:12.434 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:17.499 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 2
+R4-DUMP elapsedMs=5009 exception=java.lang.RuntimeException message=Client failed to initialize by explicit API call
+13:44:17.504 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:17.562 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:18.554 [main] WARN io.modelcontextprotocol.spec.McpClientSession -- Abruptly terminating exchange for request ba3cb7c0-0
+U67-DUMP init=java.lang.RuntimeException
+13:44:18.662 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:44:18.683 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:18.732 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:20.565 [pool-92-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+U65-DUMP stderrLines=3
+13:44:20.700 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:44:20.703 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:20.759 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:22.646 [pool-95-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:44:34.677 [main] WARN io.modelcontextprotocol.spec.McpClientSession -- Abruptly terminating exchange for request c23823e4-1
+U64-DUMP after-kill=reactor.core.Exceptions$ReactiveException message=java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 12000ms in 'source(MonoDeferContextual)' (and no fallback has been configured)
+13:44:34.785 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:44:34.789 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:34.795 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.RuntimeException: Failed to start process with command: [C:/no/such/java.exe, -cp, cp, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -Dd59.mcp.enabled=true, -Dd59.mcp.transport=stdio, com.zl.d59.mcp.McpLocalServerMain]
+Caused by: java.lang.RuntimeException: Failed to start process with command: [C:/no/such/java.exe, -cp, cp, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -Dd59.mcp.enabled=true, -Dd59.mcp.transport=stdio, com.zl.d59.mcp.McpLocalServerMain]
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:124)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: Cannot run program "C:/no/such/java.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:121)
+	... 10 common frames omitted
+Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessImpl.create(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 12 common frames omitted
+13:44:37.904 [parallel-10] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process not started
+13:44:37.907 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:37.908 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.RuntimeException: Failed to start process with command: [C:/d59-nonexistent/java-nope.exe, -cp, E:\AI\project\AI-Learning-one\M5-Java\D59\D59_MCP_CI\target\test-classes;E:\AI\project\AI-Learning-one\M5-Java\D59\D59_MCP_CI\target\classes;D:\SoftwareInstall\Apache\repository\com\alibaba\dashscope-sdk-java\2.23.6\dashscope-sdk-java-2.23.6.jar;D:\SoftwareInstall\Apache\repository\io\reactivex\rxjava2\rxjava\2.2.21\rxjava-2.2.21.jar;D:\SoftwareInstall\Apache\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;D:\SoftwareInstall\Apache\repository\com\google\code\gson\gson\2.13.2\gson-2.13.2.jar;D:\SoftwareInstall\Apache\repository\com\google\errorprone\error_prone_annotations\2.41.0\error_prone_annotations-2.41.0.jar;D:\SoftwareInstall\Apache\repository\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\1.9.25\kotlin-stdlib-jdk8-1.9.25.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib\1.9.25\kotlin-stdlib-1.9.25.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\1.9.25\kotlin-stdlib-jdk7-1.9.25.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okio\okio\3.6.0\okio-3.6.0.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okio\okio-jvm\3.6.0\okio-jvm-3.6.0.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib-common\1.9.25\kotlin-stdlib-common-1.9.25.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okhttp3\logging-interceptor\4.12.0\logging-interceptor-4.12.0.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okhttp3\okhttp-sse\4.12.0\okhttp-sse-4.12.0.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okhttp3\okhttp\4.12.0\okhttp-4.12.0.jar;D:\SoftwareInstall\Apache\repository\com\github\victools\jsonschema-generator\4.31.1\jsonschema-generator-4.31.1.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\classmate\1.7.3\classmate-1.7.3.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\core\jackson-core\2.21.4\jackson-core-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\openai\openai-java\4.107.0\openai-java-4.107.0.jar;D:\SoftwareInstall\Apache\repository\com\openai\openai-java-client-okhttp\4.107.0\openai-java-client-okhttp-4.107.0.jar;D:\SoftwareInstall\Apache\repository\com\openai\openai-java-core\4.107.0\openai-java-core-4.107.0.jar;D:\SoftwareInstall\Apache\repository\io\swagger\core\v3\swagger-annotations\2.2.31\swagger-annotations-2.2.31.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-reflect\1.9.25\kotlin-reflect-1.9.25.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\module\jackson-module-kotlin\2.21.4\jackson-module-kotlin-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\github\victools\jsonschema-module-jackson\4.38.0\jsonschema-module-jackson-4.38.0.jar;D:\SoftwareInstall\Apache\repository\com\github\victools\jsonschema-module-swagger-2\4.38.0\jsonschema-module-swagger-2-4.38.0.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-generator\3.5.17\mybatis-plus-generator-3.5.17.jar;D:\SoftwareInstall\Apache\repository\org\apache\velocity\velocity-engine-core\2.3\velocity-engine-core-2.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-lang3\3.17.0\commons-lang3-3.17.0.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-jsqlparser\3.5.17\mybatis-plus-jsqlparser-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\github\jsqlparser\jsqlparser\5.2\jsqlparser-5.2.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-jsqlparser-common\3.5.17\mybatis-plus-jsqlparser-common-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-extension\3.5.17\mybatis-plus-extension-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring-boot3-starter\3.5.17\mybatis-plus-spring-boot3-starter-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus\3.5.17\mybatis-plus-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-core\3.5.17\mybatis-plus-core-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-annotation\3.5.17\mybatis-plus-annotation-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring\3.5.17\mybatis-plus-spring-3.5.17.jar;D:\SoftwareInstall\Apache\repository\org\mybatis\mybatis\3.5.19\mybatis-3.5.19.jar;D:\SoftwareInstall\Apache\repository\org\mybatis\mybatis-spring\3.0.5\mybatis-spring-3.0.5.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring-boot-autoconfigure\3.5.17\mybatis-plus-spring-boot-autoconfigure-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring-boot-native-image\3.5.17\mybatis-plus-spring-boot-native-image-3.5.17.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-autoconfigure\3.5.16\spring-boot-autoconfigure-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot\3.5.16\spring-boot-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-jdbc\3.5.16\spring-boot-starter-jdbc-3.5.16.jar;D:\SoftwareInstall\Apache\repository\com\zaxxer\HikariCP\6.3.3\HikariCP-6.3.3.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-jdbc\6.2.19\spring-jdbc-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\security\spring-security-crypto\6.5.11\spring-security-crypto-6.5.11.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-data-redis\3.5.16\spring-boot-starter-data-redis-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter\3.5.16\spring-boot-starter-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-logging\3.5.16\spring-boot-starter-logging-3.5.16.jar;D:\SoftwareInstall\Apache\repository\ch\qos\logback\logback-classic\1.5.34\logback-classic-1.5.34.jar;D:\SoftwareInstall\Apache\repository\ch\qos\logback\logback-core\1.5.34\logback-core-1.5.34.jar;D:\SoftwareInstall\Apache\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;D:\SoftwareInstall\Apache\repository\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;D:\SoftwareInstall\Apache\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;D:\SoftwareInstall\Apache\repository\org\yaml\snakeyaml\2.4\snakeyaml-2.4.jar;D:\SoftwareInstall\Apache\repository\io\lettuce\lettuce-core\6.6.0.RELEASE\lettuce-core-6.6.0.RELEASE.jar;D:\SoftwareInstall\Apache\repository\redis\clients\authentication\redis-authx-core\0.1.1-beta2\redis-authx-core-0.1.1-beta2.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-common\4.1.135.Final\netty-common-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-handler\4.1.135.Final\netty-handler-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-resolver\4.1.135.Final\netty-resolver-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-buffer\4.1.135.Final\netty-buffer-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-transport-native-unix-common\4.1.135.Final\netty-transport-native-unix-common-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-codec\4.1.135.Final\netty-codec-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-transport\4.1.135.Final\netty-transport-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\org\springframework\data\spring-data-redis\3.5.13\spring-data-redis-3.5.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\data\spring-data-keyvalue\3.5.13\spring-data-keyvalue-3.5.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\data\spring-data-commons\3.5.13\spring-data-commons-3.5.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-tx\6.2.19\spring-tx-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-oxm\6.2.19\spring-oxm-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-context-support\6.2.19\spring-context-support-6.2.19.jar;D:\SoftwareInstall\Apache\repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-web\3.5.16\spring-boot-starter-web-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-json\3.5.16\spring-boot-starter-json-3.5.16.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.21.4\jackson-datatype-jdk8-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.21.4\jackson-datatype-jsr310-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.21.4\jackson-module-parameter-names-2.21.4.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-tomcat\3.5.16\spring-boot-starter-tomcat-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.55\tomcat-embed-core-10.1.55.jar;D:\SoftwareInstall\Apache\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.55\tomcat-embed-websocket-10.1.55.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-web\6.2.19\spring-web-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-beans\6.2.19\spring-beans-6.2.19.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\micrometer-observation\1.15.12\micrometer-observation-1.15.12.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\micrometer-commons\1.15.12\micrometer-commons-1.15.12.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-webmvc\6.2.19\spring-webmvc-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-context\6.2.19\spring-context-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-expression\6.2.19\spring-expression-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-validation\3.5.16\spring-boot-starter-validation-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.55\tomcat-embed-el-10.1.55.jar;D:\SoftwareInstall\Apache\repository\org\hibernate\validator\hibernate-validator\8.0.3.Final\hibernate-validator-8.0.3.Final.jar;D:\SoftwareInstall\Apache\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;D:\SoftwareInstall\Apache\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-aop\3.5.16\spring-boot-starter-aop-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-aop\6.2.19\spring-aop-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\aspectj\aspectjweaver\1.9.25.1\aspectjweaver-1.9.25.1.jar;D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;D:\SoftwareInstall\Apache\repository\io\projectreactor\reactor-core\3.7.19\reactor-core-3.7.19.jar;D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\core\jackson-databind\2.21.4\jackson-databind-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\networknt\json-schema-validator\2.0.0\json-schema-validator-2.0.0.jar;D:\SoftwareInstall\Apache\repository\com\ethlo\time\itu\1.14.0\itu-1.14.0.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.21.4\jackson-dataformat-yaml-2.21.4.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-markdown-document-reader\1.1.8\spring-ai-markdown-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-commons\1.1.8\spring-ai-commons-1.1.8.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\micrometer-core\1.15.12\micrometer-core-1.15.12.jar;D:\SoftwareInstall\Apache\repository\org\hdrhistogram\HdrHistogram\2.2.2\HdrHistogram-2.2.2.jar;D:\SoftwareInstall\Apache\repository\org\latencyutils\LatencyUtils\2.0.3\LatencyUtils-2.0.3.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\context-propagation\1.1.4\context-propagation-1.1.4.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\module\jackson-module-jsonSchema\2.21.4\jackson-module-jsonSchema-2.21.4.jar;D:\SoftwareInstall\Apache\repository\javax\validation\validation-api\1.1.0.Final\validation-api-1.1.0.Final.jar;D:\SoftwareInstall\Apache\repository\com\knuddels\jtokkit\1.1.0\jtokkit-1.1.0.jar;D:\SoftwareInstall\Apache\repository\org\commonmark\commonmark\0.22.0\commonmark-0.22.0.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-pdf-document-reader\1.1.8\spring-ai-pdf-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\pdfbox\3.0.7\pdfbox-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\pdfbox-io\3.0.7\pdfbox-io-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\fontbox\3.0.7\fontbox-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-jsoup-document-reader\1.1.8\spring-ai-jsoup-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\jsoup\jsoup\1.22.2\jsoup-1.22.2.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-tika-document-reader\1.1.8\spring-ai-tika-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-core\3.3.1\tika-core-3.3.1.jar;D:\SoftwareInstall\Apache\repository\commons-io\commons-io\2.22.0\commons-io-2.22.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parsers-standard-package\3.3.1\tika-parsers-standard-package-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-apple-module\3.3.1\tika-parser-apple-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-zip-commons\3.3.1\tika-parser-zip-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\googlecode\plist\dd-plist\1.29\dd-plist-1.29.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-audiovideo-module\3.3.1\tika-parser-audiovideo-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\drewnoakes\metadata-extractor\2.20.0\metadata-extractor-2.20.0.jar;D:\SoftwareInstall\Apache\repository\com\adobe\xmp\xmpcore\6.1.11\xmpcore-6.1.11.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-cad-module\3.3.1\tika-parser-cad-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-code-module\3.3.1\tika-parser-code-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\codelibs\jhighlight\1.1.1\jhighlight-1.1.1.jar;D:\SoftwareInstall\Apache\repository\org\ow2\asm\asm\9.10\asm-9.10.jar;D:\SoftwareInstall\Apache\repository\com\epam\parso\2.0.14\parso-2.0.14.jar;D:\SoftwareInstall\Apache\repository\org\tallison\jmatio\1.5\jmatio-1.5.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-crypto-module\3.3.1\tika-parser-crypto-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcjmail-jdk18on\1.84\bcjmail-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcpkix-jdk18on\1.84\bcpkix-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcutil-jdk18on\1.84\bcutil-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcprov-jdk18on\1.84\bcprov-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-digest-commons\3.3.1\tika-parser-digest-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\commons-codec\commons-codec\1.18.0\commons-codec-1.18.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-font-module\3.3.1\tika-parser-font-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-html-module\3.3.1\tika-parser-html-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-image-module\3.3.1\tika-parser-image-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\github\jai-imageio\jai-imageio-core\1.4.0\jai-imageio-core-1.4.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\jbig2-imageio\3.0.5\jbig2-imageio-3.0.5.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-mail-module\3.3.1\tika-parser-mail-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-mail-commons\3.3.1\tika-parser-mail-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\james\apache-mime4j-core\0.8.14\apache-mime4j-core-0.8.14.jar;D:\SoftwareInstall\Apache\repository\org\apache\james\apache-mime4j-dom\0.8.14\apache-mime4j-dom-0.8.14.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-microsoft-module\3.3.1\tika-parser-microsoft-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\pff\java-libpst\0.9.3\java-libpst-0.9.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi\5.5.1\poi-5.5.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;D:\SoftwareInstall\Apache\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi-scratchpad\5.5.1\poi-scratchpad-5.5.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi-ooxml\5.5.1\poi-ooxml-5.5.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;D:\SoftwareInstall\Apache\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi-ooxml-full\5.5.1\poi-ooxml-full-5.5.1.jar;D:\SoftwareInstall\Apache\repository\commons-logging\commons-logging\1.3.6\commons-logging-1.3.6.jar;D:\SoftwareInstall\Apache\repository\com\healthmarketscience\jackcess\jackcess\4.0.10\jackcess-4.0.10.jar;D:\SoftwareInstall\Apache\repository\com\healthmarketscience\jackcess\jackcess-encrypt\4.0.3\jackcess-encrypt-4.0.3.jar;D:\SoftwareInstall\Apache\repository\org\slf4j\jcl-over-slf4j\2.0.18\jcl-over-slf4j-2.0.18.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-miscoffice-module\3.3.1\tika-parser-miscoffice-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-collections4\4.5.0\commons-collections4-4.5.0.jar;D:\SoftwareInstall\Apache\repository\org\glassfish\jaxb\jaxb-runtime\4.0.9\jaxb-runtime-4.0.9.jar;D:\SoftwareInstall\Apache\repository\org\glassfish\jaxb\jaxb-core\4.0.9\jaxb-core-4.0.9.jar;D:\SoftwareInstall\Apache\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;D:\SoftwareInstall\Apache\repository\org\glassfish\jaxb\txw2\4.0.9\txw2-4.0.9.jar;D:\SoftwareInstall\Apache\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-news-module\3.3.1\tika-parser-news-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\rometools\rome\2.1.0\rome-2.1.0.jar;D:\SoftwareInstall\Apache\repository\com\rometools\rome-utils\2.1.0\rome-utils-2.1.0.jar;D:\SoftwareInstall\Apache\repository\org\jdom\jdom2\2.0.6.1\jdom2-2.0.6.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-ocr-module\3.3.1\tika-parser-ocr-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-exec\1.6.0\commons-exec-1.6.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-pdf-module\3.3.1\tika-parser-pdf-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\pdfbox-tools\3.0.7\pdfbox-tools-3.0.7.jar;D:\SoftwareInstall\Apache\repository\info\picocli\picocli\4.7.7\picocli-4.7.7.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\jempbox\1.8.17\jempbox-1.8.17.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-pkg-module\3.3.1\tika-parser-pkg-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\tukaani\xz\1.12\xz-1.12.jar;D:\SoftwareInstall\Apache\repository\org\brotli\dec\0.1.2\dec-0.1.2.jar;D:\SoftwareInstall\Apache\repository\com\github\junrar\junrar\7.6.0\junrar-7.6.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-text-module\3.3.1\tika-parser-text-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\github\albfernandez\juniversalchardet\2.5.0\juniversalchardet-2.5.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-csv\1.14.1\commons-csv-1.14.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-webarchive-module\3.3.1\tika-parser-webarchive-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\netpreserve\jwarc\0.36.0\jwarc-0.36.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-compress\1.28.0\commons-compress-1.28.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-xml-module\3.3.1\tika-parser-xml-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-xmp-commons\3.3.1\tika-parser-xmp-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\xmpbox\3.0.7\xmpbox-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\gagravarr\vorbis-java-tika\0.8\vorbis-java-tika-0.8.jar;D:\SoftwareInstall\Apache\repository\org\gagravarr\vorbis-java-core\0.8\vorbis-java-core-0.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-starter-model-deepseek\1.1.8\spring-ai-starter-model-deepseek-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-deepseek\1.1.8\spring-ai-autoconfigure-model-deepseek-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-tool\1.1.8\spring-ai-autoconfigure-model-tool-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-retry\1.1.8\spring-ai-autoconfigure-retry-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-observation\1.1.8\spring-ai-autoconfigure-model-chat-observation-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-deepseek\1.1.8\spring-ai-deepseek-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-model\1.1.8\spring-ai-model-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-template-st\1.1.8\spring-ai-template-st-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\antlr\ST4\4.3.4\ST4-4.3.4.jar;D:\SoftwareInstall\Apache\repository\org\antlr\antlr-runtime\3.5.3\antlr-runtime-3.5.3.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-messaging\6.2.19\spring-messaging-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\antlr\antlr4-runtime\4.13.1\antlr4-runtime-4.13.1.jar;D:\SoftwareInstall\Apache\repository\io\swagger\core\v3\swagger-annotations-jakarta\2.2.38\swagger-annotations-jakarta-2.2.38.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-retry\1.1.8\spring-ai-retry-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\retry\spring-retry\2.0.13\spring-retry-2.0.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-webflux\6.2.19\spring-webflux-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-client\1.1.8\spring-ai-autoconfigure-model-chat-client-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-client-chat\1.1.8\spring-ai-client-chat-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-memory\1.1.8\spring-ai-autoconfigure-model-chat-memory-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-starter-vector-store-pgvector\1.1.8\spring-ai-starter-vector-store-pgvector-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-vector-store-pgvector\1.1.8\spring-ai-autoconfigure-vector-store-pgvector-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-vector-store-observation\1.1.8\spring-ai-autoconfigure-vector-store-observation-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-vector-store\1.1.8\spring-ai-vector-store-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-pgvector-store\1.1.8\spring-ai-pgvector-store-1.1.8.jar;D:\SoftwareInstall\Apache\repository\com\pgvector\pgvector\0.1.6\pgvector-0.1.6.jar;D:\SoftwareInstall\Apache\repository\org\postgresql\postgresql\42.7.11\postgresql-42.7.11.jar;D:\SoftwareInstall\Apache\repository\org\projectlombok\lombok\1.18.46\lombok-1.18.46.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-test\3.5.16\spring-boot-starter-test-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-test\3.5.16\spring-boot-test-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.5.16\spring-boot-test-autoconfigure-3.5.16.jar;D:\SoftwareInstall\Apache\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;D:\SoftwareInstall\Apache\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;D:\SoftwareInstall\Apache\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;D:\SoftwareInstall\Apache\repository\net\minidev\json-smart\2.5.2\json-smart-2.5.2.jar;D:\SoftwareInstall\Apache\repository\net\minidev\accessors-smart\2.5.2\accessors-smart-2.5.2.jar;D:\SoftwareInstall\Apache\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;D:\SoftwareInstall\Apache\repository\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;D:\SoftwareInstall\Apache\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;D:\SoftwareInstall\Apache\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter\5.12.2\junit-jupiter-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter-api\5.12.2\junit-jupiter-api-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;D:\SoftwareInstall\Apache\repository\org\junit\platform\junit-platform-commons\1.12.2\junit-platform-commons-1.12.2.jar;D:\SoftwareInstall\Apache\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter-params\5.12.2\junit-jupiter-params-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter-engine\5.12.2\junit-jupiter-engine-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\platform\junit-platform-engine\1.12.2\junit-platform-engine-1.12.2.jar;D:\SoftwareInstall\Apache\repository\org\mockito\mockito-core\5.17.0\mockito-core-5.17.0.jar;D:\SoftwareInstall\Apache\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar;D:\SoftwareInstall\Apache\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;D:\SoftwareInstall\Apache\repository\org\mockito\mockito-junit-jupiter\5.17.0\mockito-junit-jupiter-5.17.0.jar;D:\SoftwareInstall\Apache\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;D:\SoftwareInstall\Apache\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-core\6.2.19\spring-core-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-jcl\6.2.19\spring-jcl-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-test\6.2.19\spring-test-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\xmlunit\xmlunit-core\2.10.4\xmlunit-core-2.10.4.jar;, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -Dd59.mcp.enabled=true, -Dd59.mcp.transport=stdio, com.zl.d59.mcp.McpLocalServerMain]
+Caused by: java.lang.RuntimeException: Failed to start process with command: [C:/d59-nonexistent/java-nope.exe, -cp, E:\AI\project\AI-Learning-one\M5-Java\D59\D59_MCP_CI\target\test-classes;E:\AI\project\AI-Learning-one\M5-Java\D59\D59_MCP_CI\target\classes;D:\SoftwareInstall\Apache\repository\com\alibaba\dashscope-sdk-java\2.23.6\dashscope-sdk-java-2.23.6.jar;D:\SoftwareInstall\Apache\repository\io\reactivex\rxjava2\rxjava\2.2.21\rxjava-2.2.21.jar;D:\SoftwareInstall\Apache\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;D:\SoftwareInstall\Apache\repository\com\google\code\gson\gson\2.13.2\gson-2.13.2.jar;D:\SoftwareInstall\Apache\repository\com\google\errorprone\error_prone_annotations\2.41.0\error_prone_annotations-2.41.0.jar;D:\SoftwareInstall\Apache\repository\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\1.9.25\kotlin-stdlib-jdk8-1.9.25.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib\1.9.25\kotlin-stdlib-1.9.25.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\1.9.25\kotlin-stdlib-jdk7-1.9.25.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okio\okio\3.6.0\okio-3.6.0.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okio\okio-jvm\3.6.0\okio-jvm-3.6.0.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-stdlib-common\1.9.25\kotlin-stdlib-common-1.9.25.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okhttp3\logging-interceptor\4.12.0\logging-interceptor-4.12.0.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okhttp3\okhttp-sse\4.12.0\okhttp-sse-4.12.0.jar;D:\SoftwareInstall\Apache\repository\com\squareup\okhttp3\okhttp\4.12.0\okhttp-4.12.0.jar;D:\SoftwareInstall\Apache\repository\com\github\victools\jsonschema-generator\4.31.1\jsonschema-generator-4.31.1.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\classmate\1.7.3\classmate-1.7.3.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\core\jackson-core\2.21.4\jackson-core-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\openai\openai-java\4.107.0\openai-java-4.107.0.jar;D:\SoftwareInstall\Apache\repository\com\openai\openai-java-client-okhttp\4.107.0\openai-java-client-okhttp-4.107.0.jar;D:\SoftwareInstall\Apache\repository\com\openai\openai-java-core\4.107.0\openai-java-core-4.107.0.jar;D:\SoftwareInstall\Apache\repository\io\swagger\core\v3\swagger-annotations\2.2.31\swagger-annotations-2.2.31.jar;D:\SoftwareInstall\Apache\repository\org\jetbrains\kotlin\kotlin-reflect\1.9.25\kotlin-reflect-1.9.25.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\module\jackson-module-kotlin\2.21.4\jackson-module-kotlin-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\github\victools\jsonschema-module-jackson\4.38.0\jsonschema-module-jackson-4.38.0.jar;D:\SoftwareInstall\Apache\repository\com\github\victools\jsonschema-module-swagger-2\4.38.0\jsonschema-module-swagger-2-4.38.0.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-generator\3.5.17\mybatis-plus-generator-3.5.17.jar;D:\SoftwareInstall\Apache\repository\org\apache\velocity\velocity-engine-core\2.3\velocity-engine-core-2.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-lang3\3.17.0\commons-lang3-3.17.0.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-jsqlparser\3.5.17\mybatis-plus-jsqlparser-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\github\jsqlparser\jsqlparser\5.2\jsqlparser-5.2.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-jsqlparser-common\3.5.17\mybatis-plus-jsqlparser-common-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-extension\3.5.17\mybatis-plus-extension-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring-boot3-starter\3.5.17\mybatis-plus-spring-boot3-starter-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus\3.5.17\mybatis-plus-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-core\3.5.17\mybatis-plus-core-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-annotation\3.5.17\mybatis-plus-annotation-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring\3.5.17\mybatis-plus-spring-3.5.17.jar;D:\SoftwareInstall\Apache\repository\org\mybatis\mybatis\3.5.19\mybatis-3.5.19.jar;D:\SoftwareInstall\Apache\repository\org\mybatis\mybatis-spring\3.0.5\mybatis-spring-3.0.5.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring-boot-autoconfigure\3.5.17\mybatis-plus-spring-boot-autoconfigure-3.5.17.jar;D:\SoftwareInstall\Apache\repository\com\baomidou\mybatis-plus-spring-boot-native-image\3.5.17\mybatis-plus-spring-boot-native-image-3.5.17.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-autoconfigure\3.5.16\spring-boot-autoconfigure-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot\3.5.16\spring-boot-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-jdbc\3.5.16\spring-boot-starter-jdbc-3.5.16.jar;D:\SoftwareInstall\Apache\repository\com\zaxxer\HikariCP\6.3.3\HikariCP-6.3.3.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-jdbc\6.2.19\spring-jdbc-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\security\spring-security-crypto\6.5.11\spring-security-crypto-6.5.11.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-data-redis\3.5.16\spring-boot-starter-data-redis-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter\3.5.16\spring-boot-starter-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-logging\3.5.16\spring-boot-starter-logging-3.5.16.jar;D:\SoftwareInstall\Apache\repository\ch\qos\logback\logback-classic\1.5.34\logback-classic-1.5.34.jar;D:\SoftwareInstall\Apache\repository\ch\qos\logback\logback-core\1.5.34\logback-core-1.5.34.jar;D:\SoftwareInstall\Apache\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;D:\SoftwareInstall\Apache\repository\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;D:\SoftwareInstall\Apache\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;D:\SoftwareInstall\Apache\repository\org\yaml\snakeyaml\2.4\snakeyaml-2.4.jar;D:\SoftwareInstall\Apache\repository\io\lettuce\lettuce-core\6.6.0.RELEASE\lettuce-core-6.6.0.RELEASE.jar;D:\SoftwareInstall\Apache\repository\redis\clients\authentication\redis-authx-core\0.1.1-beta2\redis-authx-core-0.1.1-beta2.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-common\4.1.135.Final\netty-common-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-handler\4.1.135.Final\netty-handler-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-resolver\4.1.135.Final\netty-resolver-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-buffer\4.1.135.Final\netty-buffer-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-transport-native-unix-common\4.1.135.Final\netty-transport-native-unix-common-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-codec\4.1.135.Final\netty-codec-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\io\netty\netty-transport\4.1.135.Final\netty-transport-4.1.135.Final.jar;D:\SoftwareInstall\Apache\repository\org\springframework\data\spring-data-redis\3.5.13\spring-data-redis-3.5.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\data\spring-data-keyvalue\3.5.13\spring-data-keyvalue-3.5.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\data\spring-data-commons\3.5.13\spring-data-commons-3.5.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-tx\6.2.19\spring-tx-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-oxm\6.2.19\spring-oxm-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-context-support\6.2.19\spring-context-support-6.2.19.jar;D:\SoftwareInstall\Apache\repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-web\3.5.16\spring-boot-starter-web-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-json\3.5.16\spring-boot-starter-json-3.5.16.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.21.4\jackson-datatype-jdk8-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.21.4\jackson-datatype-jsr310-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.21.4\jackson-module-parameter-names-2.21.4.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-tomcat\3.5.16\spring-boot-starter-tomcat-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.55\tomcat-embed-core-10.1.55.jar;D:\SoftwareInstall\Apache\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.55\tomcat-embed-websocket-10.1.55.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-web\6.2.19\spring-web-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-beans\6.2.19\spring-beans-6.2.19.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\micrometer-observation\1.15.12\micrometer-observation-1.15.12.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\micrometer-commons\1.15.12\micrometer-commons-1.15.12.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-webmvc\6.2.19\spring-webmvc-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-context\6.2.19\spring-context-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-expression\6.2.19\spring-expression-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-validation\3.5.16\spring-boot-starter-validation-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.55\tomcat-embed-el-10.1.55.jar;D:\SoftwareInstall\Apache\repository\org\hibernate\validator\hibernate-validator\8.0.3.Final\hibernate-validator-8.0.3.Final.jar;D:\SoftwareInstall\Apache\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;D:\SoftwareInstall\Apache\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-aop\3.5.16\spring-boot-starter-aop-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-aop\6.2.19\spring-aop-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\aspectj\aspectjweaver\1.9.25.1\aspectjweaver-1.9.25.1.jar;D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;D:\SoftwareInstall\Apache\repository\io\projectreactor\reactor-core\3.7.19\reactor-core-3.7.19.jar;D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\core\jackson-databind\2.21.4\jackson-databind-2.21.4.jar;D:\SoftwareInstall\Apache\repository\com\networknt\json-schema-validator\2.0.0\json-schema-validator-2.0.0.jar;D:\SoftwareInstall\Apache\repository\com\ethlo\time\itu\1.14.0\itu-1.14.0.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.21.4\jackson-dataformat-yaml-2.21.4.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-markdown-document-reader\1.1.8\spring-ai-markdown-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-commons\1.1.8\spring-ai-commons-1.1.8.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\micrometer-core\1.15.12\micrometer-core-1.15.12.jar;D:\SoftwareInstall\Apache\repository\org\hdrhistogram\HdrHistogram\2.2.2\HdrHistogram-2.2.2.jar;D:\SoftwareInstall\Apache\repository\org\latencyutils\LatencyUtils\2.0.3\LatencyUtils-2.0.3.jar;D:\SoftwareInstall\Apache\repository\io\micrometer\context-propagation\1.1.4\context-propagation-1.1.4.jar;D:\SoftwareInstall\Apache\repository\com\fasterxml\jackson\module\jackson-module-jsonSchema\2.21.4\jackson-module-jsonSchema-2.21.4.jar;D:\SoftwareInstall\Apache\repository\javax\validation\validation-api\1.1.0.Final\validation-api-1.1.0.Final.jar;D:\SoftwareInstall\Apache\repository\com\knuddels\jtokkit\1.1.0\jtokkit-1.1.0.jar;D:\SoftwareInstall\Apache\repository\org\commonmark\commonmark\0.22.0\commonmark-0.22.0.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-pdf-document-reader\1.1.8\spring-ai-pdf-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\pdfbox\3.0.7\pdfbox-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\pdfbox-io\3.0.7\pdfbox-io-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\fontbox\3.0.7\fontbox-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-jsoup-document-reader\1.1.8\spring-ai-jsoup-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\jsoup\jsoup\1.22.2\jsoup-1.22.2.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-tika-document-reader\1.1.8\spring-ai-tika-document-reader-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-core\3.3.1\tika-core-3.3.1.jar;D:\SoftwareInstall\Apache\repository\commons-io\commons-io\2.22.0\commons-io-2.22.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parsers-standard-package\3.3.1\tika-parsers-standard-package-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-apple-module\3.3.1\tika-parser-apple-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-zip-commons\3.3.1\tika-parser-zip-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\googlecode\plist\dd-plist\1.29\dd-plist-1.29.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-audiovideo-module\3.3.1\tika-parser-audiovideo-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\drewnoakes\metadata-extractor\2.20.0\metadata-extractor-2.20.0.jar;D:\SoftwareInstall\Apache\repository\com\adobe\xmp\xmpcore\6.1.11\xmpcore-6.1.11.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-cad-module\3.3.1\tika-parser-cad-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-code-module\3.3.1\tika-parser-code-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\codelibs\jhighlight\1.1.1\jhighlight-1.1.1.jar;D:\SoftwareInstall\Apache\repository\org\ow2\asm\asm\9.10\asm-9.10.jar;D:\SoftwareInstall\Apache\repository\com\epam\parso\2.0.14\parso-2.0.14.jar;D:\SoftwareInstall\Apache\repository\org\tallison\jmatio\1.5\jmatio-1.5.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-crypto-module\3.3.1\tika-parser-crypto-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcjmail-jdk18on\1.84\bcjmail-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcpkix-jdk18on\1.84\bcpkix-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcutil-jdk18on\1.84\bcutil-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\bouncycastle\bcprov-jdk18on\1.84\bcprov-jdk18on-1.84.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-digest-commons\3.3.1\tika-parser-digest-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\commons-codec\commons-codec\1.18.0\commons-codec-1.18.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-font-module\3.3.1\tika-parser-font-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-html-module\3.3.1\tika-parser-html-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-image-module\3.3.1\tika-parser-image-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\github\jai-imageio\jai-imageio-core\1.4.0\jai-imageio-core-1.4.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\jbig2-imageio\3.0.5\jbig2-imageio-3.0.5.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-mail-module\3.3.1\tika-parser-mail-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-mail-commons\3.3.1\tika-parser-mail-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\james\apache-mime4j-core\0.8.14\apache-mime4j-core-0.8.14.jar;D:\SoftwareInstall\Apache\repository\org\apache\james\apache-mime4j-dom\0.8.14\apache-mime4j-dom-0.8.14.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-microsoft-module\3.3.1\tika-parser-microsoft-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\pff\java-libpst\0.9.3\java-libpst-0.9.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi\5.5.1\poi-5.5.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;D:\SoftwareInstall\Apache\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi-scratchpad\5.5.1\poi-scratchpad-5.5.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi-ooxml\5.5.1\poi-ooxml-5.5.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;D:\SoftwareInstall\Apache\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;D:\SoftwareInstall\Apache\repository\org\apache\poi\poi-ooxml-full\5.5.1\poi-ooxml-full-5.5.1.jar;D:\SoftwareInstall\Apache\repository\commons-logging\commons-logging\1.3.6\commons-logging-1.3.6.jar;D:\SoftwareInstall\Apache\repository\com\healthmarketscience\jackcess\jackcess\4.0.10\jackcess-4.0.10.jar;D:\SoftwareInstall\Apache\repository\com\healthmarketscience\jackcess\jackcess-encrypt\4.0.3\jackcess-encrypt-4.0.3.jar;D:\SoftwareInstall\Apache\repository\org\slf4j\jcl-over-slf4j\2.0.18\jcl-over-slf4j-2.0.18.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-miscoffice-module\3.3.1\tika-parser-miscoffice-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-collections4\4.5.0\commons-collections4-4.5.0.jar;D:\SoftwareInstall\Apache\repository\org\glassfish\jaxb\jaxb-runtime\4.0.9\jaxb-runtime-4.0.9.jar;D:\SoftwareInstall\Apache\repository\org\glassfish\jaxb\jaxb-core\4.0.9\jaxb-core-4.0.9.jar;D:\SoftwareInstall\Apache\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;D:\SoftwareInstall\Apache\repository\org\glassfish\jaxb\txw2\4.0.9\txw2-4.0.9.jar;D:\SoftwareInstall\Apache\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-news-module\3.3.1\tika-parser-news-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\rometools\rome\2.1.0\rome-2.1.0.jar;D:\SoftwareInstall\Apache\repository\com\rometools\rome-utils\2.1.0\rome-utils-2.1.0.jar;D:\SoftwareInstall\Apache\repository\org\jdom\jdom2\2.0.6.1\jdom2-2.0.6.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-ocr-module\3.3.1\tika-parser-ocr-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-exec\1.6.0\commons-exec-1.6.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-pdf-module\3.3.1\tika-parser-pdf-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\pdfbox-tools\3.0.7\pdfbox-tools-3.0.7.jar;D:\SoftwareInstall\Apache\repository\info\picocli\picocli\4.7.7\picocli-4.7.7.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\jempbox\1.8.17\jempbox-1.8.17.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-pkg-module\3.3.1\tika-parser-pkg-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\tukaani\xz\1.12\xz-1.12.jar;D:\SoftwareInstall\Apache\repository\org\brotli\dec\0.1.2\dec-0.1.2.jar;D:\SoftwareInstall\Apache\repository\com\github\junrar\junrar\7.6.0\junrar-7.6.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-text-module\3.3.1\tika-parser-text-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\com\github\albfernandez\juniversalchardet\2.5.0\juniversalchardet-2.5.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-csv\1.14.1\commons-csv-1.14.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-webarchive-module\3.3.1\tika-parser-webarchive-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\netpreserve\jwarc\0.36.0\jwarc-0.36.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\commons\commons-compress\1.28.0\commons-compress-1.28.0.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-xml-module\3.3.1\tika-parser-xml-module-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\tika\tika-parser-xmp-commons\3.3.1\tika-parser-xmp-commons-3.3.1.jar;D:\SoftwareInstall\Apache\repository\org\apache\pdfbox\xmpbox\3.0.7\xmpbox-3.0.7.jar;D:\SoftwareInstall\Apache\repository\org\gagravarr\vorbis-java-tika\0.8\vorbis-java-tika-0.8.jar;D:\SoftwareInstall\Apache\repository\org\gagravarr\vorbis-java-core\0.8\vorbis-java-core-0.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-starter-model-deepseek\1.1.8\spring-ai-starter-model-deepseek-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-deepseek\1.1.8\spring-ai-autoconfigure-model-deepseek-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-tool\1.1.8\spring-ai-autoconfigure-model-tool-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-retry\1.1.8\spring-ai-autoconfigure-retry-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-observation\1.1.8\spring-ai-autoconfigure-model-chat-observation-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-deepseek\1.1.8\spring-ai-deepseek-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-model\1.1.8\spring-ai-model-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-template-st\1.1.8\spring-ai-template-st-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\antlr\ST4\4.3.4\ST4-4.3.4.jar;D:\SoftwareInstall\Apache\repository\org\antlr\antlr-runtime\3.5.3\antlr-runtime-3.5.3.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-messaging\6.2.19\spring-messaging-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\antlr\antlr4-runtime\4.13.1\antlr4-runtime-4.13.1.jar;D:\SoftwareInstall\Apache\repository\io\swagger\core\v3\swagger-annotations-jakarta\2.2.38\swagger-annotations-jakarta-2.2.38.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-retry\1.1.8\spring-ai-retry-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\retry\spring-retry\2.0.13\spring-retry-2.0.13.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-webflux\6.2.19\spring-webflux-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-client\1.1.8\spring-ai-autoconfigure-model-chat-client-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-client-chat\1.1.8\spring-ai-client-chat-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-memory\1.1.8\spring-ai-autoconfigure-model-chat-memory-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-starter-vector-store-pgvector\1.1.8\spring-ai-starter-vector-store-pgvector-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-vector-store-pgvector\1.1.8\spring-ai-autoconfigure-vector-store-pgvector-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-autoconfigure-vector-store-observation\1.1.8\spring-ai-autoconfigure-vector-store-observation-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-vector-store\1.1.8\spring-ai-vector-store-1.1.8.jar;D:\SoftwareInstall\Apache\repository\org\springframework\ai\spring-ai-pgvector-store\1.1.8\spring-ai-pgvector-store-1.1.8.jar;D:\SoftwareInstall\Apache\repository\com\pgvector\pgvector\0.1.6\pgvector-0.1.6.jar;D:\SoftwareInstall\Apache\repository\org\postgresql\postgresql\42.7.11\postgresql-42.7.11.jar;D:\SoftwareInstall\Apache\repository\org\projectlombok\lombok\1.18.46\lombok-1.18.46.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-starter-test\3.5.16\spring-boot-starter-test-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-test\3.5.16\spring-boot-test-3.5.16.jar;D:\SoftwareInstall\Apache\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.5.16\spring-boot-test-autoconfigure-3.5.16.jar;D:\SoftwareInstall\Apache\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;D:\SoftwareInstall\Apache\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;D:\SoftwareInstall\Apache\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;D:\SoftwareInstall\Apache\repository\net\minidev\json-smart\2.5.2\json-smart-2.5.2.jar;D:\SoftwareInstall\Apache\repository\net\minidev\accessors-smart\2.5.2\accessors-smart-2.5.2.jar;D:\SoftwareInstall\Apache\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;D:\SoftwareInstall\Apache\repository\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;D:\SoftwareInstall\Apache\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;D:\SoftwareInstall\Apache\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter\5.12.2\junit-jupiter-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter-api\5.12.2\junit-jupiter-api-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;D:\SoftwareInstall\Apache\repository\org\junit\platform\junit-platform-commons\1.12.2\junit-platform-commons-1.12.2.jar;D:\SoftwareInstall\Apache\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter-params\5.12.2\junit-jupiter-params-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\jupiter\junit-jupiter-engine\5.12.2\junit-jupiter-engine-5.12.2.jar;D:\SoftwareInstall\Apache\repository\org\junit\platform\junit-platform-engine\1.12.2\junit-platform-engine-1.12.2.jar;D:\SoftwareInstall\Apache\repository\org\mockito\mockito-core\5.17.0\mockito-core-5.17.0.jar;D:\SoftwareInstall\Apache\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar;D:\SoftwareInstall\Apache\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;D:\SoftwareInstall\Apache\repository\org\mockito\mockito-junit-jupiter\5.17.0\mockito-junit-jupiter-5.17.0.jar;D:\SoftwareInstall\Apache\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;D:\SoftwareInstall\Apache\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-core\6.2.19\spring-core-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-jcl\6.2.19\spring-jcl-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\springframework\spring-test\6.2.19\spring-test-6.2.19.jar;D:\SoftwareInstall\Apache\repository\org\xmlunit\xmlunit-core\2.10.4\xmlunit-core-2.10.4.jar;, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -Dd59.mcp.enabled=true, -Dd59.mcp.transport=stdio, com.zl.d59.mcp.McpLocalServerMain]
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:124)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: Cannot run program "C:/d59-nonexistent/java-nope.exe": CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:121)
+	... 10 common frames omitted
+Caused by: java.io.IOException: CreateProcess error=2, ϵͳ�Ҳ���ָ�����ļ���
+	at java.base/java.lang.ProcessImpl.create(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 12 common frames omitted
+R3-DUMP exception=java.lang.RuntimeException message=Client failed to initialize by explicit API call
+13:44:43.015 [parallel-13] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process not started
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.86 s -- in com.zl.d59.mcp.McpClientUnavailabilityTest
+[INFO] Running com.zl.d59.mcp.McpDialogBridgeAuthTest
+13:44:44.284 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":21,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+13:44:44.318 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d59-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-323351cc7c86","callerTenant":"D59E2E","effectiveScopeDigest":"f30b5fbab83e","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":9,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+13:44:44.333 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"DISABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":0,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+13:44:44.350 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d59-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-323351cc7c86","callerTenant":"D59E2E","effectiveScopeDigest":"f30b5fbab83e","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":1,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+13:44:44.373 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d59-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-323351cc7c86","callerTenant":"D59E2E","effectiveScopeDigest":"f30b5fbab83e","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":6,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+13:44:44.388 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d59-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-323351cc7c86","callerTenant":"D59E2E","effectiveScopeDigest":"f30b5fbab83e","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+13:44:44.408 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d59-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-323351cc7c86","callerTenant":"D59E2E","effectiveScopeDigest":"f30b5fbab83e","argsDigest":"580c2655aa9f","argKeys":["deviceSerial","role","userId"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["role","userId"],"retryCount":null}
+13:44:44.424 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d59-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-e18ad15bbdc4","callerTenant":"OTHER-TENANT","effectiveScopeDigest":"54dd3f8f999f","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+A4-DUMP crossTenantAdmin=SUCCESS payload={"origin":"CONVERSATION_PROFILE","sourceType":"USER_STATED","deviceSerial":"DEV-A1","deviceModel":"MX-3000","faultCode":null,"occurrenceInfo":null,"observedSymptoms":["�쳣��"]}
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.184 s -- in com.zl.d59.mcp.McpDialogBridgeAuthTest
+[INFO] Running com.zl.d59.mcp.McpDialogBridgeTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.zl.d59.mcp.McpDialogBridgeTest
+[INFO] Running com.zl.d59.mcp.McpToolsListChangeTest
+[d59-mcp-client] stage=launch elapsedMs=17124405 pid=14364 requestTimeoutMs=12000 initTimeoutMs=12000 spawnWaitMs=5000 toolsChanged=false consumerAttached=false state=NOT_INITIALIZED
+13:44:44.477 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:44.538 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:46.416 [pool-107-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+C73-DUMP eventCount=4 union=[one_line_runtime_status, d59_test_temp_probe] latest=[one_line_runtime_status] settled=true
+13:44:48.198 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[d59-mcp-client] stage=launch elapsedMs=17128157 pid=14364 requestTimeoutMs=12000 initTimeoutMs=12000 spawnWaitMs=5000 toolsChanged=true consumerAttached=true state=NOT_INITIALIZED
+[d59-mcp-client] stage=launch elapsedMs=17128159 pid=14364 requestTimeoutMs=12000 initTimeoutMs=12000 spawnWaitMs=5000 toolsChanged=false consumerAttached=true state=NOT_INITIALIZED
+13:44:48.222 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:48.285 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:50.210 [pool-113-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+13:44:50.322 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+13:44:50.345 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+13:44:50.388 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+13:44:52.268 [pool-116-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-local-server, title=null, version=1.0.0] and Instructions null
+C78-DUMP frames=[2, 2]
+13:44:52.994 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.562 s -- in com.zl.d59.mcp.McpToolsListChangeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   McpClientTimeoutTest.initializeUnaffectedBySlowHandler ? Runtime Client failed to initialize by explicit API call
+[INFO] 
+[ERROR] Tests run: 96, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:46 min
+[INFO] Finished at: 2026-12-12T13:44:53+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D59_MCP_CI: 
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-one\M5-Java\D59\D59_MCP_CI\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

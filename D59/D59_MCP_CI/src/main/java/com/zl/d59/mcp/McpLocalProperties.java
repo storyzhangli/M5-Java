@@ -140,6 +140,59 @@ public class McpLocalProperties {
         public void setArgs(String args) {
             this.args = args;
         }
+
+        // ===== D59 新增 5 键（任务书 §7.1；全默认值等价现状行为，缺省不新增任何监听/回环面） =====
+
+        /** 单请求超时毫秒（C3 客户端层）。值域 {@code [1000, server.requestTimeoutMs)}，越界 validate() 拒。 */
+        private long requestTimeoutMs = McpLocalSpec.CLIENT_DEFAULT_TIMEOUT_MS;
+        /** 握手超时毫秒（C3 initializationTimeout）。值域 {@code [1000, requestTimeoutMs]}。 */
+        private long initializationTimeoutMs = McpLocalSpec.CLIENT_DEFAULT_TIMEOUT_MS;
+        /** 子进程就绪（首帧可读）等待上限毫秒（C5 快速暴露）。值域 {@code [500, 30000]}。 */
+        private long spawnWaitMs = McpLocalSpec.CLIENT_SPAWN_WAIT_MS;
+        /** true 才注册 toolsChangeConsumer（C6/G-c1）；默认关=零新增监听面（A-76 推荐形态）。 */
+        private boolean toolsListChangedEnabled = false;
+        /** true 才允许对话侧经 MCP 回环（§6.2 桥接件）；须 device-tool.enabled=true 同开，否则 validate 拒。 */
+        private boolean dialogBridgeEnabled = false;
+
+        public long getRequestTimeoutMs() {
+            return requestTimeoutMs;
+        }
+
+        public void setRequestTimeoutMs(long requestTimeoutMs) {
+            this.requestTimeoutMs = requestTimeoutMs;
+        }
+
+        public long getInitializationTimeoutMs() {
+            return initializationTimeoutMs;
+        }
+
+        public void setInitializationTimeoutMs(long initializationTimeoutMs) {
+            this.initializationTimeoutMs = initializationTimeoutMs;
+        }
+
+        public long getSpawnWaitMs() {
+            return spawnWaitMs;
+        }
+
+        public void setSpawnWaitMs(long spawnWaitMs) {
+            this.spawnWaitMs = spawnWaitMs;
+        }
+
+        public boolean isToolsListChangedEnabled() {
+            return toolsListChangedEnabled;
+        }
+
+        public void setToolsListChangedEnabled(boolean toolsListChangedEnabled) {
+            this.toolsListChangedEnabled = toolsListChangedEnabled;
+        }
+
+        public boolean isDialogBridgeEnabled() {
+            return dialogBridgeEnabled;
+        }
+
+        public void setDialogBridgeEnabled(boolean dialogBridgeEnabled) {
+            this.dialogBridgeEnabled = dialogBridgeEnabled;
+        }
     }
 
     /**
@@ -262,6 +315,31 @@ public class McpLocalProperties {
                     + Resource.MIN_MAX_CHARS + ", " + Resource.MAX_MAX_CHARS + "] 区间（下限=单文档正文预算，"
                     + "上限=与 RESULT_BYTES_CAP 同族的单帧预算），实际: " + resource.getMaxChars());
         }
+        // ===== D59 客户端三尺（任务书 §6.4/§7.1；值域落点同 D201 定式：本方法统一兜底，Validator 只打点） =====
+        // 尺1：客户端单请求超时 ∈ [1000, server 超时)。C3 硬尺 client < server——否则"服务端还在处理"
+        // 会被客户端先掐断，P2 侧产生悬挂进程（§6.3-3）；下限 1000 防误配 0/负值使一切请求即炸。
+        if (client.getRequestTimeoutMs() < 1000 || client.getRequestTimeoutMs() >= server.getRequestTimeoutMs()) {
+            throw new IllegalStateException("app.mcp.client.request-timeout-ms 必须在 [1000, "
+                    + server.getRequestTimeoutMs() + ")（server.request-timeout-ms）区间，实际: "
+                    + client.getRequestTimeoutMs() + "（C3 硬尺：客户端超时必须短于服务端，防 P2 悬挂）");
+        }
+        // 尺2：握手超时 ∈ [1000, request-timeout-ms]。initialize 慢于单请求上限属配置错误（§7.1）。
+        if (client.getInitializationTimeoutMs() < 1000
+                || client.getInitializationTimeoutMs() > client.getRequestTimeoutMs()) {
+            throw new IllegalStateException("app.mcp.client.initialization-timeout-ms 必须在 [1000, "
+                    + client.getRequestTimeoutMs() + "]（request-timeout-ms）区间，实际: "
+                    + client.getInitializationTimeoutMs());
+        }
+        // 尺3/尺4：就绪等待 ∈ [500, 30000]；桥接开关依赖 device-tool 开关（C1/§7.1——
+        // 桥到未注册工具是"假通"，必须 validate 拒，§9.3 负向 3）。
+        if (client.getSpawnWaitMs() < 500 || client.getSpawnWaitMs() > 30000) {
+            throw new IllegalStateException("app.mcp.client.spawn-wait-ms 必须在 [500, 30000] 区间，实际: "
+                    + client.getSpawnWaitMs());
+        }
+        if (client.isDialogBridgeEnabled() && !deviceTool.isEnabled()) {
+            throw new IllegalStateException("app.mcp.client.dialog-bridge-enabled=true 但 "
+                    + "app.mcp.device-tool.enabled=false——桥接目标工具未注册，属假通配置，拒启（§7.1/§9.3-3）");
+        }
     }
 
     /**
@@ -290,6 +368,21 @@ public class McpLocalProperties {
                 resolve("d59.mcp.client.command", "D59_MCP_SERVER_COMMAND", ""));
         p.getClient().setArgs(
                 resolve("d59.mcp.client.args", "D59_MCP_SERVER_ARGS", ""));
+        // D59 客户端 5 键（§7.1；沿用既有 resolve 三级回落与"sysprop 长键/env 短键"定式，禁新写解析器）：
+        p.getClient().setRequestTimeoutMs(Long.parseLong(
+                resolve("d59.mcp.client.request-timeout-ms", "D59_MCP_CLIENT_TIMEOUT_MS",
+                        String.valueOf(McpLocalSpec.CLIENT_DEFAULT_TIMEOUT_MS))));
+        p.getClient().setInitializationTimeoutMs(Long.parseLong(
+                resolve("d59.mcp.client.initialization-timeout-ms", "D59_MCP_CLIENT_INIT_TIMEOUT_MS",
+                        String.valueOf(McpLocalSpec.CLIENT_DEFAULT_TIMEOUT_MS))));
+        p.getClient().setSpawnWaitMs(Long.parseLong(
+                resolve("d59.mcp.client.spawn-wait-ms", "D59_MCP_CLIENT_SPAWN_WAIT_MS",
+                        String.valueOf(McpLocalSpec.CLIENT_SPAWN_WAIT_MS))));
+        p.getClient().setToolsListChangedEnabled(Boolean.parseBoolean(
+                resolve("d59.mcp.client.tools-list-changed-enabled",
+                        "D59_MCP_CLIENT_TOOLS_CHANGED_ENABLED", "false")));
+        p.getClient().setDialogBridgeEnabled(Boolean.parseBoolean(
+                resolve("d59.mcp.client.dialog-bridge-enabled", "D59_MCP_CLIENT_BRIDGE_ENABLED", "false")));
         // §7.2 四键：沿用既有 resolve 三元回落，禁新写解析器（键-码一致性守卫纳入）。
         p.getDeviceTool().setEnabled(Boolean.parseBoolean(
                 resolve("d59.mcp.device-tool.enabled", "D59_MCP_DEVICE_ENABLED", "false")));

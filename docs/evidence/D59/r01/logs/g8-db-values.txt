@@ -1,0 +1,6 @@
+G-8: DB 三值开工/收工同值——引用 db-open-probe-r01.txt / db-final-probe-r01.txt / pg-count-r01.txt 三件
+MySQL VERSION=9.7.0-commercial 两测同值；ai_db BASE TABLE=54 同值；device 相关表=0 同值
+prompt_template COUNT/deleted=0/ENABLED = 26/12/26 两测同值；scene 全集 10 值同集
+one_auth_principal ROWS=8（全 d54e2e/d55e2e 系——无本代写入）；knowledge_document=18 同值
+PG 18.7 / public 表 44 / d59_vector_store EXISTS=true ROWS=0 / one_d59 不存在——禁写承诺兑现
+G-8: PASS

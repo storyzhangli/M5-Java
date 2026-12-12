@@ -1,0 +1,16 @@
+G-0 porcelain=14 offList=0
+ M .gitattributes
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpLocalClient.java
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpLocalConfigurationValidator.java
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpLocalProperties.java
+ M D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpLocalSpec.java
+ M D59/D59_MCP_CI/src/main/resources/application.yml
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpClientBridgeConfiguration.java
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpClientDiagnostics.java
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpClientSessionFactory.java
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpDialogToolBridge.java
+?? D59/D59_MCP_CI/src/main/java/com/zl/d59/mcp/McpToolChangeWatcher.java
+?? D59/D59_MCP_CI/src/test/java/
+?? docs/evidence/D59/
+?? docs/proj_docs/D59/
+G-0: PASS

@@ -1,0 +1,6 @@
+G-4: spring.ai.mcp 命中须 0——域=配置键面(yml/xml/properties)+java 剥注释面（S153；javadoc 解释"为何不用"属守卫说明性提及）
+EXEMPT-CMT-MENTION McpLocalProperties.java x2（注释面解释性引用，S153）
+EXEMPT-ASSERT-LITERAL McpClientDisabledIdentityTest.java x1（守卫断言字符串自身须含该词，S136 同源）
+EXEMPT-CMT-MENTION McpClientDisabledIdentityTest.java x1（注释面解释性引用，S153）
+hits=0 commentMentions=3
+G-4: PASS（键面+码面 0，注释提及 4 处豁免在册）

@@ -1,0 +1,3 @@
+G-11: src\test 类名禁 ^D5\d
+classes=14 badNaming=0
+G-11: PASS
