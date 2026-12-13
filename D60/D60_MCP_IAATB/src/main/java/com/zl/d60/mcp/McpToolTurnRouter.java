@@ -1,7 +1,10 @@
 package com.zl.d60.mcp;
 
+import com.zl.d60.access.AccessProperties;
+import com.zl.d60.access.AuthContext;
 import com.zl.d60.mcp.McpDialogBridgeHolder;
 import com.zl.d60.mcp.McpDialogToolBridge;
+import com.zl.d60.tool.ToolContextKeys;
 import com.zl.d60.tool.ToolExecutionService;
 import com.zl.d60.tool.ToolOutcome;
 import io.modelcontextprotocol.json.McpJsonDefaults;
@@ -42,11 +45,18 @@ public class McpToolTurnRouter {
 
     private final McpDialogBridgeHolder holder;
     private final ObjectProvider<ToolExecutionService> localFallback;
+    /** §6.1 一致性闸的两个软依赖：任一 bean 缺席即整闸跳过（缺省恒等，H2）。 */
+    private final ObjectProvider<AccessProperties> accessProvider;
+    private final ObjectProvider<McpLocalProperties> propsProvider;
 
     public McpToolTurnRouter(McpDialogBridgeHolder holder,
-                             ObjectProvider<ToolExecutionService> localFallback) {
+                             ObjectProvider<ToolExecutionService> localFallback,
+                             ObjectProvider<AccessProperties> accessProvider,
+                             ObjectProvider<McpLocalProperties> propsProvider) {
         this.holder = holder;
         this.localFallback = localFallback;
+        this.accessProvider = accessProvider;
+        this.propsProvider = propsProvider;
     }
 
     /**
@@ -75,6 +85,11 @@ public class McpToolTurnRouter {
             // 规则③：非法 JSON 交治理面判 INVALID_ARGS（禁本件自造校验）。
             return executeLocal(toolName, rawInputJson, ctx, traceId, priorCalls, sameToolCalls);
         }
+        // 规则⑤（D60/§6.1，修 D239）：绑定身份 ↔ 对话身份错配即 fail-closed，不进桥。
+        ToolExecutionService.ToolInvocationResult mismatch = consistencyRefusal(ctx);
+        if (mismatch != null) {
+            return mismatch;
+        }
         // 规则④：进桥的只有业务 args——ctx/traceId 一律不透传（身份宿主绑定的对话侧保证点）。
         McpDialogToolBridge.BridgeResult result = bridge.callDeviceStatus(args);
         return new ToolExecutionService.ToolInvocationResult(
@@ -85,6 +100,34 @@ public class McpToolTurnRouter {
                                 "MCP 桥接调用失败: " + nvl(result.transportException(), "unknown")),
                 1,
                 List.of());
+    }
+
+    /**
+     * §6.1 一致性闸。返回非 {@code null} 即"须拒绝且不得进桥"；回 {@code null} 表示放行或跳过。
+     *
+     * <p>三处跳过分支逐条对应 §6.1 条件表前3行（{@code access} 关/缺席、无对话身份源、
+     * bind 空白）——跳过时行为与引入本闸前<b>逐字恒等</b>，这是 DoD-9 的恒等证明义务所在。</p>
+     */
+    private ToolExecutionService.ToolInvocationResult consistencyRefusal(Map<String, Object> ctx) {
+        AccessProperties access = accessProvider == null ? null : accessProvider.getIfAvailable();
+        McpLocalProperties props = propsProvider == null ? null : propsProvider.getIfAvailable();
+        if (access == null || !access.isEnabled() || props == null) {
+            return null;
+        }
+        Object declared = ctx == null ? null : ctx.get(ToolContextKeys.TOOL_CTX_AUTH_CONTEXT);
+        AuthContext dialog = declared instanceof AuthContext a ? a : null;
+        String kind = McpPrincipalConsistency.mismatch(dialog, props.getDeviceTool());
+        if (kind == null) {
+            return null;
+        }
+        // §6.2 诊断走既有事件通道（不碰 D45 冻结的审计 schema，不落明文，H88）。
+        McpClientDiagnostics.emit("router", "route=DENIED reason=principal-mismatch kind=" + kind
+                + " bound=" + McpPrincipalConsistency.subjectDigest(props.getDeviceTool().getBindUserId())
+                + " dialog=" + McpPrincipalConsistency.subjectDigest(dialog.userId()));
+        String denyCode = String.valueOf(access.getDenyCode());
+        return new ToolExecutionService.ToolInvocationResult(ToolOutcome.DENIED, denyCode,
+                McpDialogToolBridge.failPayload(denyCode, "绑定身份与对话身份不一致（fail-closed，禁跨身份委派）"),
+                1, List.of());
     }
 
     /** 桥已建立与否的只读探测（E2E 取证面：P2 存活 + 工具清单集合尺）。 */

@@ -131,3 +131,15 @@ D58/D58_MCP_RPTB/src/main/resources/application.yml -text
 D58/D58_MCP_RPTB/src/main/resources/logback-spring.xml -text
 D58/D58_MCP_RPTB/src/main/resources/tools/** -text
 D59/D59_MCP_CI/src/test/resources/d59-table-fixtures/** -text
+# ── 本代追加（A-96 用户授权，2026-12-13）：D60 点名 -text，消除 autocrlf=true 下 smudge 改写风险 ──
+# 现测口径（非沿用）：追加前 D60 的 pom.xml／application.yml／logback-spring.xml／7 个 pdf 夹具
+# 经 git check-attr 实测均为 text: unspecified、eol: unspecified → fresh checkout 会被改写行尾；
+# 其中 d60-table-fixtures 含 7 个 pdf 二进制，一旦被当文本处理即损坏（表格解析尺失效）。
+# 惯例对齐：pom/yml/logback/tools 四条同 D57、D58 段；夹具一条同 D59 的 d59-table-fixtures 那条。
+# 刻意不含 java（已由上文 *.java text eol=lf 覆盖，实测 set/lf）、不含 docs（已由 docs/** -text -eol 覆盖）。
+D60/pom.xml -text
+D60/D60_MCP_IAATB/pom.xml -text
+D60/D60_MCP_IAATB/src/main/resources/application.yml -text
+D60/D60_MCP_IAATB/src/main/resources/logback-spring.xml -text
+D60/D60_MCP_IAATB/src/main/resources/tools/** -text
+D60/D60_MCP_IAATB/src/test/resources/d60-table-fixtures/** -text

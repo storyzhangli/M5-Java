@@ -1,6 +1,7 @@
 package com.zl.d60.mcp;
 
 import com.zl.d60.mcp.OneLineRuntimeStatusTool;
+import java.util.Set;
 
 /**
  * 本地 MCP 最小链路的冻结契约常量集中地（需求①/§4 契约冻结）。
@@ -146,6 +147,22 @@ public final class McpLocalSpec {
      */
     public static final int RESOURCE_COUNT_DEFAULT = 0;
     public static final int PROMPT_COUNT_DEFAULT = 0;
+
+    /**
+     * MCP 面注册工具白名单册（清单尺与终态尺共用同一集合，禁两份读点，§6.3/承 C13）。
+     * 值域 == 运行时 {@code tools/list} 实测清单（默认态恰 1 支、开启态恰此 2 支）。
+     */
+    public static final Set<String> MCP_TOOL_ALLOWLIST = Set.of(TOOL_NAME, DIALOG_BRIDGE_TOOL_NAME);
+
+    /**
+     * invokers 表内六支中、MCP 面禁入的五支（对照尺用；{@code get_device_status} 已在 {@link #MCP_TOOL_ALLOWLIST}
+     * 暴露面内故不重复列出，写类 {@code create_ticket_draft} 属禁入集）。互证等式取自实测口径：
+     * 本集 ∪ {@code ToolNames.GET_DEVICE_STATUS} == {@code ToolNames} 六值（守卫 G-16，断言在测试侧）；
+     * 此处禁 import tool 包以免常量类反向依赖业务包。
+     */
+    public static final Set<String> MCP_TOOL_FORBIDDEN_ON_MCP = Set.of(
+            "search_fault_manual", "query_maintenance_ticket", "query_spare_part",
+            "query_spare_stock", "create_ticket_draft");
 
     private McpLocalSpec() {
         throw new AssertionError("常量类禁实例化");
