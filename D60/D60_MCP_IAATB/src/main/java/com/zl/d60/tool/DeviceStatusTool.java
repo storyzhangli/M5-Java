@@ -80,11 +80,15 @@ public class DeviceStatusTool {
 
         // ② 权限裁决（R-G4 第四消费点=PermissionScope 代数，零新写分支；不在域=DENIED 4030）
         if (enabled && auth != null && scope != null) {
-            String serial = args.deviceSerial();
-            boolean visible = scope.admin()
-                    || scope.deviceScopes().contains(scope.wildcardSentinel())
-                    || (serial != null && scope.deviceScopes().contains(serial));
-            if (!visible) {
+            // R2 P0-2 闸①：主体同源性——防「A 身份 ＋ B 权限域」错主装配（stdio 直调可乘之面）。
+            // 正常装配（McpPrincipalBinding.of 同一 auth 派生）下恒真，不构成收紧。
+            if (!scope.derivedFrom(auth)) {
+                return failure(ToolOutcome.DENIED, String.valueOf(accessProperties.getDenyCode()),
+                        "授权域与身份主体不同源（fail-closed）", false);
+            }
+            // R2 P0-2 闸②：可见域判定委托 PermissionScope 代数本体（四消费点共用规则源，
+            // 禁本件自抄三段式）。部门维在设备投影无判定对象，见 PermissionScope#deviceVisible。
+            if (!scope.deviceVisible(args.deviceSerial())) {
                 return failure(ToolOutcome.DENIED, String.valueOf(accessProperties.getDenyCode()),
                         "设备不在调用方可见域", false);
             }

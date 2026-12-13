@@ -36,3 +36,21 @@
 - 握手耗时三轮实测 **4296／3933／3812 ms**（`d60-spawn-timing.txt`）→ 支撑 D253 的结构性冲突定性。
 - `PermissionScope#matches`：同租户同部门 `true`；同租户异部门 **`false`**；异租户 `false`；null 部门 `false`；空租户 `false`；ADMIN 通配跨部门 `true` → 与设备路径「不因 dept 拒绝」构成 **C12／KP125 双路差异铁证**（同一身份 `d60e2eDeptB` 查 DEV-A1：scope 侧 `matches=false`、设备侧 `SUCCESS`）。
 - server 侧 `handle(Map)`：`EMPTY` 与 `hit` 同为 `isError=false`，**区分只能取载荷键级**（`matched`/`resultCount`）→ 故 f5 用键级尺而非 isError 位。
+
+---
+
+## R2 补修订正（2026-12-13 追加）
+
+| 号 | R01 记载 | R2 实测改判 |
+|---|---|---|
+| **T-01** | closed schema 与剥离两层，先手是 schema | 维持 D247 修正（终态 `SUCCESS`＋`ignoredIdentityKeys`）；**补记 D256**：拒绝类载荷的 `error` 字面恒为 `BACKEND_FAIL`，跨层取证禁以 error 名反推终态 |
+| **T-02** | 唯一实质缺口 D239，R2 前残余为「stdio 直调无闸」 | **缺口面收窄两级**：① 桥路径缺身份／缺绑定配置从「跳过」改判为 fail-closed（原「无对比源禁自造拒绝」纪律仅保留于 `enabled=false` 运行模式）；② stdio 侧新增 `isSelfConsistent`＋入口闸，错主绑定进治理面即拒。执行体 `McpTrustBoundaryFailClosedTest` f1–f11，**PASS 13/13** |
+| **T-03** | 缺省态设计内，风险为「误当生产态部署」 | 该风险现可机检：运行模式必落 `route=PASS mode=RUNTIME`，生产态缺身份必落 `route=DENIED reason=trust-boundary kind=missing-identity`。**两态在证据层已不可混淆**（f7 双臂互证） |
+| **T-04** | bind 三键零值域校验（D244） | 现状未变，但语义升级：`enabled=true` 时 bind 空白不再「跳过」而是**拒绝**，故「声明启用生产授权却不给绑定主体」这一最危险组合已被拦。空白值本身仍不加严（长度/字符集），D244 维持 |
+| **T-06** | 无残余 | 新增防线不改变注册面：MCP 仍恰 2 支，`invokers` 仍 6 处 put |
+| **T-07** | 白名单靠单点用例 | 维持；另记：拒绝载荷与诊断行均经明文反向断言（f5b 断诊断零绑定原文、f5 断载荷零绑定原文） |
+| **T-10** | 证据件若贴 `user_id` 全值仍属明文 | 维持 |
+
+**并发信任边界（补修第 8 项）**：f8 以单实例 Router 并发 41 轮（放行方 21／侵入方 20），断言放行方结论稳定为 `SUCCESS`、侵入方稳定为 `DENIED`，并以 `ArgumentCaptor` 校验桥上出现过的 `deviceSerial` **全部等于放行方值**——即「两用户并发无身份串线」在参数面而非仅终态面成立。**PASS**。
+
+**本轮 FAIL 汇总（不并入上文 PASS 计数）**：`McpClientTimeoutTest` 五臂在 `clean test` 下 3 次尝试全红（D255），`McpBridgeFailClosedTest#noLocalLoopbackSideEffect` 首轮红、次轮绿（同根因边缘命中）。二者与本代改动无因果，由 D59 零改动对照确立。

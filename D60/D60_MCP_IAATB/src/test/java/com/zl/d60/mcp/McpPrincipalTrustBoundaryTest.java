@@ -262,7 +262,11 @@ class McpPrincipalTrustBoundaryTest {
 
         // 差异结论入矩阵：本代设备面真实防线是「租户 + serial∈deviceScopes」，非 dept。
         String tool = sourceOf("tool/DeviceStatusTool.java");
-        assertTrue(tool.contains("deviceScopes"), "设备归属判定未取 deviceScopes");
+        // R2 P0-2 后本尺升级为「规则源单点」守卫：设备链须委托 PermissionScope 代数本体，
+        // 且不得再自抄授权集合三段式（deviceScopes 字面回归即规则源再次分家的信号）。
+        assertTrue(tool.contains("deviceVisible"), "设备可见域判定未委托 PermissionScope 代数本体");
+        assertTrue(tool.contains("derivedFrom"), "设备链未引入主体同源性闸（R2 P0-2）");
+        assertFalse(tool.contains("deviceScopes"), "设备链重新自抄授权集合三段式，规则源再次分家");
         assertFalse(tool.contains("getDeptId") || tool.contains("deptId"),
                 "设备工具执行链已引入 dept 判定，d3 口径与权限矩阵须同步修订");
     }

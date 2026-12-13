@@ -1,6 +1,6 @@
 {
   "source" : "com.zl.d60.mcp.McpClientRoundTripTest#negotiationEvidenceDump jdk=21.0.7 cwd=E:\\AI\\project\\AI-Learning-one\\M5-Java\\D60\\D60_MCP_IAATB (client-side runtime capture; raw wire-frame bytes not retrievable via SDK public API, frame_sha256 computed on Jackson canonical serialization of the deserialized InitializeResult — declared in contract file)",
-  "capturedAt" : "2026-12-13T09:28:47.079027500Z",
+  "capturedAt" : "2026-12-13T13:17:42.511258600Z",
   "frame_sha256" : "102840c7cf365c258a8f559c75ff86187631104a5a2df78ee164085f6deca142",
   "protocolVersion" : "2024-11-05",
   "capabilities" : {

@@ -103,30 +103,50 @@ public class McpToolTurnRouter {
     }
 
     /**
-     * §6.1 一致性闸。返回非 {@code null} 即"须拒绝且不得进桥"；回 {@code null} 表示放行或跳过。
+     * §6.1 ＋ D60-R2 P0-1 信任边界闸。返回非 {@code null} 即"须拒绝且<b>不得进桥</b>"；回 {@code null} 才放行。
      *
-     * <p>三处跳过分支逐条对应 §6.1 条件表前3行（{@code access} 关/缺席、无对话身份源、
-     * bind 空白）——跳过时行为与引入本闸前<b>逐字恒等</b>，这是 DoD-9 的恒等证明义务所在。</p>
+     * <p><b>两种模式的划分是本轮补修的核心</b>（对应补修验收第 7 条）：</p>
+     * <ul>
+     *   <li><b>运行模式</b>——{@code AccessProperties}／{@code McpLocalProperties} bean 缺席，
+     *       或 {@code app.access.enabled=false}：授权体系整体未启用，与 HTTP 侧同源不判
+     *       （H2 缺省恒等、DoD-1 禁 MCP 侧自加严），放行但落一条 {@code mode=RUNTIME} 诊断痕，
+     *       使「未启用」与「已判定放行」在日志层可区分；</li>
+     *   <li><b>生产安全模式</b>——{@code enabled=true}：此后缺可信身份、缺必要绑定配置、
+     *       或绑定与对话非同一主体，一律 fail-closed 拒绝且不进桥。R2 之前这三类是「跳过」，
+     *       已按 D60-R2 裁决<b>反转</b>为拒绝（登记为对 §6.1 条件表第 2/3 行的改判）。</li>
+     * </ul>
+     *
+     * <p>取码仍走 {@code access.getDenyCode()}（C16 禁新码）；比对规则单源在
+     * {@link McpPrincipalConsistency#refusalKind}，本件不复制判定逻辑。</p>
      */
     private ToolExecutionService.ToolInvocationResult consistencyRefusal(Map<String, Object> ctx) {
         AccessProperties access = accessProvider == null ? null : accessProvider.getIfAvailable();
         McpLocalProperties props = propsProvider == null ? null : propsProvider.getIfAvailable();
-        if (access == null || !access.isEnabled() || props == null) {
+        if (access == null || props == null) {
+            // 运行模式：授权模块未装配，无判定主体，禁自造拒绝。
+            McpClientDiagnostics.emit("router", "route=PASS mode=RUNTIME reason=access-unprovisioned");
+            return null;
+        }
+        if (!access.isEnabled()) {
+            // 运行模式：显式关态，与 HTTP 侧 AuthContextFilter 不装配同口径。
+            McpClientDiagnostics.emit("router", "route=PASS mode=RUNTIME reason=access-disabled");
             return null;
         }
         Object declared = ctx == null ? null : ctx.get(ToolContextKeys.TOOL_CTX_AUTH_CONTEXT);
         AuthContext dialog = declared instanceof AuthContext a ? a : null;
-        String kind = McpPrincipalConsistency.mismatch(dialog, props.getDeviceTool());
+        String kind = McpPrincipalConsistency.refusalKind(dialog, props.getDeviceTool());
         if (kind == null) {
             return null;
         }
         // §6.2 诊断走既有事件通道（不碰 D45 冻结的审计 schema，不落明文，H88）。
-        McpClientDiagnostics.emit("router", "route=DENIED reason=principal-mismatch kind=" + kind
+        // 缺身份形态下 dialog 合法为 null，摘要必须经 dialogDigest（直取 userId 会 NPE）。
+        McpClientDiagnostics.emit("router", "route=DENIED reason=trust-boundary kind=" + kind
                 + " bound=" + McpPrincipalConsistency.subjectDigest(props.getDeviceTool().getBindUserId())
-                + " dialog=" + McpPrincipalConsistency.subjectDigest(dialog.userId()));
+                + " dialog=" + McpPrincipalConsistency.dialogDigest(dialog));
         String denyCode = String.valueOf(access.getDenyCode());
         return new ToolExecutionService.ToolInvocationResult(ToolOutcome.DENIED, denyCode,
-                McpDialogToolBridge.failPayload(denyCode, "绑定身份与对话身份不一致（fail-closed，禁跨身份委派）"),
+                McpDialogToolBridge.failPayload(denyCode,
+                        "生产安全模式下可信身份或绑定配置不成立（fail-closed，禁跨身份委派）"),
                 1, List.of());
     }
 

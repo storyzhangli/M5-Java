@@ -85,3 +85,39 @@
 | D254 | G-13「证据树零 64 位十六进制串」 | 与 §10 要求的 `frame_sha256` 取证字段自相矛盾 | 尺限定为**凭据语境**（`token_sha256` 值／`Bearer ` 明文），实测均 0 |
 | 口径差 | `McpServerProductionAssembly` 191 行／`McpLocalSpec` 154 行／新类 2 前置件 131 行 | 实测 190／153／130 | 各差 1 行，登记不改判据 |
 | 增强差 | 新类 1 ＝ 8 @Test／14 执行 | 实交付 **10 方法／16 执行** | 需求驱动增强，双口径并列登记 |
+
+---
+
+## 6. R2 补修订正（2026-12-13 追加，本节与 §3 冲突处以本节为准）
+
+**触发**：用户下达 D60-R2 补修四项——P0-1 缺可信身份或必要配置 fail-closed（不进 Bridge）、P0-2 统一部门授权判定、P1-1 stdio 直调身份隔离、P1-2 真实测试证据。
+
+**§3 的五条件表已被替换为下表**（原「跳过」语义中，条件 2／3 按 R2 裁决**反转**为拒绝；条件 1 保留为运行模式）：
+
+| # | 条件（`route()` 进桥前） | R01 行为 | **R2 行为** | 执行体 |
+|---|---|---|---|---|
+| 1a | `AccessProperties`／`McpLocalProperties` bean 缺席 | 跳过 | **跳过＋`mode=RUNTIME reason=access-unprovisioned` 痕** | `…FailClosedTest` f6 尾臂／f7 |
+| 1b | `access.enabled=false` | 跳过 | **跳过＋`mode=RUNTIME reason=access-disabled` 痕** | f7 双态对照 |
+| 2 | ctx 无 `TOOL_CTX_AUTH_CONTEXT`，或键在型不符 | 跳过 | **DENIED，不进桥**（`kind=missing-identity`） | f5 四臂／c5 双臂 |
+| 3 | `bind-user-id` 或 `bind-tenant-id` 空白 | 跳过 | **DENIED，不进桥**（`kind=missing-binding-config`） | f6 四臂／c6 |
+| 4 | user＋tenant 全等 | 放行 | 放行（不变） | f1／c3 |
+| 5 | 任一不等 | DENIED | DENIED（不变，`kind=user|tenant`） | f2／f3／c1／c2 |
+
+**模式划分的可验证含义**：`enabled=false` 与「已判定放行」在日志层必须可区分——前者落 `route=PASS mode=RUNTIME`，后者无该行。这是补修验收第 7 条的落地形态。
+
+**§4「闸的覆盖边界」已部分闭合（P1-1）**：新增 `McpPrincipalBinding#isSelfConsistent()` ＋ `DeviceStatusMcpTool#handle` 入口闸——错主绑定（A 身份＋B 权限域）在**进治理面之前**即拒，`executionService` 零调用。原 §4 所述「不经 Router 的 stdio 直调」残余窗口，其**错主形态已封堵**；仍存的是「单进程复用同一正确绑定服务多个对话」——该形态身份本身正确（就是绑定者），不属越权，转为部署纪律。
+
+**P0-2 落地形态（代数单源＋租户同主闸，用户选定）**：
+
+- `PermissionScope#deviceVisible(serial)`：设备可见域判定的新唯一入口，三条规则与改造前 `DeviceStatusTool` 自抄式**逐条等价**（admin bypass → `deviceScopes.contains(哨兵)` → serial 命中集合）。**只归位规则源，不改判定结果。**
+- `PermissionScope#derivedFrom(auth)`：主体同源性闸。正常装配（`McpPrincipalBinding.of` 由同一 auth 派生 scope）下恒真，不构成收紧。
+- **部门维结论更正**：R01 曾在 javadoc 中把两种哨兵语义称作「混成一处」，实测证伪——`matches()` 用「资源标签含哨兵」（chunk.deviceId 可为 `*`），设备路用「授权集合含哨兵」（用户被授权全部设备），二者是不同合法维度，**不可互换**。设备路若接受 `deviceSerial=="*"` 即让模型用入参自证通配权限，故 `deviceVisible` 刻意不含该式，已固化为反向守卫（f11）。
+- `DeviceStatusTool` 内 `deviceScopes` 字面归零；d4 源级尺由「设备链无 dept」升级为「设备链须委托代数本体＋不得再自抄三段式」。
+
+**新增登记**：
+
+| 号 | 内容 |
+|---|---|
+| **D255** | Timeout 件在本机器状态下由偶发转**稳定失败**：`rerunFailingTestsCount=2` 下五臂 3 次尝试全红（15 次计数）。D59 零改动对照同五臂全红、且 D59 本代开工前为 7/0 绿 → 归因环境状态而非代码。成立域仍为 `冷启动 initialize(≈4.1–5.0s) < request 4000ms` 不成立 |
+| **D256** | `McpDialogToolBridge#failPayload` 把 `error` 字段定形为 `"BACKEND_FAIL"`，与调用方传入的 DENIED 语义不一致（`code` 位正确为 4030）。故拒绝身份**只能由 outcome＋code 判定，禁从 payload 的 error 名反推终态**（该反推逻辑确实存在于同类 L192-200，属潜在误判面） |
+| **D257** | `PermissionScope` record 字段集不含 `userId`（权限域按租户/部门/设备集定义）→ `derivedFrom` 防不了「同租户同部门同设备集下换用户」；该维由 `requireOwnedSession`（auth.userId 贯穿）与 C11 闸（f2）分别覆盖。**不得把 derivedFrom 当全维身份校验使用** |

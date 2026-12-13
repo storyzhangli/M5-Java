@@ -90,3 +90,30 @@ public static String subjectDigest(String userId)   // "u-" + sha256Hex(userId)[
 | `callerTenant` 摘要化 | f2 反向守卫（当前为「全值在册」） | 属输出契约变更，须授权 |
 
 **本代显式未做**（防越线，承 §6.6）：未引 MCP starter（yml `spring.ai.mcp` 实测 0 行）；未改 pom × 2；未改 `access` 包 14 件与 `PermissionScope` 代数；未给 bind 三键加值域校验；未建表／清库／INSERT `one_auth_principal`；未回改 D57/D58/D59 交付件；未 commit/push。
+
+---
+
+## R2 补修订正（2026-12-13 追加，§4 五条件以本节替换）
+
+### 4bis. 闸契约（R2 形态）
+
+`McpPrincipalConsistency` 新增 `refusalKind(dialog, bound)` 为**生产态唯一拒绝尺**，值域封闭为四值：`missing-identity`／`missing-binding-config`／`user`／`tenant`；`null` 才放行。判定短路顺序：**身份 → 配置 → user → tenant**。原 `mismatch` 保留为「仅错配维」的历史视图，**新代码一律取 `refusalKind`**（两尺并存期间禁在调用点混用，否则缺身份形态被静默放行）。
+
+配套：`dialogDigest(dialog)` 取代调用方直取 `dialog.userId()`——生产态缺身份是**合法入参**而非异常，直取必 NPE（f5 四臂即覆盖该形态）。
+
+### 4ter. 身份来源封闭的增补
+
+§1 的三通道表新增一条硬约束：**任何以 `PermissionScope`＋`AuthContext` 为输入的消费点，必须先过 `derivedFrom`**。理由见 D257——`PermissionScope` 不携 `userId`，故同源性只覆盖 tenant／dept／deviceScopes／admin 四维；把它当全维身份校验使用会留下「同权限域换用户」的假安全感。
+
+### 4qua. 拒绝载荷的形态约束（D256 的后果）
+
+`McpDialogToolBridge#failPayload(code, message)` 产出的 `error` 字段恒为 `"BACKEND_FAIL"`（既有件定形，本代不改——改动会波及 D59 迁入断言面）。因此：
+
+1. 判定「是否拒绝」只能取 `ToolInvocationResult#outcome()` ＋ `errorCode()`；
+2. 任何从 payload 反推 `ToolOutcome` 的代码（同类 L192-200 的 `valueOf(errorName)` 路径）在遇到 DENIED 载荷时会得 `BACKEND_FAIL`，属**已知误判面**，下代若扩展该反推须先修 `failPayload`；
+3. 本代新增的 stdio 拒绝回包 `CROSS_BINDING_PAYLOAD` **刻意不带 code 字段**（另造 4 位码即违 C16），以 `error=DENIED` 与 §4.4 拒绝档同形。
+
+### 4 quin. §8「本代显式未做」中已被 R2 撤销的两条
+
+- ~~「不改 access 包 14 件」~~ → R2 依用户指令改 `PermissionScope`（＋2 方法，未动 record 字段集与 `matches` 语义）；
+- ~~「不给 bind 三键加值域校验」~~ → 仍未加值域校验（D244 维持），但新增「启用态空白即拒」，二者不同，勿混。

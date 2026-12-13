@@ -27,7 +27,9 @@ import com.zl.d60.access.AuthContext;
  *       同一判定出现两处读点，就是两套结论可以分家的开始）。</li>
  * </ol>
  *
- * <p>恒等证明义务（DoD-9）：三处「跳过」分支各有反证用例——见测试侧
+ * <p>义务分布（D60-R2 改判后）：{@code c4} 守运行模式恒等（bean 缺席／{@code enabled=false}
+ * 仍跳过，Router 族 10 例零回归同因）；{@code c5/c6} 与 {@code f5/f6} 守生产态拒绝
+ * （缺可信身份／缺必要绑定配置 → DENIED 且不进桥）——见测试侧
  * {@code McpPrincipalConsistencyGateTest} 的 c4/c5/c6。</p>
  *
  * <p>代际归属：M5-Java / D60「MCP 身份、权限和信任边界」。判据来源：任务书 §6.1（C11 五条件表）、
@@ -40,6 +42,20 @@ public final class McpPrincipalConsistency {
 
     /** 错配维：租户位不等。用户位全等时才轮到本判定（短路顺序与 §6.1 表逐条对应）。 */
     public static final String KIND_TENANT = "tenant";
+
+    /**
+     * 拒绝维（D60-R2 P0-1）：生产安全模式（{@code app.access.enabled=true}）下<b>缺可信对话身份</b>——
+     * 受控键不存在、键在而类型不符、或身份主键（userId／tenantId）为空白。
+     * 与本类原「无源自跳」纪律分道：缺身份不再视为「无从比较」，而是「无从授权」。
+     */
+    public static final String KIND_MISSING_IDENTITY = "missing-identity";
+
+    /**
+     * 拒绝维（D60-R2 P0-1）：生产安全模式下<b>缺必要绑定配置</b>——绑定段对象缺席，
+     * 或 {@code bind-user-id}／{@code bind-tenant-id} 为空白。启用生产授权却未声明绑定主体，
+     * 等同于把工具交给一个未指名的租户，必须 fail-closed。
+     */
+    public static final String KIND_MISSING_BINDING = "missing-binding-config";
 
     /** 摘要形态前缀，与审计行 {@code callerUser} 同族（u- + SHA-256 十六进制前 12 位）。 */
     public static final String DIGEST_PREFIX = "u-";
@@ -91,6 +107,51 @@ public final class McpPrincipalConsistency {
         return null;
     }
 
+    /**
+     * 生产安全模式下的拒绝维判定（D60-R2 P0-1 主尺，fail-closed 语义）。
+     *
+     * <p>调用前置条件：{@code app.access.enabled=true} 且 {@code AccessProperties}／
+     * {@code McpLocalProperties} 两个 bean 均在位——<b>该前置由调用方负责</b>（授权体系整体
+     * 未启用/未装配属运行模式，与 HTTP 侧同源不判，见 §6.1 与 R2 补修说明）。本方法只在
+     * 「已声明启用生产授权」的域内回答：这一轮有没有可信身份、有没有必要的绑定配置、
+     * 两者是否同一主体。</p>
+     *
+     * <p>判定顺序（短路）：身份 → 配置 → 用户位 → 租户位。任一命中即回对应维，
+     * <b>只回族别不回原文</b>（H88）。</p>
+     *
+     * @param dialog 对话侧服务端受控身份；{@code null} 表示无受控身份源
+     * @param bound  装配期声明的绑定段；{@code null} 表示无绑定配置
+     * @return {@link #KIND_MISSING_IDENTITY}／{@link #KIND_MISSING_BINDING}／
+     *         {@link #KIND_USER}／{@link #KIND_TENANT}；三者齐备且同一主体时回 {@code null}
+     */
+    public static String refusalKind(AuthContext dialog, McpLocalProperties.DeviceTool bound) {
+        if (dialog == null || isBlank(dialog.userId()) || isBlank(dialog.tenantId())) {
+            return KIND_MISSING_IDENTITY;
+        }
+        if (bound == null || isBlank(bound.getBindUserId()) || isBlank(bound.getBindTenantId())) {
+            return KIND_MISSING_BINDING;
+        }
+        if (!bound.getBindUserId().equals(dialog.userId())) {
+            return KIND_USER;
+        }
+        if (!bound.getBindTenantId().equals(dialog.tenantId())) {
+            return KIND_TENANT;
+        }
+        return null;
+    }
+
+    /**
+     * 对话侧身份摘要（诊断面专用，R2 增）——{@code dialog} 缺席时回 {@link #DIGEST_NULL}，
+     * <b>不得</b>让调用方直接 {@code dialog.userId()}（生产态缺身份是合法入参，非异常）。
+     */
+    public static String dialogDigest(AuthContext dialog) {
+        return dialog == null ? DIGEST_NULL : subjectDigest(dialog.userId());
+    }
+
+    /** 空白判定与 {@code PermissionScope#isBlank} 同语义（null 或全空格），本件自持以免跨包反向依赖。 */
+    private static boolean isBlank(String value) {
+        return value == null || value.isBlank();
+    }
     /**
      * 身份摘要（诊断面专用）：{@code u-} + SHA-256(userId) 前 12 位十六进制；无身份回 {@code u-null}。
      *

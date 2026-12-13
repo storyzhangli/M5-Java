@@ -136,7 +136,7 @@ class McpPrincipalConsistencyGateTest {
         // §6.2：诊断走既有事件通道，双身份只落摘要。
         assertTrue(diag.contains(McpClientDiagnostics.LINE_PREFIX), "诊断行须带既有前缀");
         assertTrue(diag.contains("stage=router"), "诊断行 stage 位在册: " + diag);
-        assertTrue(diag.contains("reason=principal-mismatch"), "诊断须给错配因: " + diag);
+        assertTrue(diag.contains("reason=trust-boundary"), "诊断须给信任边界因: " + diag);
         assertTrue(diag.contains("kind=" + McpPrincipalConsistency.KIND_USER),
                 "错配维须回 user: " + diag);
         assertTrue(diag.contains("bound=") && diag.contains("dialog="), "双身份摘要并列: " + diag);
@@ -205,7 +205,7 @@ class McpPrincipalConsistencyGateTest {
     }
 
     @Test
-    @DisplayName("c5 ctx 无身份键／键型不符 → 跳过（无对比源禁自造拒绝，DoD-1）")
+    @DisplayName("c5 生产态 ctx 无身份键／键型不符 → DENIED 且不进桥（D60-R2 P0-1 语义反转）")
     void gateSkippedWithoutDialogSource() {
         AccessProperties access = accessEnabled(true);
         McpLocalProperties props = propsWithBind(BIND_USER, BIND_TENANT);
@@ -215,8 +215,8 @@ class McpPrincipalConsistencyGateTest {
         ToolExecutionService.ToolInvocationResult emptyCtx = router(access, props, emptyCtxBridge)
                 .route(McpDialogToolBridge.BRIDGE_TOOL_NAME, ARGS_JSON, Map.of(),
                         "d60-gate-trace", 0, 0);
-        assertEquals(ToolOutcome.SUCCESS, emptyCtx.outcome(), "ctx 无身份键即跳过");
-        Mockito.verify(emptyCtxBridge, Mockito.times(1)).callDeviceStatus(Mockito.anyMap());
+        assertEquals(ToolOutcome.DENIED, emptyCtx.outcome(), "生产态缺可信身份必须 fail-closed（R2 P0-1）");
+        Mockito.verify(emptyCtxBridge, Mockito.never()).callDeviceStatus(Mockito.anyMap());
 
         // 键在但型不符：读取即判型（C7-2），非 AuthContext 视同无源，不得误拒也不得误比对。
         McpDialogToolBridge wrongTypeBridge = bridging(new McpDialogToolBridge.BridgeResult(
@@ -226,12 +226,12 @@ class McpPrincipalConsistencyGateTest {
                         McpDialogToolBridge.BRIDGE_TOOL_NAME, ARGS_JSON,
                         Map.of(ToolContextKeys.TOOL_CTX_AUTH_CONTEXT, "not-an-auth-context"),
                         "d60-gate-trace", 0, 0);
-        assertEquals(ToolOutcome.SUCCESS, wrongType.outcome(), "键型不符按无源处理");
-        Mockito.verify(wrongTypeBridge, Mockito.times(1)).callDeviceStatus(Mockito.anyMap());
+        assertEquals(ToolOutcome.DENIED, wrongType.outcome(), "键在型不符等同无身份源，生产态须拒");
+        Mockito.verify(wrongTypeBridge, Mockito.never()).callDeviceStatus(Mockito.anyMap());
     }
 
     @Test
-    @DisplayName("c6 bind 空白（null/空串/全空格）→ 跳过 + subjectDigest 形态 u-12hex 且零明文")
+    @DisplayName("c6 生产态 bind 空白（空串/全空格）→ DENIED 不进桥；subjectDigest 形态 u-12hex 且零明文")
     void blankBindSkipsAndDigestShapeIsNonPlain() {
         AccessProperties access = accessEnabled(true);
 
@@ -244,9 +244,9 @@ class McpPrincipalConsistencyGateTest {
                             Map.of(ToolContextKeys.TOOL_CTX_AUTH_CONTEXT,
                                     dialog(DIALOG_USER, DIALOG_TENANT)),
                             "d60-gate-trace", 0, 0);
-            assertEquals(ToolOutcome.SUCCESS, got.outcome(),
-                    "未声明绑定即无错配可言，须跳过（空白值=[" + blank + "]）");
-            Mockito.verify(bridge, Mockito.times(1)).callDeviceStatus(Mockito.anyMap());
+            assertEquals(ToolOutcome.DENIED, got.outcome(),
+                    "生产态缺必要绑定配置须 fail-closed（空白值=[" + blank + "]）");
+            Mockito.verify(bridge, Mockito.never()).callDeviceStatus(Mockito.anyMap());
         }
 
         // 摘要形态尺（bind 空白态 Router 不产诊断行，故此处直测形态判据，见件头注记）。

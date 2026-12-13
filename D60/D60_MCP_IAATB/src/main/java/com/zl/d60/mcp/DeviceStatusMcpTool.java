@@ -55,6 +55,13 @@ public final class DeviceStatusMcpTool {
     static final String DELEGATION_FAILURE_PAYLOAD =
             "{\"error\":\"BACKEND_FAIL\",\"code\":\"5000\",\"message\":\"设备信息投影暂不可用\"}";
 
+    /**
+     * 绑定段错主（R2 P1-1）的稳定回包。<b>刻意不带 code 字段</b>——本形态不属治理层错误码族，
+     * 另造 4 位码即违 C16；{@code error=DENIED} 与 §4.4 映射表的拒绝档同形，{@code isError=true}。
+     */
+    static final String CROSS_BINDING_PAYLOAD =
+            "{\"error\":\"DENIED\",\"message\":\"绑定身份与权限域不同源（fail-closed）\"}";
+
     /** schema 单一来源：引用既有常量，禁在本类重复书写资源路径字符串（DoD-3 的源头钉子）。 */
     static final String SCHEMA_RESOURCE = ToolDefinitionFactory.T1_SCHEMA_RESOURCE;
 
@@ -118,6 +125,15 @@ public final class DeviceStatusMcpTool {
             return new McpSchema.CallToolResult(SERIALIZATION_FAILURE_PAYLOAD, Boolean.TRUE);
         }
         try {
+            // R2 P1-1 stdio 信任边界：错主绑定在<b>进治理面之前</b>即拒——本行置于 traceId/execute
+            // 之上，是「拒绝时业务查询未执行」可直接断言的前提（测试侧 verify(executionService, never())）。
+            // 无绑定演示形态（binding==null）仍走既有 fail-closed，本处不自造分支。
+            if (binding != null && !binding.isSelfConsistent()) {
+                System.err.println("[d60-mcp] stdio route=DENIED reason=principal-cross-binding bound="
+                        + McpPrincipalConsistency.subjectDigest(
+                                binding.auth() == null ? null : binding.auth().userId()));
+                return new McpSchema.CallToolResult(CROSS_BINDING_PAYLOAD, Boolean.TRUE);
+            }
             String traceId = resolveTraceId(rawInputJson);
             Map<String, Object> ctx = ToolExecutionService.controlledContext(
                     binding == null ? null : binding.auth(),

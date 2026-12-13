@@ -52,4 +52,24 @@ public record McpPrincipalBinding(AuthContext auth,
                 : PermissionScope.of(auth, accessProperties.getWildcardSentinel());
         return new McpPrincipalBinding(auth, scope, traceId, deadlineMs, sessionId, currentMessage);
     }
+
+    /**
+     * 装配自洽性判定（D60-R2 P1-1 的 stdio 侧尺）：{@code auth} 与 {@code scope} 是否同一主体。
+     *
+     * <p>经 {@link #of} 装配的实例恒自洽（scope 由同一 auth 派生），故本判定<b>不改变正常路径</b>；
+     * 它拦的是绕过 {@code #of} 直接构造 record 的两类错配形态——有身份无权限域（{@code auth!=null
+     * & & scope==null}），以及「A 的身份 ＋ B 的权限域」。后者一旦放行，工具就会以 B 的可见集
+     * 回答 A 的请求，属静默越权（D239 同族，但发生在通道①）。</p>
+     *
+     * <p>{@code auth==null}（无绑定演示形态）回 {@code true} 而非拒绝：该形态交由既有执行体
+     * fail-closed（{@code DeviceStatusTool:74-77}）产出 DENIED，本容器不重复判定、不在此造分支。</p>
+     *
+     * <p>比对规则<b>不落在本件</b>——委托 {@code PermissionScope#derivedFrom}，保持谓词代数单源。</p>
+     */
+    public boolean isSelfConsistent() {
+        if (auth == null) {
+            return true;
+        }
+        return scope != null && scope.derivedFrom(auth);
+    }
 }
