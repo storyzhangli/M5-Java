@@ -6,6 +6,7 @@ import com.zl.d61.mcp.McpLocalSpec;
 import com.zl.d61.mcp.McpStdioChannelGuard;
 
 import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.LockSupport;
 
 /**
@@ -33,6 +34,13 @@ import java.util.concurrent.locks.LockSupport;
  * 故显式挂住 main 线程（无裸线程创建、无监听），进程退出交由 Client 侧销毁：
  * {@code StdioClientTransport} 关闭时销毁子进程，实测见 T-E。</p>
  *
+ * <p><b>D61 关停钩子（A-102）</b>：装配成功后注册<b>一个</b> JVM shutdown hook，与 main 线程
+ * 中断路径共用 {@link #shutdownOnce} 幂等实现（顺序恒为「先协议面 {@code server.shutdown()}，
+ * 再容器 {@code assembly.close()}」）。钩子只在成功装配之后注册，故 exit 2/3/4/5 四档语义零变化。
+ * 实测边界（本机 Windows）：{@code Process.destroy()} 属 TerminateProcess 型终止，<b>不触发</b>
+ * 关停钩子（{@code docs\temp_docs\D61\d61-kill-semantics-transcript.txt}）——故本代钩子的可断言面是
+ * "注册一次＋幂等＋关闭顺序"，真进程触发臂按 NOT RUN 登记，不冒充已验。</p>
+ *
  * <p><b>信道纪律（KP88）</b>：本类及本包零 {@code System.out}。stdout 从第一帧起就是
  * JSON-RPC 协议信道，任何打印都会让 Client 侧解析失败——这是 Stdio 路线最贵的一个坑。</p>
  *
@@ -40,6 +48,9 @@ import java.util.concurrent.locks.LockSupport;
  * 判据来源：任务书 §2 需求① DoD-1/DoD-2、§7、§8.2；KP88/KP90。</p>
  */
 public final class McpLocalServerMain {
+
+    /** 关停一次裁决（A-102）：main 中断路径与 shutdown hook 共用，先到者执行，后到者只记一行。 */
+    private static final AtomicBoolean SHUTDOWN_ONCE = new AtomicBoolean();
 
     private McpLocalServerMain() {
     }
@@ -99,22 +110,54 @@ public final class McpLocalServerMain {
             server = McpLocalServer.start(props, null, null);
         }
         final var productionAssembly = assembly;
+        // A-102：钩子只在成功装配之后注册——exit 2/3/4/5 四档均在本行之前 return，拒启路径不挂钩子。
+        Runtime.getRuntime().addShutdownHook(
+                new Thread(() -> shutdownOnce(server, productionAssembly), "d61-mcp-shutdown"));
         System.err.println("[d61-mcp] main thread holding; pid=" + ProcessHandle.current().pid()
                 + " tool=" + McpLocalSpec.TOOL_NAME
                 + " args=" + (args == null ? 0 : args.length)
                 + " timeoutMs=" + props.getServer().getRequestTimeoutMs());
 
-        // 挂住主线程：不用 new Thread、不开端口、不建定时器。
+        // 挂住主线程：不为挂起本身另起线程、不开端口、不建定时器
+        // （上文唯一的 new Thread 是 A-102 关停钩子，只在 JVM 退出时才运行，不参与挂起逻辑）。
         // 中断即退出，使外层仍保有正常的终止路径（而非不可中断的死等）。
         Thread self = Thread.currentThread();
         while (!self.isInterrupted()) {
             LockSupport.park();
         }
         System.err.println("[d61-mcp] main thread interrupted, shutting down");
-        server.shutdown();
-        // 关停顺序（装配件 javadoc 互证）：先协议面（server），再容器（DB/Redis 连接池）。
-        if (productionAssembly != null) {
-            productionAssembly.close();
+        shutdownOnce(server, productionAssembly);
+    }
+
+    /**
+     * 一次性关停（A-102 新增）：协议面先关、容器后关；两个调用点（main 中断路径／shutdown hook）
+     * 由 {@link #SHUTDOWN_ONCE} 合流——重复调用只留一行 stderr 记录，绝不二次关闭。
+     *
+     * <p>刻意<b>包可见</b>而非 private：{@code McpGracefulShutdownTest} 需在同包内直接断言
+     * "幂等＋顺序"两项行为（Windows 下真进程钩子触发不可得，见类 javadoc 的实测边界）。</p>
+     */
+    static void shutdownOnce(McpLocalServer server,
+                             com.zl.d61.config.McpServerProductionAssembly assembly) {
+        if (!SHUTDOWN_ONCE.compareAndSet(false, true)) {
+            System.err.println("[d61-mcp] shutdown already performed, skipping");
+            return;
         }
+        System.err.println("[d61-mcp] shutdown begin");
+        try {
+            // 关停顺序（装配件 javadoc 互证）：先协议面（server），再容器（DB/Redis 连接池）。
+            server.shutdown();
+        } catch (RuntimeException | Error protocolFailure) {
+            System.err.println("[d61-mcp] server shutdown failed: "
+                    + protocolFailure.getClass().getName() + ": " + protocolFailure.getMessage());
+        }
+        if (assembly != null) {
+            try {
+                assembly.close();
+            } catch (RuntimeException | Error containerFailure) {
+                System.err.println("[d61-mcp] assembly close failed: "
+                        + containerFailure.getClass().getName() + ": " + containerFailure.getMessage());
+            }
+        }
+        System.err.println("[d61-mcp] shutdown end");
     }
 }

@@ -143,3 +143,15 @@ D60/D60_MCP_IAATB/src/main/resources/application.yml -text
 D60/D60_MCP_IAATB/src/main/resources/logback-spring.xml -text
 D60/D60_MCP_IAATB/src/main/resources/tools/** -text
 D60/D60_MCP_IAATB/src/test/resources/d60-table-fixtures/** -text
+# ── 本代追加（A-104 用户授权 2026-12-14「A-98…A-105 全部采用推荐」）：D61 点名 -text ──
+# 现测口径（非沿用）：追加前 D61 六路径 git check-attr 实测 5 条 text: unspecified（仅 *.java 得 set/lf），
+# core.autocrlf=true、core.eol 未设（D259）→ fresh checkout 会改写这些件行尾。
+# 较 D60 多一条 logback-mcp-stdio.xml：它是 Stdio 信道 logging.config 钉死件，字节被改写即信道污染回归。
+# 刻意不含 java（上文 *.java text eol=lf 已覆盖）、不含 docs（上文 docs/** -text -eol 已覆盖）、不再加 eol=lf。
+D61/pom.xml -text
+D61/D61_MCP_FATT/pom.xml -text
+D61/D61_MCP_FATT/src/main/resources/application.yml -text
+D61/D61_MCP_FATT/src/main/resources/logback-spring.xml -text
+D61/D61_MCP_FATT/src/main/resources/logback-mcp-stdio.xml -text
+D61/D61_MCP_FATT/src/main/resources/tools/** -text
+D61/D61_MCP_FATT/src/test/resources/d61-table-fixtures/** -text

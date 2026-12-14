@@ -1,0 +1,17 @@
+D61-GUARD-TRANSCRIPT generated=2026-12-14 12:36:27 repo=E:\AI\project\AI-Learning-one\M5-Java
+SCOPE mainAll=E:\AI\project\AI-Learning-one\M5-Java\D61\D61_MCP_FATT\src\main\java mainMcp=E:\AI\project\AI-Learning-one\M5-Java\D61\D61_MCP_FATT\src\main\java\com\zl\d61\mcp
+口径 剥注释＝删 /* */ 与 // 后取非空行；计数单位为'代码行数'，不是文件数
+G-19|PASS|HTTP 传输类族命中 0（四实名+词界 sse）；McpServer.sync( 主码调用点=1 测试树=1
+G-20|PASS|两 pom 的 git diff --numstat 行数=0（零新增依赖/零版本改动）
+G-20b|INFO|McpDialogBridgeHolder 差异行数=0 （A-99 推荐值＝不改，应为 0）
+G-20c|INFO|主码树 git status 条目=2
+  G-20-STATUS  M D61/D61_MCP_FATT/src/main/java/com/zl/d61/mcp/McpLocalServerMain.java
+  G-20-STATUS ?? D61/D61_MCP_FATT/src/main/java/com/zl/d61/mcp/McpConnectionHealthProbe.java
+G-21|PASS|主码树对 nojsonrpc / 手工 jsonrpc 字面 / 脏帧原文 命中 0（脏帧常量仅存 test 树）
+G-22-INFO|mainAll retry/reconnect 代码区命中=0（既有非-mcp 代码，尺外分布）
+G-22|PASS|主码树 retry/reconnect/backoff 代码区命中 0（自动重试语义不存在，恢复＝会话重建）；for/while 紧邻=0
+G-23|PASS|com.zl.d61.mcp 主码包 System.out. 与 printStackTrace() 命中 0（stdout 只走协议帧）
+G-24|PASS|扫描文件数=116 共享读失败=0 口令键赋值=0 Bearer=0 非指纹64hex=0 正则字面豁免=1（转录只记 present/len）
+G-25-INFO|yml 行数=476 顶级键数=4 app: 顶级次数=1 spring.ai 原样行命中=1（属 L49 注释，非键位）
+G-25|PASS|app: 顶级唯一=1；spring.ai.mcp 键位命中=0；health/shutdown/graceful/reconnect 键位命中=0
+D61-GUARD-TRANSCRIPT-END files=116

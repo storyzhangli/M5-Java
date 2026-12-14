@@ -1,0 +1,443 @@
+{
+  "source" : "com.zl.d61.mcp.D61RebuildEvidence — D61 FT-02/FT-03 运行期实测落盘（Jackson 序列化，非手编；raw wire-frame 不经 SDK 公开 API 暴露，故记 InitializeResult 实测字段）",
+  "capturedBy" : "McpSyncClient#getCurrentInitializationResult()",
+  "transport" : "stdio",
+  "jdk" : "21.0.7",
+  "cwd" : "E:\\AI\\project\\AI-Learning-one\\M5-Java\\D61\\D61_MCP_FATT",
+  "sessions" : [ {
+    "kind" : "restart",
+    "arm" : "rs6",
+    "capturedAt" : "2026-12-14T04:46:22.265817100Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 28552,
+    "initializeElapsedMs" : 3705,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb2-first",
+    "capturedAt" : "2026-12-14T04:46:41.566652800Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 31052,
+    "initializeElapsedMs" : 3935,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb2-second",
+    "capturedAt" : "2026-12-14T04:46:45.627427600Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 19888,
+    "initializeElapsedMs" : 3837,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb6-base",
+    "capturedAt" : "2026-12-14T04:46:49.739678800Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 1200,
+    "initializeElapsedMs" : 3891,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb6-fresh",
+    "capturedAt" : "2026-12-14T04:46:55.521329700Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 14992,
+    "initializeElapsedMs" : 3690,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb1-first",
+    "capturedAt" : "2026-12-14T04:46:59.433154600Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 30404,
+    "initializeElapsedMs" : 3611,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb1-second",
+    "capturedAt" : "2026-12-14T04:47:05.152420500Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 31144,
+    "initializeElapsedMs" : 3655,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-0",
+    "capturedAt" : "2026-12-14T04:47:09.207589600Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 29324,
+    "initializeElapsedMs" : 3703,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-1",
+    "capturedAt" : "2026-12-14T04:47:13.001137700Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 20680,
+    "initializeElapsedMs" : 3543,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-2",
+    "capturedAt" : "2026-12-14T04:47:16.956173100Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 5828,
+    "initializeElapsedMs" : 3722,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-3",
+    "capturedAt" : "2026-12-14T04:47:21.760571500Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 31740,
+    "initializeElapsedMs" : 4567,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb7-base",
+    "capturedAt" : "2026-12-14T04:47:25.922202900Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 22216,
+    "initializeElapsedMs" : 3926,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb7-fresh",
+    "capturedAt" : "2026-12-14T04:47:32.629631200Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 4576,
+    "initializeElapsedMs" : 4303,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb3-first",
+    "capturedAt" : "2026-12-14T04:47:37.089743700Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 31340,
+    "initializeElapsedMs" : 4135,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb3-second",
+    "capturedAt" : "2026-12-14T04:47:41.260355300Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 26836,
+    "initializeElapsedMs" : 3941,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb5-first",
+    "capturedAt" : "2026-12-14T04:47:45.617756200Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 24216,
+    "initializeElapsedMs" : 4116,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb5-second",
+    "capturedAt" : "2026-12-14T04:47:50.055238400Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "name" : "d61-local-server",
+      "version" : "1.0.0"
+    },
+    "childPid" : 24036,
+    "initializeElapsedMs" : 4191,
+    "isInitialized" : true
+  }, {
+    "kind" : "restart",
+    "arm" : "rs6",
+    "capturedAt" : "2026-12-14T04:55:52.962411300Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 27944,
+    "initializeElapsedMs" : 3675,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb2-first",
+    "capturedAt" : "2026-12-14T04:56:11.816800600Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 25872,
+    "initializeElapsedMs" : 3858,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb2-second",
+    "capturedAt" : "2026-12-14T04:56:15.779413800Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 30712,
+    "initializeElapsedMs" : 3736,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb6-base",
+    "capturedAt" : "2026-12-14T04:56:19.544497800Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 3380,
+    "initializeElapsedMs" : 3544,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb6-fresh",
+    "capturedAt" : "2026-12-14T04:56:25.199635400Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 13000,
+    "initializeElapsedMs" : 3511,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb1-first",
+    "capturedAt" : "2026-12-14T04:56:29.047698800Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 10884,
+    "initializeElapsedMs" : 3538,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb1-second",
+    "capturedAt" : "2026-12-14T04:56:34.605246Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 428,
+    "initializeElapsedMs" : 3590,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-0",
+    "capturedAt" : "2026-12-14T04:56:38.413386500Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 31724,
+    "initializeElapsedMs" : 3477,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-1",
+    "capturedAt" : "2026-12-14T04:56:42.358374100Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 4068,
+    "initializeElapsedMs" : 3719,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-2",
+    "capturedAt" : "2026-12-14T04:56:46.240362Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 30500,
+    "initializeElapsedMs" : 3657,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb4-3",
+    "capturedAt" : "2026-12-14T04:56:49.910015300Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 22944,
+    "initializeElapsedMs" : 3455,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb7-base",
+    "capturedAt" : "2026-12-14T04:56:53.662481Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 21872,
+    "initializeElapsedMs" : 3534,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb7-fresh",
+    "capturedAt" : "2026-12-14T04:56:59.284480100Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 29436,
+    "initializeElapsedMs" : 3532,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb3-first",
+    "capturedAt" : "2026-12-14T04:57:03.052141400Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 31464,
+    "initializeElapsedMs" : 3455,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb3-second",
+    "capturedAt" : "2026-12-14T04:57:06.776801900Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 30088,
+    "initializeElapsedMs" : 3505,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb5-first",
+    "capturedAt" : "2026-12-14T04:57:10.514304400Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 27904,
+    "initializeElapsedMs" : 3506,
+    "isInitialized" : true
+  }, {
+    "kind" : "rebuild",
+    "arm" : "rb5-second",
+    "capturedAt" : "2026-12-14T04:57:14.285082Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 14564,
+    "initializeElapsedMs" : 3538,
+    "isInitialized" : true
+  } ],
+  "sessionCount" : 34,
+  "restartAfter" : {
+    "kind" : "restart",
+    "arm" : "rs6",
+    "capturedAt" : "2026-12-14T04:55:52.962411300Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 27944,
+    "initializeElapsedMs" : 3675,
+    "isInitialized" : true
+  },
+  "rebuildAfter" : {
+    "kind" : "rebuild",
+    "arm" : "rb5-second",
+    "capturedAt" : "2026-12-14T04:57:14.285082Z",
+    "protocolVersion" : "2024-11-05",
+    "serverInfo" : {
+      "version" : "1.0.0",
+      "name" : "d61-local-server"
+    },
+    "childPid" : 14564,
+    "initializeElapsedMs" : 3538,
+    "isInitialized" : true
+  }
+}
