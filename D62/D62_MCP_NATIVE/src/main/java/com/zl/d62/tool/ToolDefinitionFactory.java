@@ -29,9 +29,9 @@ public final class ToolDefinitionFactory {
     /** T1 Schema 的 classpath 资源路径（构建期逐字节复制自 D45，SHA 见协议 schemaSha256）。 */
     public static final String T1_SCHEMA_RESOURCE = "tools/get_device_status.schema.json";
 
-    /** T1 description 逐字取 D45 tool-catalog get_device_status.description（H4 原样消费）。 */
+    /** T1 description（D62 R2-⑤ 对齐：真值源=classpath get_device_status.schema.json 顶层 description，两侧同源；T1–T5 逐字取文件原文，禁手抄与改写）。 */
     public static final String T1_DESCRIPTION =
-            "查询当前对话会话内已收集的设备信息投影（型号/编号/故障码/发生场景/观察症状及来源标注），非设备台账。";
+            "T1 R1 只读。查询当前会话内已重建的设备信息投影（DeviceInformation，服务不持有不落库）。身份与可见域不在此声明——由服务端 ToolContext→AuthContext→PermissionScope 裁决（H2）：本 Schema 禁出现 tenantId/deptId/deviceScopes/role/userId 字段。";
 
     /**
      * 组装 T1 ToolDefinition：name/description/inputSchema 三要素全部原样，无任何字段级重拼。
@@ -53,9 +53,9 @@ public final class ToolDefinitionFactory {
 
     public static final String T2_SCHEMA_RESOURCE = "tools/search_fault_manual.schema.json";
 
-    /** T2 description 逐字取 D45 tool-catalog search_fault_manual.description（H4 原样消费）。 */
+    /** T2 description（D62 R2-⑤ 对齐：真值源=classpath search_fault_manual.schema.json 顶层 description，两侧同源；T1–T5 逐字取文件原文，禁手抄与改写）。 */
     public static final String T2_DESCRIPTION =
-            "在设备故障手册语料中检索故障处置条目，返回手册摘录（含文档/章节/页码溯源）。";
+            "T2 R1 只读，唯一 AVAILABLE 数据源（knowledge/equipment-fault-corpus.json 实测 3 文档 8 chunk + d45_vector_store RAG 检索链路）。检索范围仍受 PermissionScope 过滤（chunk 级 tenant/dept/device 代数，第四消费点）。禁身份字段（H2）。topK 服务端封顶 5（LLM06）。";
 
     /**
      * 组装 T2 ToolDefinition：三要素全部原样（KP6 裁决=FunctionToolCallback 唯一装配路径的
@@ -79,9 +79,9 @@ public final class ToolDefinitionFactory {
      */
     public static final String T3_SCHEMA_RESOURCE = "tools/query_maintenance_ticket.schema.json";
 
-    /** T3 description 逐字取 D45 tool-catalog query_maintenance_ticket.description（H4 原样消费，含「非正式工单」限定语）。 */
+    /** T3 description（D62 R2-⑤ 对齐：真值源=classpath query_maintenance_ticket.schema.json 顶层 description，两侧同源；T1–T5 逐字取文件原文，禁手抄与改写）。 */
     public static final String T3_DESCRIPTION =
-            "查询当前会话已生成的工单候选投影（结构化候选，非正式工单）。";
+            "T3 R2 只读候选投影。数据源 MISSING（无工单表；FaultTicketCandidate 仅对话内不落库；FormalTicketPort 结构级禁用）。执行体后轮且默认禁用；本轮交付契约。禁身份字段（H2）；禁建单/派单参数。谓词约束：至少一个过滤条件（防全量枚举，LLM06）。";
 
     /**
      * 组装 T3 ToolDefinition：三要素全部原样（与 T1/T2 同法禁字段级重拼；
@@ -107,9 +107,9 @@ public final class ToolDefinitionFactory {
      */
     public static final String T4_SCHEMA_RESOURCE = "tools/query_spare_part.schema.json";
 
-    /** T4 description 逐字取 D45 tool-catalog query_spare_part.description（H4 原样消费，含「非库存查询、非价格查询」限定语——L5 防幻觉第一道闸，NEG-08）。 */
+    /** T4 description（D62 R2-⑤ 对齐：真值源=classpath query_spare_part.schema.json 顶层 description，两侧同源；T1–T5 逐字取文件原文，禁手抄与改写）。 */
     public static final String T4_DESCRIPTION =
-            "在手册语料中检索备件相关条目文本（非库存查询、非价格查询）。";
+            "T4 R2（REJECT 后收缩形态）：原议「备件名/适配型号/建议动作+库存/价格」中库存与价格字段被评审 REJECT（无数据源且模型会据此生成生产性结论），收缩为「手册提及的备件条目文本检索」。数据源 MISSING（无 spare/inventory 表，仅 corpus 文本提及）。partKeyword 必填防全库枚举（LLM06）。禁身份字段（H2）。";
 
     /**
      * 组装 T4 ToolDefinition：三要素全部原样（与 T1/T2/T3 同法禁字段级重拼）。
@@ -148,9 +148,9 @@ public final class ToolDefinitionFactory {
      */
     public static final String T5_SCHEMA_RESOURCE = "tools/query_spare_stock.schema.json";
 
-    /** T5 description 逐字取 D45 tool-catalog query_spare_stock 第五条目（H4 原样消费）。 */
+    /** T5 description（D62 R2-⑤ 对齐：真值源=classpath query_spare_stock.schema.json 顶层 description，两侧同源；T1–T5 逐字取文件原文，禁手抄与改写）。 */
     public static final String T5_DESCRIPTION =
-            "查询备件库存记录（可用状态/数量/单位/库存时刻/新鲜度），库存台账语义；非手册摘录本体。";
+            "T5 R2（授权②建模）：备件库存台账只读查询。partCode 与 deviceModel 二者必居其一（防全表枚举，LLM06 过度代理同闸）；数据源=one_spare_stock（H12 前缀令建表，KP9 快照实证）。availability 四态封闭 IN_STOCK/OUT_OF_STOCK/UNKNOWN/STALE；quantity NULL=未知与 0=零库存语义不同禁折叠（KP10）；STALE 是成功态非失败态（§8.3）。禁身份字段入出参（H3）；本工具出参禁含手册摘录语义（H13 双轨互斥）。数据源不可达走 5030 DATA_SOURCE_UNAVAILABLE（映射 BACKEND_FAIL，D15，禁进权限矩阵）。";
 
     /** 组装 T5 ToolDefinition：三要素全部原样（与 T1–T4 同法禁字段级重拼）。 */
     public static ToolDefinition forSpareStockSearch() {

@@ -118,6 +118,21 @@ app:
       max-chars: ${D62_MCP_RESOURCE_MAX_CHARS:${D62_MCP_RES_MAX_CHARS:6000}}
     prompt:
       enabled: ${D62_MCP_PROMPT_ENABLED:${D62_MCP_PRMT_ENABLED:false}}
+    # 「MCP 工具与原生工具对照」键位（D62 需求 R1；默认关闭态与 D61 终态逐帧恒等，DoD-2 锚）：
+    # 本段只新增 native-tools 子层，父键行 "    prompt:" 与 "  ai:" 本体禁改名禁缩进变动
+    #   （前代曾因新增段时改写父键行致 app.pgvector.* 命名空间整体消失、启动即崩）。
+    # 装配纪律承 D183：开启须经 McpLocalServer 七参 start 传入已装配的门面集合，
+    #   缺集合即拒启（禁降级为「清单里少几支但启动不报错」的静默形态）；
+    #   关闭态而装配方仍传集合同样拒启（子开关关而委派件在场属静默组合，对齐 §7.2-3）。
+    # 在册工具名的唯一真值源是 ToolDescriptor，本文件不写工具名清单（禁第二副本）。
+    native-tools:
+      # 总闸。false＝MCP 只暴露既有面（one_line_runtime_status ＋ 可选 device-tool），行为与 D61 恒等。
+      enabled: ${MCP_NATIVE_TOOLS_ENABLED:${D62_MCP_NATIVE_TOOLS_ENABLED:false}}
+      # 三态开关已关的工具（app.tool.t3/t4/t5.enabled、app.ticket.draft.enabled）是否也写进 tools/list。
+      # 默认 false＝不注册：跨进程协议下暴露一支必然回 DISABLED 的工具属假能力（裁决 C）。
+      expose-disabled: ${MCP_NATIVE_TOOLS_EXPOSE_DISABLED:false}
+      # 在册名白名单。空表＝按总闸暴露全部在册；非空＝精确匹配（禁前缀/通配），拼错名 validate 即拒启。
+      allowlist: ${MCP_NATIVE_TOOLS_ALLOWLIST:}
   ai:
     # 运行模式，由环境变量 AI_MODE 控制：mock（默认，离线确定性返回、零外网请求）| deepseek（真实调用）。
     mode: ${AI_MODE:mock}

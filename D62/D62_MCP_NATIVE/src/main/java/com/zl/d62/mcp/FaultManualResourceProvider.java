@@ -1,5 +1,8 @@
 package com.zl.d62.mcp;
 
+import com.zl.d62.access.AccessProperties;
+import com.zl.d62.access.AuthContext;
+import com.zl.d62.access.PermissionScope;
 import com.zl.d62.knowledge.KnowledgeChunk;
 import com.zl.d62.knowledge.KnowledgeCorpus;
 import com.zl.d62.mcp.McpLocalSpec;
@@ -53,9 +56,33 @@ public final class FaultManualResourceProvider {
 
     private final int maxChars;
 
-    /** 生产形态：委派既有语料链（D195 唯一入口）。 */
-    public FaultManualResourceProvider(McpJsonMapper mapper, KnowledgeCorpus corpus, int maxChars) {
-        this(mapper, requireCorpus(corpus)::allChunks, maxChars);
+    /**
+     * 资源面权限配置（D62 R2-②）：{@code null}＝夹具无权限面形态（仅同包测试可达）；
+     * 非 null 且 {@code enabled=true} 时 read 必须有可信身份，否则先于白名单即拒。
+     */
+    private final AccessProperties access;
+
+    /** 装配期身份绑定快照（通道①，与工具面同源；本类不自造第二套权限代数）。 */
+    private final McpPrincipalBinding binding;
+
+    /**
+     * 生产形态（唯一公开构造）：委派既有语料链（D195）＋资源面身份门禁（D62 R2-②）。
+     *
+     * <p>{@code access}/{@code binding} 允许为 null（分别表示"无权限面"与"无绑定身份"），
+     * 但 {@code access.isEnabled()=true} 而 binding 缺可信身份时 {@link #read} 必拒——
+     * 把"漏传身份"暴露成拒绝而不是静默放行（对齐 T2 H3 与 D60 R2 P0-1 同判据）。</p>
+     */
+    public FaultManualResourceProvider(McpJsonMapper mapper, KnowledgeCorpus corpus, int maxChars,
+                                       AccessProperties access, McpPrincipalBinding binding) {
+        this(mapper, requireCorpus(corpus)::allChunks, maxChars, access, binding);
+    }
+
+    /**
+     * 无门禁夹具形态——<b>刻意包私有</b>：跨包（含生产装配位 {@code config} 包）无法构造
+     * 无门禁实例，"忘记传权限配置"在编译期就被拦住，而不是留一个静默放行的运行期分支。
+     */
+    FaultManualResourceProvider(McpJsonMapper mapper, KnowledgeCorpus corpus, int maxChars) {
+        this(mapper, corpus, maxChars, null, null);
     }
 
     /**
@@ -63,6 +90,15 @@ public final class FaultManualResourceProvider {
      * 直给快照是唯一可控的漂移注入通道）。
      */
     FaultManualResourceProvider(McpJsonMapper mapper, Supplier<List<KnowledgeChunk>> snapshot, int maxChars) {
+        this(mapper, snapshot, maxChars, null, null);
+    }
+
+    /**
+     * 夹具全参形态（包私有）：允许同包测试注入 {@code access}／{@code binding} 以断言身份门禁，
+     * 并配合计数型 {@code Supplier} 证明"拒绝时语料快照零读取"（生产侧一律走 corpus 五参构造）。
+     */
+    FaultManualResourceProvider(McpJsonMapper mapper, Supplier<List<KnowledgeChunk>> snapshot,
+                                int maxChars, AccessProperties access, McpPrincipalBinding binding) {
         if (mapper == null || snapshot == null) {
             throw new IllegalStateException("FaultManualResourceProvider 需要 mapper 与快照供给"
                     + "（null=装配错误，禁降级为空资源形态）");
@@ -70,6 +106,8 @@ public final class FaultManualResourceProvider {
         this.mapper = mapper;
         this.snapshot = snapshot;
         this.maxChars = maxChars;
+        this.access = access;
+        this.binding = binding;
     }
 
     private static KnowledgeCorpus requireCorpus(KnowledgeCorpus corpus) {
@@ -111,6 +149,8 @@ public final class FaultManualResourceProvider {
      *         documentId（数据漂移，H83 第 2 行：同一固定串，禁回落空内容）
      */
     public McpSchema.ReadResourceResult read(McpSchema.ReadResourceRequest request) {
+        // D62 R2-②：身份门禁先于白名单与任何下游触达——未授权者不得用错误消息差异枚举资源清单。
+        requireTrustedIdentity();
         String uri = request == null ? null : request.uri();
         String docId = hitDocumentId(uri);
         if (docId == null) {
@@ -130,6 +170,34 @@ public final class FaultManualResourceProvider {
         McpSchema.TextResourceContents contents =
                 new McpSchema.TextResourceContents(uri, McpLocalSpec.RESOURCE_MIME_TYPE, text);
         return new McpSchema.ReadResourceResult(List.of(contents));
+    }
+
+    /**
+     * 资源面身份门禁（H3 同源判据，D62 R2-②）。
+     *
+     * <p>与 {@code FaultManualSearchTool#search} 的 fail-closed 同判据：{@code app.access.enabled=true}
+     * 时受控身份与权限域必须齐备且同主，缺一即拒（禁降级匿名）。判定委托
+     * {@link McpPrincipalBinding#isSelfConsistent()}，权限代数仍由 {@code PermissionScope} 单源，
+     * 本类零新写布尔式。</p>
+     *
+     * <p><b>为什么不做 document 级过滤</b>：本轮 DB 实测 {@code knowledge_document} 中三支语料
+     * documentId 的 {@code tenant_id/dept_id/device_id} <b>全为 NULL</b>，{@code DocumentScope.tagged()}
+     * 恒 false → 走 {@code PermissionScope.matchesDocument} 会把三支合法资源全部判为"权限空间外"、
+     * 功能直接失效。故本代只落身份存在性门禁，数据级过滤待语料打标后另代实施（登记 D261）。</p>
+     */
+    private void requireTrustedIdentity() {
+        if (access == null || !access.isEnabled()) {
+            return;
+        }
+        AuthContext auth = binding == null ? null : binding.auth();
+        PermissionScope scope = binding == null ? null : binding.scope();
+        if (auth == null || scope == null || !binding.isSelfConsistent()) {
+            System.err.println("[d62-mcp] resource route=DENIED reason=untrusted-or-absent-identity subject="
+                    + McpPrincipalConsistency.subjectDigest(auth == null ? null : auth.userId()));
+            throw McpError.builder(McpLocalSpec.RESOURCE_DENIED_CODE)
+                    .message(McpLocalSpec.RESOURCE_DENIED_MESSAGE)
+                    .build();
+        }
     }
 
     /** 精确串命中判定：仅接受与 {@code PREFIX+白名单支} 完全相等的 URI；其余（含 null/空）一律未命中。 */

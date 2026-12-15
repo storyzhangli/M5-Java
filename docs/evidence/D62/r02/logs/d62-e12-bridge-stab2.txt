@@ -1,0 +1,257 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< org.ai.m5.qw:D62_MCP_NATIVE >---------------------
+[INFO] Building D62_MCP_NATIVE 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D62_MCP_NATIVE ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D62_MCP_NATIVE ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 28 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D62_MCP_NATIVE ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D62_MCP_NATIVE ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D62_MCP_NATIVE ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D62_MCP_NATIVE ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d62.mcp.McpBridgeFailClosedTest
+15:10:40.287 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+15:10:40.362 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+15:10:42.127 [pool-2-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+15:10:42.277 [parallel-3] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+15:10:42.296 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+15:10:42.300 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+15:10:42.303 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[d62-mcp-client] stage=bridge elapsedMs=19268590 pid=22572 outcome=BACKEND_FAIL exception=java.lang.RuntimeException elapsedMs=5
+F109-DUMP outcome=BACKEND_FAIL code=5000 ex=java.lang.RuntimeException
+15:10:42.308 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+15:10:42.308 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+15:10:42.309 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+15:10:42.360 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@47eb10a0[Not completed, task = reactor.core.scheduler.SchedulerTask@22698bcf] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1253e7cb[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@47eb10a0[Not completed, task = reactor.core.scheduler.SchedulerTask@22698bcf] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1253e7cb[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+15:10:42.413 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+15:10:42.424 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@6d8dc97b[Not completed, task = reactor.core.scheduler.SchedulerTask@43dc1513] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1253e7cb[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@6d8dc97b[Not completed, task = reactor.core.scheduler.SchedulerTask@43dc1513] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1253e7cb[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+REAP-DUMP[f10.9] #< CLIXML | REAPED=1 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="2"><TNRef RefId="0" /><MS><I64 N="SourceId">3</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+F107-DUMP noEnvelope outcome=BACKEND_FAIL code=null
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+15:10:45.679 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+15:10:45.740 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+15:10:47.467 [pool-9-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+15:10:47.572 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+15:10:47.592 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+15:10:47.593 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+15:10:47.593 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[d62-mcp-client] stage=bridge elapsedMs=19273881 pid=22572 outcome=BACKEND_FAIL exception=java.lang.RuntimeException elapsedMs=1
+15:10:47.665 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@197481c4[Not completed, task = reactor.core.scheduler.SchedulerTask@1c3645ee] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1253e7cb[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@197481c4[Not completed, task = reactor.core.scheduler.SchedulerTask@1c3645ee] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@1253e7cb[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+15:10:47.713 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[f10.10] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.887 s -- in com.zl.d62.mcp.McpBridgeFailClosedTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.660 s
+[INFO] Finished at: 2026-12-15T15:10:49+08:00
+[INFO] ------------------------------------------------------------------------

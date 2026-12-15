@@ -133,6 +133,18 @@ public final class McpLocalSpec {
     public static final String RESOURCE_NOT_FOUND_MESSAGE = "Resource not found";
 
     /**
+     * D62 R2-②（本代新立）：资源面<b>身份门禁拒绝</b>的固定码与固定串。与
+     * {@link #RESOURCE_NOT_FOUND_MESSAGE} 刻意分列——「未授权」与「不存在」语义不同，
+     * 折叠会让排障者把权限失败误判成语料漂移；码取 JSON-RPC 实现自定义段 {@code -32003}
+     * （-32002 已由 SDK {@code McpError.RESOURCE_NOT_FOUND} 占用，实测在册）。
+     * 同样<b>不回显被请求 URI</b>（H83 纪律延伸）。
+     */
+    public static final int RESOURCE_DENIED_CODE = -32003;
+
+    /** D62 R2-②：资源面身份门禁的固定拒绝串（禁回显输入，禁与 NOT_FOUND 同串）。 */
+    public static final String RESOURCE_DENIED_MESSAGE = "Resource access denied";
+
+    /**
      * H83 扩展（本代新立，随实测在契约件定稿）：未知 Prompt name 的固定错误串。
      * SDK 0.18.3 <b>无 PROMPT_NOT_FOUND 常量</b>（D188），实现取
      * {@code ErrorCodes.INVALID_PARAMS}（JSON-RPC 标准"参数值不可解析"语义）——

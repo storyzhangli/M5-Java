@@ -1,0 +1,99 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< org.ai.m5.qw:D62_MCP_NATIVE >---------------------
+[INFO] Building D62_MCP_NATIVE 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D62_MCP_NATIVE ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D62_MCP_NATIVE ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 28 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D62_MCP_NATIVE ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 414 source files with javac [debug parameters release 21] to target\classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[WARNING] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/logging/CachedBodyAccessLogFilter.java:[67,55] ContentCachingRequestWrapper(jakarta.servlet.http.HttpServletRequest) in org.springframework.web.util.ContentCachingRequestWrapper has been deprecated and marked for removal
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/NativeToolMcpFacade.java: Some input files use or override a deprecated API.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/NativeToolMcpFacade.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D62_MCP_NATIVE ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D62_MCP_NATIVE ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/test/java/com/zl/d62/mcp/McpBridgeFailClosedTest.java: Some input files use or override a deprecated API.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/test/java/com/zl/d62/mcp/McpBridgeFailClosedTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D62_MCP_NATIVE ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d62.mcp.NativeToolMcpConsistencyTest
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[d62-mcp] arguments serialization failed tool=query_spare_stock ex=com.fasterxml.jackson.databind.exc.InvalidDefinitionException
+14:28:28.575 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-n9-native","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":49,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:28:28.590 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":5,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d62-mcp] stdio route=DENIED reason=principal-cross-binding tool=query_spare_part bound=u-null
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.688 s -- in com.zl.d62.mcp.NativeToolMcpConsistencyTest
+[INFO] Running com.zl.d62.mcp.NativeToolsAssemblyGuardTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.157 s -- in com.zl.d62.mcp.NativeToolsAssemblyGuardTest
+[INFO] Running com.zl.d62.mcp.NativeToolsRealProcessTest
+14:28:29.316 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:28:29.422 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:28:31.845 [pool-2-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:28:32.067 [parallel-5] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[p2] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+14:28:34.520 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:28:34.591 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:28:38.697 [pool-9-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:28:38.987 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[p3] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+14:28:40.946 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:28:41.015 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:28:44.862 [pool-12-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:28:45.009 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[p1] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.01 s -- in com.zl.d62.mcp.NativeToolsRealProcessTest
+[INFO] Running com.zl.d62.mcp.NativeToolsRegistrationTest
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=4480
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=4480
+[d62-mcp] server closed gracefully
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=7 resources=0 prompts=0 nativeEnabled=true nativeHidden=[] pid=4480
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=2 resources=0 prompts=0 nativeEnabled=true nativeHidden=[get_device_status(allowlist), search_fault_manual(allowlist), query_maintenance_ticket(allowlist), query_spare_part(allowlist), create_ticket_draft(allowlist)] pid=4480
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=4480
+[d62-mcp] server closed gracefully
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.143 s -- in com.zl.d62.mcp.NativeToolsRegistrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:11 min
+[INFO] Finished at: 2026-12-15T14:28:47+08:00
+[INFO] ------------------------------------------------------------------------

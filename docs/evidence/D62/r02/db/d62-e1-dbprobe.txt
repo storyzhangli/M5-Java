@@ -1,0 +1,35 @@
+PROBE_START user=root passFromEnv=PRESENT
+LEVEL1_CONNECT=OK catalog=ai_db product=9.7.0-commercial readonlyTxSupported=true
+TABLE one_spare_stock exists=TRUE rows=0
+TABLE one_ticket_draft exists=TRUE rows=3
+TABLE one_ticket_approval_audit exists=TRUE rows=26
+TABLE knowledge_document exists=TRUE rows=18
+TABLE one_auth_principal exists=TRUE rows=8
+COLUMNS one_spare_stock = id:BIGINT stock_record_id:VARCHAR part_code:VARCHAR part_name:VARCHAR device_model:VARCHAR availability:VARCHAR quantity:INT quantity_unit:VARCHAR stock_updated_at:DATETIME freshness_ttl_ms:BIGINT source_system:VARCHAR tenant_id:VARCHAR dept_id:VARCHAR content_hash:CHAR created_at:DATETIME updated_at:DATETIME
+COLUMNS one_ticket_draft = id:BIGINT UNSIGNED draft_id:VARCHAR draft_key:VARCHAR user_id:VARCHAR session_id:VARCHAR fault_code:VARCHAR window_bucket:BIGINT device_model:VARCHAR symptom_summary:VARCHAR ticket_category:VARCHAR draft_status:VARCHAR key_source:VARCHAR created_at:DATETIME updated_at:DATETIME
+SQL> SELECT document_id, tenant_id, dept_id, device_id FROM knowledge_document WHERE document_id='DOC-CNC-COOLING-001' LIMIT 2
+   | document_id=DOC-CNC-COOLING-001 tenant_id=null dept_id=null device_id=null
+   rows_returned<=1
+SQL> SELECT document_id, tenant_id, dept_id, device_id FROM knowledge_document WHERE document_id='DOC-SERVO-TROUBLE-002' LIMIT 2
+   | document_id=DOC-SERVO-TROUBLE-002 tenant_id=null dept_id=null device_id=null
+   rows_returned<=1
+SQL> SELECT document_id, tenant_id, dept_id, device_id FROM knowledge_document WHERE document_id='DOC-WORKORDER-SPEC-003' LIMIT 2
+   | document_id=DOC-WORKORDER-SPEC-003 tenant_id=null dept_id=null device_id=null
+   rows_returned<=1
+SQL> SELECT COUNT(*) AS total, SUM(CASE WHEN enabled=1 THEN 1 ELSE 0 END) AS enabled_rows, SUM(CASE WHEN enabled=1 AND (expires_at IS NULL OR expires_at>NOW()) THEN 1 ELSE 0 END) AS usable_rows FROM one_auth_principal
+   | total=8 enabled_rows=6 usable_rows=4
+   rows_returned<=1
+SQL> SELECT user_id, tenant_id, dept_id, device_scopes, role FROM one_auth_principal WHERE enabled=1 AND (expires_at IS NULL OR expires_at>NOW()) ORDER BY user_id LIMIT 5
+   | user_id=d54e2eAdmin tenant_id=D54E2E dept_id=D54-DEPT-A device_scopes=["*"] role=ADMIN
+   | user_id=d54e2eUser tenant_id=D54E2E dept_id=D54-DEPT-A device_scopes=["DEV-A1"] role=USER
+   | user_id=d55e2eAdmin tenant_id=D55E2E dept_id=D55-DEPT-A device_scopes=["*"] role=ADMIN
+   | user_id=d55e2eUser tenant_id=D55E2E dept_id=D55-DEPT-A device_scopes=["DEV-A1"] role=USER
+   rows_returned<=4
+SQL> SELECT COUNT(*) AS rows_total FROM one_spare_stock
+   | rows_total=0
+   rows_returned<=1
+SQL> SELECT draft_status, COUNT(*) AS n FROM one_ticket_draft GROUP BY draft_status
+   | draft_status=APPROVED n=2
+   | draft_status=REJECTED n=1
+   rows_returned<=2
+PROBE_END=OK

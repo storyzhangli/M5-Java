@@ -1,27 +1,26 @@
 package com.zl.d62.mcp;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.zl.d62.mcp.McpPrincipalBinding;
-import com.zl.d62.mcp.McpPrincipalConsistency;
 import com.zl.d62.tool.ToolDefinitionFactory;
 import com.zl.d62.tool.ToolExecutionService;
-import com.zl.d62.tool.ToolNames;
 import com.zl.d62.tool.ToolOutcome;
+import com.zl.d62.tool.meta.ToolDescriptor;
 import io.modelcontextprotocol.json.McpJsonMapper;
 import io.modelcontextprotocol.spec.McpSchema;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
- * 代际归属：M5-Java /「暴露设备查询 MCP Tool」（2026-12）。
+ * 代际归属：M5-Java /「暴露设备查询 MCP Tool」（2026-12）；<b>D62 改为薄委托</b>（2026-12-15，裁决 B）。
  * 判据来源：任务书 §8.2 委派骨架、§8.3 schema 同源装载、§4.4 状态映射表（七值现态，见偏差 D182）、
  * §4.3 输出契约、DoD-1/DoD-3/DoD-4、KP99/KP101/KP102/KP103/KP105。
+ *
+ * <p><b>D62 修订（本代）</b>：与工具无关的骨架（序列化、错主闸、ctx 构造、委派调用、
+ * 异常兜底、七值映射、schema 装载、description 解析、traceId 摘要）已整体上收至
+ * {@link NativeToolMcpFacade}，由 {@link ToolDescriptor#T1} 提供工具差异。本类<b>保留全部
+ * 既有公开与包级签名</b>——构造器三参形态、{@code schemaJson()}/{@code toolDefinition()}/
+ * {@code handle(Map)} 三个方法、{@code isErrorFor(ToolOutcome)} 静态尺，以及三支稳定回包
+ * 常量（含中文文案逐字不变），使 D61/D60 已交付的断言面在本代<b>零改动成立</b>。
+ * 之所以仍留本类而非直接删：T1 的回包文案是前代测试的匹配对象，泛化门面不拥有其字面真值。</p>
  *
  * <p><b>定位：纯门面，零业务逻辑</b>。本件不查询、不裁决、不剥离身份——协议入参 {@code Map}
  * 序列化后原样交给既有公开委派入口
@@ -37,7 +36,8 @@ import java.util.Map;
  * 时是合理简化，暴露既有服务时再内联一份就是"同一工具两份契约"（§3.4）。</p>
  *
  * <p><b>description 同样逐字取 schema 文件</b>（§4.1 冻结）：既有 description 含身份禁字段的
- * 契约声明（H2 段），另写一句更短的话即丢约束。</p>
+ * 契约声明（H2 段），另写一句更短的话即丢约束。两侧描述不等价的实测差异登记为 D259，
+ * 见 {@link NativeToolMcpFacade#resolveDescription} 注记。</p>
  *
  * <p><b>永不向协议层抛异常</b>（§4.3 冻结）：业务失败（含序列化自身失败、治理面不可预期异常）
  * 一律以 {@code isError=true} 的 result 帧表达；抛出即变 JSON-RPC error，Client 将无法区分
@@ -66,20 +66,8 @@ public final class DeviceStatusMcpTool {
     /** schema 单一来源：引用既有常量，禁在本类重复书写资源路径字符串（DoD-3 的源头钉子）。 */
     static final String SCHEMA_RESOURCE = ToolDefinitionFactory.T1_SCHEMA_RESOURCE;
 
-    private final McpJsonMapper mapper;
-
-    /** 仅用于 Map→JSON 序列化与 schema 文本解析；协议层 JSON 映射仍走 {@link McpJsonMapper}（D160）。 */
-    private final ObjectMapper json = new ObjectMapper();
-
-    private final ToolExecutionService executionService;
-
-    /** 带外身份绑定；null=演示无绑定形态（既有 fail-closed 自然产出拒绝，本类不自造分支）。 */
-    private final McpPrincipalBinding binding;
-
-    /** schema 原文（构造期装载一次，fail-fast）；守卫交叉核对用 {@link #schemaJson()}。 */
-    private final String schemaJson;
-
-    private final McpSchema.Tool toolDefinition;
+    /** 骨架实现唯一持有者（D62 薄委托后的本类全部状态）。 */
+    private final NativeToolMcpFacade facade;
 
     public DeviceStatusMcpTool(McpJsonMapper mapper, ToolExecutionService executionService,
                                McpPrincipalBinding binding) {
@@ -87,26 +75,18 @@ public final class DeviceStatusMcpTool {
             throw new IllegalStateException(
                     "DeviceStatusMcpTool 需要既有治理面实例（null=装配错误，禁降级为直查形态）");
         }
-        this.mapper = mapper;
-        this.executionService = executionService;
-        this.binding = binding;
-        this.schemaJson = loadSchemaResource();
-        String description = parseDescription(schemaJson);
-        this.toolDefinition = McpSchema.Tool.builder()
-                .name(ToolNames.GET_DEVICE_STATUS)
-                .description(description)
-                .inputSchema(mapper, schemaJson)
-                .build();
+        this.facade = new NativeToolMcpFacade(ToolDescriptor.T1, mapper, executionService, binding,
+                SERIALIZATION_FAILURE_PAYLOAD, DELEGATION_FAILURE_PAYLOAD, CROSS_BINDING_PAYLOAD);
     }
 
     /** 供装配与守卫交叉核对：本类装载的 schema 文本（与 classpath 资源逐字等，不另立一份）。 */
     public String schemaJson() {
-        return this.schemaJson;
+        return facade.schemaJson();
     }
 
     /** MCP 工具定义（不含 handler）；name/description/inputSchema 全部同源（§4.1）。 */
     public McpSchema.Tool toolDefinition() {
-        return this.toolDefinition;
+        return facade.toolDefinition();
     }
 
     /**
@@ -116,121 +96,17 @@ public final class DeviceStatusMcpTool {
      * @return 永远正常返回；SUCCESS/EMPTY 为 {@code isError=false}，其余为 {@code true}
      */
     public McpSchema.CallToolResult handle(Map<String, Object> arguments) {
-        String rawInputJson;
-        try {
-            rawInputJson = json.writeValueAsString(arguments == null ? Map.of() : arguments);
-        } catch (Exception serializationFailure) {
-            // 序列化自身失败=业务层失败，仍走 isError 通道；只打类别，不打参数原文（argsDigest-only）。
-            System.err.println("[d62-mcp] device arguments serialization failed: "
-                    + serializationFailure.getClass().getName());
-            return new McpSchema.CallToolResult(SERIALIZATION_FAILURE_PAYLOAD, Boolean.TRUE);
-        }
-        try {
-            // R2 P1-1 stdio 信任边界：错主绑定在<b>进治理面之前</b>即拒——本行置于 traceId/execute
-            // 之上，是「拒绝时业务查询未执行」可直接断言的前提（测试侧 verify(executionService, never())）。
-            // 无绑定演示形态（binding==null）仍走既有 fail-closed，本处不自造分支。
-            if (binding != null && !binding.isSelfConsistent()) {
-                System.err.println("[d62-mcp] stdio route=DENIED reason=principal-cross-binding bound="
-                        + McpPrincipalConsistency.subjectDigest(
-                                binding.auth() == null ? null : binding.auth().userId()));
-                return new McpSchema.CallToolResult(CROSS_BINDING_PAYLOAD, Boolean.TRUE);
-            }
-            String traceId = resolveTraceId(rawInputJson);
-            Map<String, Object> ctx = ToolExecutionService.controlledContext(
-                    binding == null ? null : binding.auth(),
-                    binding == null ? null : binding.scope(),
-                    traceId,
-                    binding == null ? null : binding.deadlineMs(),
-                    binding == null ? null : binding.sessionId(),
-                    binding == null ? null : binding.currentMessage());
-            ToolExecutionService.ToolInvocationResult result = executionService.execute(
-                    ToolNames.GET_DEVICE_STATUS, rawInputJson, ctx, traceId, 0);
-            return map(result);
-        } catch (Exception unexpected) {
-            // 治理面理论不外抛（record 注释：payload 永不 null）；真外抛=不可预期异常，
-            // 按 BACKEND_FAIL 分档回包，绝不升级为协议层异常（§4.3）。
-            System.err.println("[d62-mcp] device delegation unexpected failure: "
-                    + unexpected.getClass().getName());
-            return new McpSchema.CallToolResult(DELEGATION_FAILURE_PAYLOAD, Boolean.TRUE);
-        }
+        return facade.handle(arguments);
     }
 
     /**
-     * 六行映射表（§4.4）的代码形态：终态 → {@code isError} 分档，载荷原样。
+     * 映射表唯一可读位（守卫按七值逐态断言方向，KP103 的纯函数形态）。
      *
-     * <p>枚举现态为七值（含 DISABLED，D182 实测修正任务书 F-19 的六值记载）：
-     * switch 穷尽七支且<b>无 default</b>——将来任何新增枚举值都会让本方法编译失败，
-     * 这是有意设计（新增值必须在这里显式决策，不许被 default 静默吞掉）。
-     * DISABLED 属"显式回断"失败族，与 DENIED/TIMEOUT 同档 {@code true}；
-     * 本代委派 T1 路径实测不可达该值（属其它工具位语义），入档仅为枚举封闭性。</p>
+     * <p>枚举现态为七值（含 DISABLED，D182 实测修正任务书 F-19 的六值记载）。<b>D62 起本方法
+     * 为纯转调</b>：真值实现上收至 {@link NativeToolMcpFacade#isErrorFor}，本类保留签名是为了
+     * 前代守卫的既有引用点不改。禁在两处各写一份 switch——那会让新增枚举值只在一处编译失败。</p>
      */
-    private static McpSchema.CallToolResult map(ToolExecutionService.ToolInvocationResult r) {
-        boolean error = isErrorFor(r.outcome());
-        String payload = r.payloadJson() != null ? r.payloadJson()
-                : DELEGATION_FAILURE_PAYLOAD;
-        return new McpSchema.CallToolResult(payload, error ? Boolean.TRUE : Boolean.FALSE);
-    }
-
-    /** 映射表唯一可读位（守卫按七值逐态断言方向，KP103 的纯函数形态）。 */
     static boolean isErrorFor(ToolOutcome outcome) {
-        return switch (outcome) {
-            case SUCCESS, EMPTY -> false;
-            case DENIED, INVALID_ARGS, BACKEND_FAIL, TIMEOUT, DISABLED -> true;
-        };
-    }
-
-    /**
-     * traceId 取值纪律（§8.2 注记）：装配路径必须给值（binding.traceId 非空即用它）；
-     * 无 binding 的演示形态用 "mcp-" + SHA-256(rawInputJson) 前 12 位——只含摘要，
-     * 禁拼任何身份明文，也禁留 null 造成审计断链。
-     */
-    private String resolveTraceId(String rawInputJson) {
-        if (binding != null && binding.traceId() != null && !binding.traceId().isBlank()) {
-            return binding.traceId();
-        }
-        return "mcp-" + digest12(rawInputJson);
-    }
-
-    private static String digest12(String raw) {
-        try {
-            byte[] d = MessageDigest.getInstance("SHA-256").digest(raw.getBytes(StandardCharsets.UTF_8));
-            StringBuilder hex = new StringBuilder(12);
-            for (byte b : d) {
-                if (hex.length() == 12) {
-                    break;
-                }
-                hex.append(Character.forDigit((b >> 4) & 0xF, 16)).append(Character.forDigit(b & 0xF, 16));
-            }
-            return hex.substring(0, 12);
-        } catch (NoSuchAlgorithmException impossible) {
-            throw new IllegalStateException("SHA-256 unavailable", impossible);
-        }
-    }
-
-    /** 构造期装载 schema 原文（UTF-8 逐字节）；资源缺失属装配错误，必须立即暴露（fail-fast）。 */
-    private static String loadSchemaResource() {
-        try (InputStream in = DeviceStatusMcpTool.class.getClassLoader()
-                .getResourceAsStream(SCHEMA_RESOURCE)) {
-            if (in == null) {
-                throw new IllegalStateException("schema resource missing: " + SCHEMA_RESOURCE);
-            }
-            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            throw new UncheckedIOException("schema resource unreadable: " + SCHEMA_RESOURCE, e);
-        }
-    }
-
-    /** description 逐字取 schema 文件内字段（§4.1）；缺失=契约被改坏，构造期即炸。 */
-    private String parseDescription(String schemaText) {
-        String description;
-        try {
-            description = json.readTree(schemaText).path("description").asText("");
-        } catch (Exception malformed) {
-            throw new IllegalStateException("schema resource malformed: " + SCHEMA_RESOURCE, malformed);
-        }
-        if (description.isBlank()) {
-            throw new IllegalStateException("schema description missing: " + SCHEMA_RESOURCE);
-        }
-        return description;
+        return NativeToolMcpFacade.isErrorFor(outcome);
     }
 }

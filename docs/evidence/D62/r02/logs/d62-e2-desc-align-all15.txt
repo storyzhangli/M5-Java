@@ -1,0 +1,440 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< org.ai.m5.qw:D62_MCP_NATIVE >---------------------
+[INFO] Building D62_MCP_NATIVE 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D62_MCP_NATIVE ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D62_MCP_NATIVE ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 28 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D62_MCP_NATIVE ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 414 source files with javac [debug parameters release 21] to target\classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[WARNING] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/logging/CachedBodyAccessLogFilter.java:[67,55] ContentCachingRequestWrapper(jakarta.servlet.http.HttpServletRequest) in org.springframework.web.util.ContentCachingRequestWrapper has been deprecated and marked for removal
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/NativeToolMcpFacade.java: Some input files use or override a deprecated API.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/NativeToolMcpFacade.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D62_MCP_NATIVE ---
+[INFO] Copying 12 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D62_MCP_NATIVE ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/test/java/com/zl/d62/mcp/McpBridgeFailClosedTest.java: Some input files use or override a deprecated API.
+[INFO] /E:/AI/project/AI-Learning-one/M5-Java/D62/D62_MCP_NATIVE/src/test/java/com/zl/d62/mcp/McpBridgeFailClosedTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D62_MCP_NATIVE ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.zl.d62.mcp.McpBridgeFailClosedTest
+14:33:45.087 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:33:45.183 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:33:47.215 [pool-2-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:33:47.368 [parallel-3] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+14:33:47.388 [boundedElastic-1] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:33:47.392 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+14:33:47.395 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+14:33:47.403 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+[d62-mcp-client] stage=bridge elapsedMs=17053681 pid=26080 outcome=BACKEND_FAIL exception=java.lang.RuntimeException elapsedMs=5
+F109-DUMP outcome=BACKEND_FAIL code=5000 ex=java.lang.RuntimeException
+14:33:47.403 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+14:33:47.403 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+14:33:47.473 [boundedElastic-1] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@5c28daae[Not completed, task = reactor.core.scheduler.SchedulerTask@2fb5d096] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@4504d271[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@5c28daae[Not completed, task = reactor.core.scheduler.SchedulerTask@2fb5d096] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@4504d271[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+14:33:47.506 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+14:33:47.552 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@4ffe45a3[Not completed, task = reactor.core.scheduler.SchedulerTask@4c2cd928] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@4504d271[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@4ffe45a3[Not completed, task = reactor.core.scheduler.SchedulerTask@4c2cd928] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@4504d271[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+REAP-DUMP[f10.9] #< CLIXML | REAPED=1 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="2"><TNRef RefId="0" /><MS><I64 N="SourceId">3</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+F107-DUMP noEnvelope outcome=BACKEND_FAIL code=null
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+14:33:51.391 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:33:51.465 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:33:53.411 [pool-9-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:33:53.520 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+14:33:53.539 [boundedElastic-2] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:33:53.540 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8698)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingMessages(StdioClientTransport.java:219)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:107)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[d62-mcp-client] stage=bridge elapsedMs=17059828 pid=26080 outcome=BACKEND_FAIL exception=java.lang.RuntimeException elapsedMs=1
+14:33:53.540 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+Caused by: java.lang.IllegalStateException: Sinks.many().unicast() sinks only allow a single Subscriber
+	at reactor.core.publisher.SinkManyUnicast.subscribe(SinkManyUnicast.java:426)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8891)
+	at reactor.core.publisher.Flux.subscribeWith(Flux.java:9012)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8856)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8780)
+	at reactor.core.publisher.Flux.subscribe(Flux.java:8723)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.handleIncomingErrors(StdioClientTransport.java:223)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:108)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+14:33:53.598 [boundedElastic-2] ERROR reactor.core.publisher.Operators -- Operator called default onErrorDropped
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@48ed7045[Not completed, task = reactor.core.scheduler.SchedulerTask@45fb7b09] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@4504d271[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+Caused by: java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@48ed7045[Not completed, task = reactor.core.scheduler.SchedulerTask@45fb7b09] rejected from java.util.concurrent.ScheduledThreadPoolExecutor@4504d271[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2081)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:841)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.delayedExecute(ScheduledThreadPoolExecutor.java:340)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.schedule(ScheduledThreadPoolExecutor.java:579)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor.submit(ScheduledThreadPoolExecutor.java:731)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.submit(Executors.java:790)
+	at reactor.core.scheduler.Schedulers.directSchedule(Schedulers.java:1390)
+	at reactor.core.scheduler.DelegateServiceScheduler.schedule(DelegateServiceScheduler.java:92)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.startInboundProcessing(StdioClientTransport.java:248)
+	at io.modelcontextprotocol.client.transport.StdioClientTransport.lambda$connect$1(StdioClientTransport.java:134)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:73)
+	at reactor.core.publisher.MonoRunnable.call(MonoRunnable.java:32)
+	at reactor.core.publisher.FluxSubscribeOnCallable$CallableSubscribeOnSubscription.run(FluxSubscribeOnCallable.java:228)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+14:33:53.659 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[f10.10] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.30 s -- in com.zl.d62.mcp.McpBridgeFailClosedTest
+[INFO] Running com.zl.d62.mcp.McpClientConfigMatrixTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.zl.d62.mcp.McpClientConfigMatrixTest
+[INFO] Running com.zl.d62.mcp.McpClientDisabledIdentityTest
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in com.zl.d62.mcp.McpClientDisabledIdentityTest
+[INFO] Running com.zl.d62.mcp.McpConfigAbsenceMatrixTest
+14:33:56.001 [main] INFO com.zl.d62.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+14:33:56.070 [main] INFO com.zl.d62.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.227 s -- in com.zl.d62.mcp.McpConfigAbsenceMatrixTest
+[INFO] Running com.zl.d62.mcp.McpDialogBridgeAuthTest
+14:33:56.145 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":24,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.193 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":13,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.210 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"mcp-b6460e88e3a9","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"DISABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":0,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.228 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":1,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.261 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":11,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.280 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":1,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.305 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"580c2655aa9f","argKeys":["deviceSerial","role","userId"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["role","userId"],"retryCount":null}
+14:33:56.327 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-24e55d2a2499","callerTenant":"OTHER-TENANT","effectiveScopeDigest":"737edb04bfaf","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+A4-DUMP crossTenantAdmin=SUCCESS payload={"origin":"CONVERSATION_PROFILE","sourceType":"USER_STATED","deviceSerial":"DEV-A1","deviceModel":"MX-3000","faultCode":null,"occurrenceInfo":null,"observedSymptoms":["�쳣��"]}
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.239 s -- in com.zl.d62.mcp.McpDialogBridgeAuthTest
+[INFO] Running com.zl.d62.mcp.McpDialogBridgeTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.zl.d62.mcp.McpDialogBridgeTest
+[INFO] Running com.zl.d62.mcp.McpPrincipalConsistencyGateTest
+[d62-mcp-client] stage=router elapsedMs=17063057 pid=26080 route=DENIED reason=trust-boundary kind=missing-identity bound=u-83355f24af69 dialog=u-null
+[d62-mcp-client] stage=router elapsedMs=17063062 pid=26080 route=DENIED reason=trust-boundary kind=missing-identity bound=u-83355f24af69 dialog=u-null
+[d62-mcp-client] stage=router elapsedMs=17063078 pid=26080 route=DENIED reason=trust-boundary kind=missing-binding-config bound=u-e3b0c44298fc dialog=u-d02711262cc6
+[d62-mcp-client] stage=router elapsedMs=17063083 pid=26080 route=DENIED reason=trust-boundary kind=missing-binding-config bound=u-0aad7da77d2e dialog=u-d02711262cc6
+[d62-mcp-client] stage=router elapsedMs=17063093 pid=26080 route=PASS mode=RUNTIME reason=access-disabled
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.445 s -- in com.zl.d62.mcp.McpPrincipalConsistencyGateTest
+[INFO] Running com.zl.d62.mcp.McpPrincipalTrustBoundaryTest
+14:33:56.838 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"268c999bdf35","argKeys":["deviceSerial","tenantId","deptId","ownerId"],"outcome":"DENIED","errorCode":"4030","durationMs":2,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["tenantId","deptId","ownerId"],"retryCount":null}
+14:33:56.861 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-deptB","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-20d65d5f4b0f","callerTenant":"D62E2E","effectiveScopeDigest":"b28821015f4c","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.873 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-deptB","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-20d65d5f4b0f","callerTenant":"D62E2E","effectiveScopeDigest":"b28821015f4c","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.895 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.910 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"7db1e3b7042e","argKeys":["deviceSerial","tenantId"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["tenantId"],"retryCount":null}
+14:33:56.925 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.939 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"150cc18ede77","argKeys":["deviceSerial","deptId"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["deptId"],"retryCount":null}
+14:33:56.954 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.966 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"68c61f2d54ea","argKeys":["deviceSerial","deviceScopes"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["deviceScopes"],"retryCount":null}
+14:33:56.979 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:56.991 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"1bbf5cc36469","argKeys":["deviceSerial","role"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["role"],"retryCount":null}
+14:33:57.004 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.018 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"8966283b1a1f","argKeys":["deviceSerial","userId"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["userId"],"retryCount":null}
+14:33:57.031 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.044 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"95663d881c9f","argKeys":["deviceSerial","ownerId"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["ownerId"],"retryCount":null}
+14:33:57.058 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.069 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"695d2627aad3","argKeys":["deviceSerial","sessionId"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["sessionId"],"retryCount":null}
+14:33:57.081 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"6ae3c64e18d9","argKeys":["deviceSerial","userId","role"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["role","userId"],"retryCount":null}
+14:33:57.100 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":5,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.111 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-trust-boundary","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"0f2587af6004","argKeys":["deviceSerial","userId","sessionId"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["userId","sessionId"],"retryCount":null}
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.544 s -- in com.zl.d62.mcp.McpPrincipalTrustBoundaryTest
+[INFO] Running com.zl.d62.mcp.McpToolAllowlistAndRedactionTest
+14:33:57.378 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"BACKEND_FAIL","errorCode":"5000","durationMs":2,"resultBytes":81,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":2,"ignoredIdentityKeys":null,"retryCount":1}
+14:33:57.394 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-allowlist","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.407 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-allowlist","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"3db8d8b3c671","argKeys":["deviceSerial","userId"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":["userId"],"retryCount":null}
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=2 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+14:33:57.447 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-allowlist","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.458 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-f5","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"ee4e07738aa8","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":75,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.467 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-f5","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"DISABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"ad2f7775511e","argKeys":["deviceSerial"],"outcome":"EMPTY","errorCode":null,"durationMs":0,"resultBytes":137,"resultCount":0,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.475 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-f5","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":null,"callerTenant":null,"effectiveScopeDigest":null,"argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"DENIED","errorCode":"4030","durationMs":0,"resultBytes":104,"resultCount":null,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d62-mcp] server started transport=stdio tools=2 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in com.zl.d62.mcp.McpToolAllowlistAndRedactionTest
+[INFO] Running com.zl.d62.mcp.McpToolTurnRouterR2Test
+[d62-mcp-client] stage=router elapsedMs=17063784 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063789 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063810 pid=26080 route=BACKEND_FAIL reason=bridge-unavailable lastFailure=java.io.IOException: spawn refused
+[d62-mcp-client] stage=router elapsedMs=17063817 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063825 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063831 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063833 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063834 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063835 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063835 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.zl.d62.mcp.McpToolTurnRouterR2Test
+[INFO] Running com.zl.d62.mcp.McpTrustBoundaryFailClosedTest
+[d62-mcp-client] stage=router elapsedMs=17063861 pid=26080 route=DENIED reason=trust-boundary kind=missing-binding-config bound=u-null dialog=u-447a51770f86
+[d62-mcp-client] stage=router elapsedMs=17063865 pid=26080 route=DENIED reason=trust-boundary kind=missing-binding-config bound=u-e3b0c44298fc dialog=u-447a51770f86
+[d62-mcp-client] stage=router elapsedMs=17063869 pid=26080 route=DENIED reason=trust-boundary kind=missing-binding-config bound=u-447a51770f86 dialog=u-447a51770f86
+[d62-mcp-client] stage=router elapsedMs=17063873 pid=26080 route=DENIED reason=trust-boundary kind=missing-binding-config bound=u-null dialog=u-447a51770f86
+[d62-mcp-client] stage=router elapsedMs=17063877 pid=26080 route=PASS mode=RUNTIME reason=access-unprovisioned
+[d62-mcp-client] stage=router elapsedMs=17063885 pid=26080 route=DENIED reason=trust-boundary kind=tenant bound=u-447a51770f86 dialog=u-447a51770f86
+[d62-mcp-client] stage=router elapsedMs=17063893 pid=26080 route=DENIED reason=trust-boundary kind=missing-identity bound=u-447a51770f86 dialog=u-null
+[d62-mcp-client] stage=router elapsedMs=17063897 pid=26080 route=DENIED reason=trust-boundary kind=missing-identity bound=u-447a51770f86 dialog=u-null
+[d62-mcp-client] stage=router elapsedMs=17063901 pid=26080 route=DENIED reason=trust-boundary kind=missing-identity bound=u-447a51770f86 dialog=u-null
+[d62-mcp-client] stage=router elapsedMs=17063902 pid=26080 route=DENIED reason=trust-boundary kind=missing-identity bound=u-447a51770f86 dialog=u-447a51770f86
+[d62-mcp-client] stage=router elapsedMs=17063908 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063908 pid=26080 route=DENIED reason=trust-boundary kind=tenant bound=u-447a51770f86 dialog=u-447a51770f86
+[d62-mcp-client] stage=router elapsedMs=17063909 pid=26080 route=DENIED reason=trust-boundary kind=missing-identity bound=u-447a51770f86 dialog=u-null
+[d62-mcp-client] stage=router elapsedMs=17063918 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063925 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063926 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063926 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063927 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063927 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063928 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063928 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063929 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063929 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063930 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063930 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063931 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063932 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063933 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063934 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063934 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063935 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063936 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063936 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063937 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp-client] stage=router elapsedMs=17063944 pid=26080 route=DENIED reason=trust-boundary kind=user bound=u-447a51770f86 dialog=u-bbdcbc095e50
+[d62-mcp] stdio route=DENIED reason=principal-cross-binding tool=get_device_status bound=u-8a3182eb5279
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.181 s -- in com.zl.d62.mcp.McpTrustBoundaryFailClosedTest
+[INFO] Running com.zl.d62.mcp.NativeToolMcpConsistencyTest
+[d62-mcp] arguments serialization failed tool=query_spare_stock ex=com.fasterxml.jackson.databind.exc.InvalidDefinitionException
+14:33:57.769 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-n9-native","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":2,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+14:33:57.773 [main] INFO TOOL_CALL -- {"event":"TOOL_CALL","traceId":"d62-fixture-trace-0001","requestId":null,"toolName":"get_device_status","riskLevel":"R1","authzMode":"ENABLED","callerUser":"u-a2b3dc311d03","callerTenant":"D62E2E","effectiveScopeDigest":"efc47569009a","argsDigest":"b6460e88e3a9","argKeys":["deviceSerial"],"outcome":"SUCCESS","errorCode":null,"durationMs":1,"resultBytes":183,"resultCount":1,"dataOrigin":"DERIVED","dataSource":"conversation_projection","deadlineMs":5000,"attempt":1,"ignoredIdentityKeys":null,"retryCount":null}
+[d62-mcp] stdio route=DENIED reason=principal-cross-binding tool=query_spare_part bound=u-null
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 s -- in com.zl.d62.mcp.NativeToolMcpConsistencyTest
+[INFO] Running com.zl.d62.mcp.NativeToolsAssemblyGuardTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.zl.d62.mcp.NativeToolsAssemblyGuardTest
+[INFO] Running com.zl.d62.mcp.NativeToolsRealProcessTest
+14:33:57.974 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:33:58.055 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:34:00.254 [pool-29-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:34:00.410 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[p2] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+14:34:02.383 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:34:02.451 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:34:06.225 [pool-32-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:34:06.482 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[p3] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+14:34:08.278 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server starting.
+14:34:08.340 [boundedElastic-3] INFO io.modelcontextprotocol.client.transport.StdioClientTransport -- MCP server started
+14:34:11.946 [pool-35-thread-1] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2024-11-05, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d62-local-server, title=null, version=1.0.0] and Instructions null
+14:34:12.082 [ForkJoinPool.commonPool-worker-1] WARN io.modelcontextprotocol.client.transport.StdioClientTransport -- Process terminated with code 1
+REAP-DUMP[p1] #< CLIXML | REAPED=0 | <Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>???????????????�</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.99 s -- in com.zl.d62.mcp.NativeToolsRealProcessTest
+[INFO] Running com.zl.d62.mcp.NativeToolsRegistrationTest
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=7 resources=0 prompts=0 nativeEnabled=true nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=2 resources=0 prompts=0 nativeEnabled=true nativeHidden=[get_device_status(allowlist), search_fault_manual(allowlist), query_maintenance_ticket(allowlist), query_spare_part(allowlist), create_ticket_draft(allowlist)] pid=26080
+[d62-mcp] server closed gracefully
+[d62-mcp] server started transport=stdio tools=1 resources=0 prompts=0 nativeEnabled=false nativeHidden=[] pid=26080
+[d62-mcp] server closed gracefully
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in com.zl.d62.mcp.NativeToolsRegistrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 150, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:16 min
+[INFO] Finished at: 2026-12-15T14:34:14+08:00
+[INFO] ------------------------------------------------------------------------

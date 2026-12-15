@@ -5,16 +5,23 @@ import com.zl.d62.access.AccessProperties;
 import com.zl.d62.access.AuthContext;
 import com.zl.d62.access.AuthPrincipal;
 import com.zl.d62.access.AuthPrincipalRepository;
+import com.zl.d62.knowledge.KnowledgeCorpus;
 import com.zl.d62.mcp.DeviceStatusMcpTool;
+import com.zl.d62.mcp.FaultManualResourceProvider;
 import com.zl.d62.mcp.McpLocalProperties;
 import com.zl.d62.mcp.McpPrincipalBinding;
+import com.zl.d62.mcp.NativeToolMcpFacade;
 import com.zl.d62.tool.ToolExecutionService;
+import com.zl.d62.tool.meta.ToolDescriptor;
+import org.springframework.core.env.Environment;
 import io.modelcontextprotocol.json.McpJsonDefaults;
 import org.springframework.boot.Banner;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -63,12 +70,32 @@ public final class McpServerProductionAssembly implements AutoCloseable {
     private final DeviceStatusMcpTool deviceTool;
     private final McpPrincipalBinding binding;
 
+    /** D62 R2-①：业务工具门面集合（已按三态开关键与 T1 重叠去重过滤），供七参 start。 */
+    private final List<NativeToolMcpFacade> nativeTools;
+
+    /** D62 R2-①：资源面委派件（带身份门禁五参构造）；{@code resource.enabled=false} 时为 null。 */
+    private final FaultManualResourceProvider resourceProvider;
+
     private McpServerProductionAssembly(ConfigurableApplicationContext context,
                                         DeviceStatusMcpTool deviceTool,
-                                        McpPrincipalBinding binding) {
+                                        McpPrincipalBinding binding,
+                                        List<NativeToolMcpFacade> nativeTools,
+                                        FaultManualResourceProvider resourceProvider) {
         this.context = context;
         this.deviceTool = deviceTool;
         this.binding = binding;
+        this.nativeTools = List.copyOf(nativeTools);
+        this.resourceProvider = resourceProvider;
+    }
+
+    /** D62 R2-①：门面集合只读视图（装配方无从在此改写注册面）。 */
+    public List<NativeToolMcpFacade> nativeTools() {
+        return nativeTools;
+    }
+
+    /** D62 R2-①：资源面委派件（可为 null＝未开启）。 */
+    public FaultManualResourceProvider resourceProvider() {
+        return resourceProvider;
     }
 
     /** 已装配的委派件（进 {@code McpLocalServer.start} 六参/四参重载的唯一新物料）。 */
@@ -87,13 +114,32 @@ public final class McpServerProductionAssembly implements AutoCloseable {
      * <p>顺序是刻意的：身份闸在容器闸之前——键未绑定属"配置性拒绝"，不值得为其
      * 支付一次 Spring 启动成本，也不该把配置错误混进容器异常族。</p>
      */
+    /**
+     * 拒装消息的可判读前缀＝实际触发生产装配的开关名（R2-① 三闸或后，身份前提不再只属 device-tool）。
+     *
+     * <p>选择顺序与 {@code McpLocalServerMain} 的装配判据一致：device-tool → native-tools → resource。
+     * 三态全关时本函数不可达（那条路径根本不走生产装配），故不额外兜底。</p>
+     */
+    private static String assemblyTrigger(McpLocalProperties props) {
+        if (props.getDeviceTool().isEnabled()) {
+            return "device-tool.enabled=true";
+        }
+        if (props.getNativeTools().isEnabled()) {
+            return "native-tools.enabled=true";
+        }
+        return "resource.enabled=true";
+    }
+
     public static McpServerProductionAssembly assemble(McpLocalProperties props) {
         McpLocalProperties.DeviceTool dt = props.getDeviceTool();
         if (dt.getBindUserId().isBlank() || dt.getBindTenantId().isBlank()) {
             throw new AssemblyRefusal(
-                    "device-tool.enabled=true 但 app.mcp.device-tool.bind-user-id/bind-tenant-id"
-                            + " 未带外绑定——生产装配拒绝无身份委派（任务书⑤：身份只能宿主侧注入，"
-                            + "禁模型 arguments 传身份）");
+                    // 前缀必须是实际触发装配的开关名：k3 格13 与运维排障都按"消息以开关名起始"判读，
+                    // 中文起句会破坏该机器可判读契约（R2 全量曾因此红，此处为回归修复而非文案偏好）。
+                    assemblyTrigger(props)
+                            + " 开启即需宿主带外绑定身份，但 app.mcp.device-tool.bind-user-id/bind-tenant-id 未给值"
+                            + "（device-tool／native-tools／resource 任一开启都构成此前提）——"
+                            + "拒绝无身份委派（任务书⑤：身份只能宿主侧注入，禁模型 arguments 传身份）");
         }
         // 最小容器：NONE 型 Web（零端口，DoD-2）+ 日志钉到 stderr（Stdio 信道纯净，KP88）
         // + 只读场景关掉 MCP 客户端桥（子进程自身不再向下游 spawn，防环）。
@@ -113,7 +159,9 @@ public final class McpServerProductionAssembly implements AutoCloseable {
                         "--app.access.enabled=true",
                         "--app.mcp.enabled=true",
                         "--app.mcp.transport=" + props.getTransport(),
-                        "--app.mcp.device-tool.enabled=true",
+                        // D62 R2-① 修正：透传实际值而非硬编码 true——若仅为 native-tools/resource 走装配，
+                        // 强行打开 device-tool 会让 T1 与门面集合重名，撞 McpLocalServer 的重复名拒启闸。
+                        "--app.mcp.device-tool.enabled=" + dt.isEnabled(),
                         // 身份来源仍是带外键位：容器参数与本方法入参同源（宿主 -D 注入），
                         // 这里只做透传声明，不在装配位另读环境变量。
                         "--app.mcp.device-tool.bind-user-id=" + dt.getBindUserId(),
@@ -160,7 +208,62 @@ public final class McpServerProductionAssembly implements AutoCloseable {
                 dt.getBindSessionId().isBlank() ? null : dt.getBindSessionId(), null);
         DeviceStatusMcpTool deviceTool = new DeviceStatusMcpTool(
                 McpJsonDefaults.getMapper(), executionService, binding);
-        return new McpServerProductionAssembly(ctx, deviceTool, binding);
+
+        // ===== D62 R2-①：门面集合装配（真实容器单例＋宿主绑定身份，无第二执行通道）=====
+        // 注册面过滤在此完成，McpLocalServer 只做收口校验——因为"哪支工具在业务上可用"
+        // 属容器配置事实（app.tool.tN.enabled），mcp 包按 D183/G-2 不得读这些数据访问面。
+        List<NativeToolMcpFacade> natives = new ArrayList<>();
+        McpLocalProperties.NativeTools nt = props.getNativeTools();
+        for (ToolDescriptor d : selectFacadeDescriptors(nt, dt.isEnabled(), ctx.getEnvironment())) {
+            natives.add(new NativeToolMcpFacade(
+                    d, McpJsonDefaults.getMapper(), executionService, binding));
+        }
+        // 资源面必须走带门禁的五参构造（三参构造已降为包私有，跨包无法绕过——编译期即锁）。
+        FaultManualResourceProvider resources = props.getResource().isEnabled()
+                ? new FaultManualResourceProvider(McpJsonDefaults.getMapper(),
+                        ctx.getBean(KnowledgeCorpus.class), props.getResource().getMaxChars(),
+                        access, binding)
+                : null;
+        System.err.println("[d62-mcp] assembly natives=" + natives.size()
+                + " exposeDisabled=" + nt.isExposeDisabled()
+                + " allowlistSize=" + nt.getAllowlist().size()
+                + " resources=" + (resources == null ? 0 : 1));
+        return new McpServerProductionAssembly(ctx, deviceTool, binding, natives, resources);
+    }
+
+    /**
+     * 门面集合的工具筛选决策（D62 R2-①，抽为纯函数以便不起容器即能断言过滤真值）。
+     *
+     * <p>两条规则：①<b>T1 去重</b>——{@code device-tool} 已代表设备查询工具时门面不重复注册
+     * （否则撞 {@code McpLocalServer} 的重复名拒启）；②<b>禁用态不暴露</b>——三态开关键为 false
+     * 且 {@code expose-disabled=false} 的工具不进 {@code tools/list}，消除"注册一支必然回 DISABLED
+     * 的假能力"（D260 结案）。{@code expose-disabled=true} 时保留注册，由调用方显式选择
+     * "可见但会回断"的运维形态。</p>
+     *
+     * @param nt                native-tools 配置段（null 或关闭＝空集合）
+     * @param deviceToolEnabled device-tool 是否开启（决定 T1 是否已被代表）
+     * @param environment       容器环境（三态开关键的唯一读取口）
+     * @return 应装配的描述符（{@code ToolDescriptor.all()} 的保序子集）
+     */
+    static List<ToolDescriptor> selectFacadeDescriptors(McpLocalProperties.NativeTools nt,
+                                                        boolean deviceToolEnabled,
+                                                        Environment environment) {
+        if (nt == null || !nt.isEnabled()) {
+            return List.of();
+        }
+        List<ToolDescriptor> picked = new ArrayList<>();
+        for (ToolDescriptor d : ToolDescriptor.all()) {
+            if (deviceToolEnabled && d == ToolDescriptor.T1) {
+                continue;
+            }
+            if (d.hasEnabledKey() && !nt.isExposeDisabled()
+                    && !Boolean.TRUE.equals(environment.getProperty(
+                            d.enabledKey(), Boolean.class, false))) {
+                continue;
+            }
+            picked.add(d);
+        }
+        return picked;
     }
 
     /**

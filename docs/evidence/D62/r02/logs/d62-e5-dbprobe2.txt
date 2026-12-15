@@ -1,0 +1,25 @@
+SQL> SELECT COUNT(*) AS n FROM chat_session
+   | n=2604
+   rows<=1
+SQL> SELECT COUNT(*) AS n FROM chat_message
+   | n=5168
+   rows<=1
+SQL> SELECT s.session_id, COUNT(m.id) AS msgs FROM chat_session s LEFT JOIN chat_message m ON m.session_id=s.session_id GROUP BY s.session_id ORDER BY msgs DESC LIMIT 6
+   | session_id=07c1a5f02d4f4241b106c647b4a10ab6 msgs=4
+   | session_id=0f6b9a1a42ca4452a9c518698e8f7fbf msgs=4
+   | session_id=0872a553bc964d4f9707e7d1e1dfffed msgs=4
+   | session_id=076a87bc0d0c4c23b04128059e583a6a msgs=4
+   | session_id=0ad6005f2549406fa3e2aacccaf424b4 msgs=4
+   | session_id=01a53ccd8a024d2bbfc412ffcfeabb0d msgs=4
+   rows<=6
+SQL> SELECT COUNT(*) AS with_device_marker FROM chat_message WHERE content LIKE '%DEV-A1%'
+   | with_device_marker=0
+   rows<=1
+SQL> SELECT part_code, availability, quantity, quantity_unit FROM one_spare_stock LIMIT 3
+   rows<=0
+SQL> SELECT draft_id, draft_status, user_id, fault_code FROM one_ticket_draft ORDER BY id DESC LIMIT 4
+   | draft_id=D54E2EDRAFT0003 draft_status=APPROVED user_id=d54e2eUser fault_code=E-IDEMP
+   | draft_id=D54E2EDRAFT0002 draft_status=REJECTED user_id=d54e2eUser fault_code=E-SERVO
+   | draft_id=D54E2EDRAFT0001 draft_status=APPROVED user_id=d54e2eUser fault_code=E-CANBUS
+   rows<=3
+END=OK

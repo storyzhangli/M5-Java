@@ -110,6 +110,27 @@ public final class McpLocalServer implements AutoCloseable {
                                        DeviceStatusMcpTool deviceTool,
                                        FaultManualResourceProvider resourceProvider,
                                        EquipmentPromptProvider promptProvider) {
+        return start(props, in, out, deviceTool, resourceProvider, promptProvider,
+                java.util.List.of());
+    }
+
+    /**
+     * 七参装配重载（D62 需求 R1「将 MCP 接入主业务工具集」；既有六参改为委托，签名与行为零变化）。
+     *
+     * <p>{@code nativeTools} 是<b>已装配好的门面集合</b>，装配方（{@code McpServerProductionAssembly}
+     * ／测试夹具）决定集合内容，本类只负责三件事：①总闸与集合的非空互斥校验（禁静默组合）；
+     * ②白名单过滤；③<b>重复名拒启</b>。工具差异（名字／schema／描述／委派）全在
+     * {@link NativeToolMcpFacade} 内部按 {@code ToolDescriptor} 取值，本类<b>不出现任何工具名字面量</b>
+     * ——否则就是「MCP 侧另写一套清单」。</p>
+     *
+     * <p><b>恒等锚（DoD-2）</b>：{@code app.mcp.native-tools.enabled=false}（默认）且传入空集合时，
+     * 本节整体不执行，注册面与 D61 终态逐帧恒等（tools 恰 1 或 2 件，取决于 device-tool 开关）。</p>
+     */
+    public static McpLocalServer start(McpLocalProperties props, InputStream in, OutputStream out,
+                                       DeviceStatusMcpTool deviceTool,
+                                       FaultManualResourceProvider resourceProvider,
+                                       EquipmentPromptProvider promptProvider,
+                                       java.util.List<NativeToolMcpFacade> nativeTools) {
         props.validate();
         if (props.getDeviceTool().isEnabled() && deviceTool == null) {
             throw new IllegalStateException(
@@ -131,6 +152,17 @@ public final class McpLocalServer implements AutoCloseable {
                     "app.mcp.resource/prompt.enabled=true 但总开关 app.mcp.enabled=false"
                             + "（三重阻塞语义：子开关开而总开关关属静默组合，拒启，§7.2-3）");
         }
+        // ===== D62 R1 两闸（对齐 device-tool/resource 既有拒启形态，禁任何静默组合）=====
+        if (props.getNativeTools().isEnabled() && (nativeTools == null || nativeTools.isEmpty())) {
+            throw new IllegalStateException(
+                    "app.mcp.native-tools.enabled=true 需要装配方传入非空门面集合（缺集合而照常启动"
+                            + "即「配置显示已开启、实际未暴露」的假暴露，对齐 §7.2 约束①）");
+        }
+        if (!props.getNativeTools().isEnabled() && nativeTools != null && !nativeTools.isEmpty()) {
+            throw new IllegalStateException(
+                    "app.mcp.native-tools.enabled=false 但传入 " + nativeTools.size()
+                            + " 个门面（子开关关而委派件已装配属静默组合，拒启，对齐 §7.2-3）");
+        }
 
         // KP86：JSON 映射唯一入口。mcp-json-jackson2 内 json.jackson 与 json.jackson2 双轨包并存，
         // 而 META-INF/services 只注册 jackson2 —— 直接 new 旧包实现类属"能编译但走未注册路径"（D148）。
@@ -141,15 +173,40 @@ public final class McpLocalServer implements AutoCloseable {
                 : new StdioServerTransportProvider(mapper, in, out);
 
         OneLineRuntimeStatusTool tool = new OneLineRuntimeStatusTool(mapper);
-        McpServerFeatures.SyncToolSpecification spec =
-                new McpServerFeatures.SyncToolSpecification(tool.toolDefinition(),
-                        (exchange, arguments) -> tool.handle(arguments));
+        // 注册表唯一装配点（§8.1）：所有工具一律进同一 specs 表，"注册了几只"只由本方法回答。
+        java.util.List<McpServerFeatures.SyncToolSpecification> specs =
+                new java.util.ArrayList<>();
+        specs.add(new McpServerFeatures.SyncToolSpecification(tool.toolDefinition(),
+                (exchange, arguments) -> tool.handle(arguments)));
 
         // 第二只工具：门面委派件（开关关=不装配，行为与 D56 逐帧恒等；§4.2 装配形态）。
-        McpServerFeatures.SyncToolSpecification deviceSpec = null;
         if (props.getDeviceTool().isEnabled()) {
-            deviceSpec = new McpServerFeatures.SyncToolSpecification(deviceTool.toolDefinition(),
-                    (exchange, arguments) -> deviceTool.handle(arguments));
+            specs.add(new McpServerFeatures.SyncToolSpecification(deviceTool.toolDefinition(),
+                    (exchange, arguments) -> deviceTool.handle(arguments)));
+        }
+
+        // D62 R1：业务工具门面入表。总闸关闭态本节不执行（恒等锚）。
+        java.util.List<String> nativeHidden = new java.util.ArrayList<>();
+        if (props.getNativeTools().isEnabled()) {
+            for (NativeToolMcpFacade facade : nativeTools) {
+                if (!props.getNativeTools().isAllowed(facade.toolName())) {
+                    // 白名单未放行＝刻意不暴露，必须留痕，禁与"装配方没传"混为一谈。
+                    nativeHidden.add(facade.toolName() + "(allowlist)");
+                    continue;
+                }
+                specs.add(new McpServerFeatures.SyncToolSpecification(facade.toolDefinition(),
+                        (exchange, arguments) -> facade.handle(arguments)));
+            }
+        }
+
+        // 重复名拒启：device-tool 与 native-tools 在 T1 上天然重叠（两者都指向 get_device_status）。
+        // SDK 侧后注册者语义未实测，禁依赖覆盖行为——重叠一律装配期暴露。
+        java.util.Set<String> registeredNames = new java.util.HashSet<>();
+        for (McpServerFeatures.SyncToolSpecification s : specs) {
+            if (!registeredNames.add(s.tool().name())) {
+                throw new IllegalStateException("MCP 工具名重复注册: " + s.tool().name()
+                        + "（device-tool 与 native-tools 覆盖面重叠时须由装配方去重，禁依赖 SDK 覆盖行为）");
+            }
         }
 
         // C6 能力声明拼装：关闭态与 D57 终态逐帧恒等（§5.5 五项恒等的能力面对象）。
@@ -167,20 +224,20 @@ public final class McpLocalServer implements AutoCloseable {
                 .requestTimeout(Duration.ofMillis(props.getServer().getRequestTimeoutMs()))
                 // D150：本开关对未知工具行为无差异，取配置值仅为贯通键位，不参与任何行为断言。
                 .strictToolNameValidation(props.getServer().isStrictToolNameValidation())
-                .jsonMapper(mapper);
-        var withTools = (deviceSpec == null ? builder.tools(spec) : builder.tools(spec, deviceSpec));
+                .jsonMapper(mapper)
+                .tools(specs);
         // §7.2 定案：关闭态**不调用** resources/prompts 臂（"传空集合是否仍声明能力"属
         // SDK 未实测语义，禁入关闭态路径——§5.5 与 D57 逐帧恒等由此保证）。
         McpSyncServer built;
         if (props.getResource().isEnabled() && props.getPrompt().isEnabled()) {
-            built = withTools.resources(resourceSpecs(resourceProvider))
+            built = builder.resources(resourceSpecs(resourceProvider))
                     .prompts(promptSpecs(promptProvider)).build();
         } else if (props.getResource().isEnabled()) {
-            built = withTools.resources(resourceSpecs(resourceProvider)).build();
+            built = builder.resources(resourceSpecs(resourceProvider)).build();
         } else if (props.getPrompt().isEnabled()) {
-            built = withTools.prompts(promptSpecs(promptProvider)).build();
+            built = builder.prompts(promptSpecs(promptProvider)).build();
         } else {
-            built = withTools.build();
+            built = builder.build();
         }
 
         // instructions 允许显式留空；非空才调用，避免把空串写进协议字段造成"有说明但为空"的歧义。
@@ -195,6 +252,8 @@ public final class McpLocalServer implements AutoCloseable {
                         ? resourceProvider.resourceDefinitions().size() : McpLocalSpec.RESOURCE_COUNT_DEFAULT)
                 + " prompts=" + (props.getPrompt().isEnabled()
                         ? promptProvider.promptDefinitions().size() : McpLocalSpec.PROMPT_COUNT_DEFAULT)
+                + " nativeEnabled=" + props.getNativeTools().isEnabled()
+                + " nativeHidden=" + nativeHidden
                 + " pid=" + ProcessHandle.current().pid());
         return new McpLocalServer(built);
     }

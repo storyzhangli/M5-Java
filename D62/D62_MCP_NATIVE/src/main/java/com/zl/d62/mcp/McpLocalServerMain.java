@@ -88,7 +88,12 @@ public final class McpLocalServerMain {
         // 关闭态整段旁路，R01 行为逐行恒等（DoD-10）。
         McpLocalServer server;
         com.zl.d62.config.McpServerProductionAssembly assembly = null;
-        if (props.getDeviceTool().isEnabled()) {
+        // D62 R2-①：门面集合与资源面同样依赖容器单例（ToolExecutionService／KnowledgeCorpus）与
+        // 宿主绑定身份，故三者任一开启即走生产装配；全关时本分支整段旁路，R01 行为逐行恒等。
+        boolean needsProductionAssembly = props.getDeviceTool().isEnabled()
+                || props.getNativeTools().isEnabled()
+                || props.getResource().isEnabled();
+        if (needsProductionAssembly) {
             try {
                 assembly = com.zl.d62.config.McpServerProductionAssembly.assemble(props);
             } catch (com.zl.d62.config.McpServerProductionAssembly.AssemblyRefusal refusal) {
@@ -102,10 +107,14 @@ public final class McpLocalServerMain {
                 System.exit(5);
                 return;
             }
-            server = McpLocalServer.start(props, null, null, assembly.deviceTool());
+            // 七参 start：门面集合与资源委派件都来自装配位，本类不再自建任何工具清单。
+            server = McpLocalServer.start(props, null, null, assembly.deviceTool(),
+                    assembly.resourceProvider(), null, assembly.nativeTools());
             System.err.println("[d62-mcp] production-assembled pid=" + ProcessHandle.current().pid()
                     + " bindTrace=" + com.zl.d62.config.McpServerProductionAssembly
-                            .sanitize(assembly.binding().traceId()));
+                            .sanitize(assembly.binding().traceId())
+                    + " natives=" + assembly.nativeTools().size()
+                    + " resources=" + (assembly.resourceProvider() == null ? 0 : 1));
         } else {
             server = McpLocalServer.start(props, null, null);
         }

@@ -50,6 +50,12 @@ public class McpLocalProperties {
     /** {@code app.mcp.prompt.*}—— 新增（任务书 §6.2；默认关闭，形态同 resource）。 */
     private final Prompt prompt = new Prompt();
 
+    /**
+     * app.mcp.native-tools.* —— D62 新增（需求 R1「将 MCP 接入主业务工具集」）。
+     * 默认关闭＝MCP 注册面与 D61 终态逐帧恒等（DoD-2 的锚）；开启须经装配方传入门面集合。
+     */
+    private final NativeTools nativeTools = new NativeTools();
+
     /** {@code app.mcp.server.*}。 */
     public static class Server {
         private String name = McpLocalSpec.SERVER_NAME;
@@ -297,11 +303,77 @@ public class McpLocalProperties {
      * <p>刻意<b>不校验</b> {@code client.command} 是否存在：manual 模式下该值仅在演示时用到，
      * 把它升级成启动门禁会让"只是没配演示命令"变成"应用起不来"，属建议级规范被误升为强制项。</p>
      */
+    /**
+     * app.mcp.native-tools.*（D62 需求 R1 ＋ 裁决 C）。
+     *
+     * <p>三键语义：enabled＝总闸（默认 false，关闭态注册面与 D61 恒等）；
+     * exposeDisabled＝是否把三态开关已关的工具（T3/T4/T5/T6）也写进 tools/list
+     * （裁决 C 定为默认 false＝不注册，理由：跨进程协议下暴露一支必然回断的工具属假能力）；
+     * allowlist＝在册名白名单，空＝按总闸暴露全部在册。</p>
+     *
+     * <p><b>本类不持有工具名清单</b>——合法名集合唯一来自
+     * {@code com.zl.d62.tool.meta.ToolDescriptor}（H16 单一真值源），本内类只做值域校验；
+     * 在 mcp 包另抄一份六元素名单本身就是「第二套逻辑」的一种。</p>
+     */
+    public static class NativeTools {
+        private boolean enabled = false;
+
+        private boolean exposeDisabled = false;
+
+        private java.util.List<String> allowlist = java.util.List.of();
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+
+        public boolean isExposeDisabled() {
+            return exposeDisabled;
+        }
+
+        public void setExposeDisabled(boolean exposeDisabled) {
+            this.exposeDisabled = exposeDisabled;
+        }
+
+        public java.util.List<String> getAllowlist() {
+            return allowlist;
+        }
+
+        public void setAllowlist(java.util.List<String> allowlist) {
+            this.allowlist = allowlist == null ? java.util.List.of() : allowlist;
+        }
+
+        /** 白名单是否放行该工具名（空表＝全放行，非空＝精确匹配，禁前缀与通配）。 */
+        public boolean isAllowed(String toolName) {
+            if (allowlist == null || allowlist.isEmpty()) {
+                return true;
+            }
+            return allowlist.contains(toolName);
+        }
+
+        /** 白名单是否为空表形态（装配诊断需区分「全放行」与「显式列举」）。 */
+        public boolean isAllowlistEmpty() {
+            return allowlist == null || allowlist.isEmpty();
+        }
+    }
     public void validate() {
         if (transport == null || !McpLocalSpec.TRANSPORT_STDIO.equalsIgnoreCase(transport.trim())) {
             throw new IllegalStateException("app.mcp.transport 本代仅支持 '" + McpLocalSpec.TRANSPORT_STDIO
                     + "'（Stdio 零端口），实际取值: " + transport
                     + "。HTTP 系传输需先解 D154 servlet-api 落差，不在本代范围。");
+        }
+        // ===== D62 native-tools 尺（G-18 前置：白名单拼错名禁静默失效）=====
+        // 在册集合唯一来源是 ToolDescriptor 登记表；此处用全限定名引用，避免 mcp 包出现第二份名单。
+        if (nativeTools.isEnabled() && !nativeTools.isAllowlistEmpty()) {
+            for (String n : nativeTools.getAllowlist()) {
+                if (com.zl.d62.tool.meta.ToolDescriptor.of(n) == null) {
+                    throw new IllegalStateException("app.mcp.native-tools.allowlist 含未在册工具名: " + n
+                            + "（合法名集合唯一来源=ToolDescriptor.names()，拼错名一律拒启，禁静默忽略）");
+                }
+            }
         }
         if (server.getRequestTimeoutMs() <= 0) {
             throw new IllegalStateException(
@@ -400,6 +472,21 @@ public class McpLocalProperties {
                 resolve("d62.mcp.resource.max-chars", "D62_MCP_RES_MAX_CHARS", "6000")));
         p.getPrompt().setEnabled(Boolean.parseBoolean(
                 resolve("d62.mcp.prompt.enabled", "D62_MCP_PRMT_ENABLED", "false")));
+        // D62 native-tools 三键（同 resolve 三元回落，禁新写解析器）。env 名与 application.yml
+        // 外层占位符<b>逐字相同</b>——本类 javadoc 要求"两条装载路径读同一批外部值"，若此处取
+        // D62_ 前缀而 yml 取 MCP_ 前缀，就会出现「yml 开了、子进程没开」的假暴露（本轮自查发现）。
+        p.getNativeTools().setEnabled(Boolean.parseBoolean(
+                resolve("d62.mcp.native-tools.enabled", "MCP_NATIVE_TOOLS_ENABLED", "false")));
+        p.getNativeTools().setExposeDisabled(Boolean.parseBoolean(
+                resolve("d62.mcp.native-tools.expose-disabled", "MCP_NATIVE_TOOLS_EXPOSE_DISABLED", "false")));
+        java.util.List<String> nativeAllowlist = new java.util.ArrayList<>();
+        for (String seg : resolve("d62.mcp.native-tools.allowlist", "MCP_NATIVE_TOOLS_ALLOWLIST", "")
+                .split(",")) {
+            if (!seg.isBlank()) {
+                nativeAllowlist.add(seg.trim());
+            }
+        }
+        p.getNativeTools().setAllowlist(nativeAllowlist);
         p.validate();
         return p;
     }
@@ -465,5 +552,10 @@ public class McpLocalProperties {
 
     public Prompt getPrompt() {
         return prompt;
+    }
+
+    /** D62 新增：app.mcp.native-tools.* 视图。 */
+    public NativeTools getNativeTools() {
+        return nativeTools;
     }
 }
