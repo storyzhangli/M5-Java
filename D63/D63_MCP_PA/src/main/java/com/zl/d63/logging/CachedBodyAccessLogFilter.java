@@ -45,6 +45,14 @@ public class CachedBodyAccessLogFilter extends OncePerRequestFilter {
 
     private static final Logger accessLogger = LoggerFactory.getLogger(ACCESS_LOGGER_NAME);
 
+    /**
+     * 请求体缓存上限（字节）。6.2.19 实测：单参构造 {@code ContentCachingRequestWrapper(request)} 已
+     * {@code Deprecated(forRemoval=true)}，两参构造未弃用；两者唯一差异是缓存上限（单参＝不限）。
+     * 本过滤器正文最终由 {@code AccessLogProperties.maxPayloadLength}（默认 2048）截断打印，
+     * 1MB 远大于该截断点，故设上限不改变任何可观测输出——正文超限在日志层已先被截断。
+     */
+    private static final int REQUEST_CACHE_LIMIT_BYTES = 1024 * 1024;
+
     private final AccessLogProperties properties;
     private final LogMaskingUtils maskingUtils;
     private final AntPathMatcher pathMatcher = new AntPathMatcher();
@@ -64,7 +72,7 @@ public class CachedBodyAccessLogFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
-        ContentCachingRequestWrapper requestWrapper = new ContentCachingRequestWrapper(request);
+        ContentCachingRequestWrapper requestWrapper = new ContentCachingRequestWrapper(request, REQUEST_CACHE_LIMIT_BYTES);
         ContentCachingResponseWrapper responseWrapper = new ContentCachingResponseWrapper(response);
 
         long startNanos = System.nanoTime();
